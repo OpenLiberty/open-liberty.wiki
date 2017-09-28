@@ -1,7 +1,7 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams.  The team membership is as follows:
 
 * Blizzard
-    * Brian Decker
+    * Brian Decker([@brideck](https://github.com/https://github.com/brideck))
     * Dalia Abo Sheasha
     * Jody Grassel
     * Katie Vance
