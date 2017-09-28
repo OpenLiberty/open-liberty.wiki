@@ -5,7 +5,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Dalia Abo Sheasha
     * Jody Grassel([@jgrassel](https://github.com/jgrassel))
     * Katie Vance([@k8vance88](https://github.com/k8vance88))
-    * Olen Cook
+    * Olen Cook([@olendvcook](https://github.com/olendvcook))
     * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
     * William Dazey([@dazey3](https://github.com/dazey3))
 
