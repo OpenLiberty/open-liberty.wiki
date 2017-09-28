@@ -21,3 +21,9 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Nathan Mittlestat ([@nmittles](https://github.com/nmittles))
     * Raymond Scott
 
+* OSGi Infrastructure
+    * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
+    * Samuel Bratton ([@sebratton](https://github.com/sebratton))
+    * Anjum Fatima ([@anjumfatima90](https://github.com/@anjumfatima90))
+    * Dave Zavala ([dazavala](https://github.com/dazavala))
+    * Jarid Kvale ([jaridk](https://github.com/jaridk))
