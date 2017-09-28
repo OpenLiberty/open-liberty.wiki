@@ -1,5 +1,14 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams.  The team membership is as follows:
 
+* Blizzard
+    * Brian Decker
+    * Dalia Abo Sheasha
+    * Jody Grassel
+    * Katie Vance
+    * Olen Cook
+    * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
+    * William Dazey
+
 * Zombie Apocalypse:
     * Alex Motley ([@alexsm82](https://github.com/alexsm82))
     * Andrew Guibert ([@aguibert](https://github.com/aguibert))
