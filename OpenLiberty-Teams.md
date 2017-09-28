@@ -7,7 +7,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Katie Vance
     * Olen Cook
     * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
-    * William Dazey
+    * William Dazey([@dazey3](https://github.com/dazey3))
 
 * Zombie Apocalypse:
     * Alex Motley ([@alexsm82](https://github.com/alexsm82))
