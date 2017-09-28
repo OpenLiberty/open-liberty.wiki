@@ -1,7 +1,7 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams.  The team membership is as follows:
 
 * Zombie Apocalypse:
-    * Alex Motely ([@alexsm82](https://github.com/alexsm82))
+    * Alex Motley ([@alexsm82](https://github.com/alexsm82))
     * Andrew Guibert ([@aguibert](https://github.com/aguibert))
     * Fred Rowe ([@frowe](https://github.com/frowe))
     * Jim Stephens ([@jmstephensgit](https://github.com/jmstephensgit))
