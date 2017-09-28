@@ -25,5 +25,5 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
     * Samuel Bratton ([@sebratton](https://github.com/sebratton))
     * Anjum Fatima ([@anjumfatima90](https://github.com/@anjumfatima90))
-    * Dave Zavala ([dazavala](https://github.com/dazavala))
-    * Jarid Kvale ([jaridk](https://github.com/jaridk))
+    * Dave Zavala ([@dazavala](https://github.com/dazavala))
+    * Jarid Kvale ([@jaridk](https://github.com/jaridk))
