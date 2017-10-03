@@ -2,7 +2,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
 
 * Blizzard
     * Brian Decker([@brideck](https://github.com/brideck))
-    * Dalia Abo Sheasha
+    * Dalia Abo Sheasha([@daliasheasha](https://github.com/daliasheasha))
     * Jody Grassel([@jgrassel](https://github.com/jgrassel))
     * Katie Vance([@k8vance88](https://github.com/k8vance88))
     * Olen Cook([@olendvcook](https://github.com/olendvcook))
