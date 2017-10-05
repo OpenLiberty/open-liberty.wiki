@@ -27,3 +27,11 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Anjum Fatima ([@anjumfatima90](https://github.com/anjumfatima90))
     * Dave Zavala ([@dazavala](https://github.com/dazavala))
     * Jarid Kvale ([@jaridk](https://github.com/jaridk))
+
+* Security SSO (expertise: JWT, MP-JWT)
+    * Adam Yoho ([@ayoho](https://github.com/ayoho))
+    * Aruna Vemulapalli ([@arunavemulapalli](https://github.com/arunavemulapalli))
+    * Barbara Jensen
+    * Bruce Tiffany ([@brutif](https://github.com/brutif))
+    * Chris Crane ([@c00crane](https://github.com/c00crane))
+    * Chunlong Liang ([@chunlongliang-ibm](https://github.com/chunlongliang-ibm))
