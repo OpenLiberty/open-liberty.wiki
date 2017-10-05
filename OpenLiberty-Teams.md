@@ -1,6 +1,6 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams.  The team membership is as follows:
 
-* Blizzard
+* Blizzard (expertise: EJB, JPA, MDB)
     * Brian Decker([@brideck](https://github.com/brideck))
     * Dalia Abo Sheasha([@daliasheasha](https://github.com/daliasheasha))
     * Jody Grassel([@jgrassel](https://github.com/jgrassel))
@@ -9,7 +9,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
     * William Dazey([@dazey3](https://github.com/dazey3))
 
-* Zombie Apocalypse:
+* Zombie Apocalypse (expertise: Bean Validation, Concurrency, JCA, JDBC, JSON-B, JSON-P)
     * Alex Motley ([@alexsm82](https://github.com/alexsm82))
     * Andrew Guibert ([@aguibert](https://github.com/aguibert))
     * Fred Rowe ([@frowe](https://github.com/frowe))
@@ -21,7 +21,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Nathan Mittlestat ([@nmittles](https://github.com/nmittles))
     * Raymond Scott
 
-* OSGi Infrastructure
+* OSGi Infrastructure (expertise: Classloading, Kernel, OSGi)
     * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
     * Samuel Bratton ([@sebratton](https://github.com/sebratton))
     * Anjum Fatima ([@anjumfatima90](https://github.com/anjumfatima90))
