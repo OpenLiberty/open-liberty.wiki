@@ -42,6 +42,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Gary Grimm ([@pubgagrimm](https://github.com/pubgagrimm))
     * Jesse Van Hill ([@jvanhill](https://github.com/jvanhill))
     * Jim Krueger ([@jim-krueger](https://github.com/jim-krueger))
-    * John Koehler
+    * John Koehler ([@jkoehler22](https://github.com/jkoehler22))
     * Kristi Peterson ([@kristip17](https://github.com/kristip17))
     * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
