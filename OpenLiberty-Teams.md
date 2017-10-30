@@ -36,15 +36,17 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Chris Crane ([@c00crane](https://github.com/c00crane))
     * Chunlong Liang ([@chunlongliang-ibm](https://github.com/chunlongliang-ibm))
 
-* Wendigo (expertise: JAX-RS, Federated Repositories, LDAP, SCIM)
-    * Adam Anderson ([@WhiteCat22](https://github.com/WhiteCat22))
-    * Andy McCright ([@andymc12](https://github.com/andymc12))
+* Wendigo East (expertise: Federated Repositories, LDAP, SCIM)
     * Gary Grimm ([@pubgagrimm](https://github.com/pubgagrimm))
     * Jesse Van Hill ([@jvanhill](https://github.com/jvanhill))
-    * Jim Krueger ([@jim-krueger](https://github.com/jim-krueger))
-    * John Koehler ([@jkoehler22](https://github.com/jkoehler22))
     * Kristi Peterson ([@kristip17](https://github.com/kristip17))
     * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
+
+* Wendigo West (expertise: JAX-RS)
+    * Adam Anderson ([@WhiteCat22](https://github.com/WhiteCat22))
+    * Andy McCright ([@andymc12](https://github.com/andymc12))
+    * Jim Krueger ([@jim-krueger](https://github.com/jim-krueger))
+    * John Koehler ([@jkoehler22](https://github.com/jkoehler22))
 
 * CSI (expertise: Cognitive Test, Elastic Build Cloud, Infrastructure, Quality)
     * Kevin Smith ([@sabolo](https://github.com/sabolo))
