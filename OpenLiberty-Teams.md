@@ -56,3 +56,13 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Sylvain Garcon ([@SYLVAING](https://github.com/SYLVAING))
     * Jay Wong ([@Jay-A-W](https://github.com/Jay-A-W))
     * Dave Waddling ([@dave-waddling](https://github.com/dave-waddling))
+
+* Narwhals (expertise: z/OS Integration)
+    * Mike Andrasak ([@uberskigeek](https://github.com/uberskigeek))
+    * Mike Ginnick ([@ginnick](https://github.com/ginnick))
+    * Thomas Henry ([@ThomasGHenry](https://github.com/ThomasGHenry))
+    * Tim Kaczynski ([@kaczyns](https://github.com/kaczyns))
+    * Ed Mezarina ([@mezarin](https://github.com/mezarin))
+    * Gary Picher ([@garypicher](https://github.com/garypicher))
+    * Tim Spewak ([@tspewak](https://github.com/tspewak))
+    * Adam Wisniewski ([@awisniew90](https://github.com/awisniew90 ))
