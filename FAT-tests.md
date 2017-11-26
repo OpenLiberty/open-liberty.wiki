@@ -62,16 +62,18 @@ When a FAT runs there are two or more JVMs in use:
  - A test-client side JVM which manages server lifecycle, deploys apps, and drives individual test cases on the server side
  - An OpenLiberty server with zero or more test apps running on it.
 
+Most FATs use a test client to drive HTTP GET requests on a test servlet within a test application.  The steps for this style of FAT test is the following.
+
 1. Build packages everything needed to run the FAT into an autoFVT.zip archive
 1. On an automated build, the autoFVT.zip for each FAT is built on the parent build machine.  Then the autoFVT.zip archives are distributed evenly among about a dozen child build engines where they will be extracted and run.  This allows us to pack about 36 hours of FAT tests into about 3 hours.
 1. Build unzips autoFVT.zip and starts a JUnit process with the class named `FATSuite` as the entry point.  Each test class in the `@SuiteClasses` will be run in sequence.
 1. Test class runs
-1. Test class `@BeforeClass` runs.  Typically applications are deployed to server and then server is started here.
-1. Test client runs each test case in class in sequence.  Typically each test case is a single HTTP GET.  For example `GET http://localhost:8010/myApp/MyTestServlet?testMethod=myTest`  
-1. Test application receives HTTP GET request via a Servlet.  For example, inside `MyTestServlet.doGet()` the `testMethod` parameter is checked, and reflection is used to invoke a method indicated by the parameter value, so `MyTestSevlet.myTest()` is invoked.  
-1. If the test case passes, the test servlet prints a well-known success message string to the HTTPServletResponse.  If the test case fails, the test servlet does not print the success message, and instead dumps the stack trace of the failure to the HTTPServletResponse.  
-1. Test client reads HTTPServletResponse.  If response contains well-known success message, the test passes.  If the success message is missing, fail the test case with the HTTPServletResponse content as the failure message.
-1. Test class `@AfterClass` runs.  Typically server is stopped here.  When server is stopped, the server logs are copied from `${wlp.install.dir}` into `build/libs/autoFVT/output/servers/<server_name>-<stop_timestamp>`
+   1. Test class `@BeforeClass` runs.  Typically applications are deployed to server and then server is started here.
+   1. Test client runs each test case in class in sequence.  Typically each test case is a single HTTP GET.  For example `GET http://localhost:8010/myApp/MyTestServlet?testMethod=myTest`  
+      1. Test application receives HTTP GET request via a Servlet.  For example, inside `MyTestServlet.doGet()` the `testMethod` parameter is checked, and reflection is used to invoke a method indicated by the parameter value, so `MyTestSevlet.myTest()` is invoked.  
+      1. If the test case passes, the test servlet prints a well-known success message string to the HTTPServletResponse.  If the test case fails, the test servlet does not print the success message, and instead dumps the stack trace of the failure to the HTTPServletResponse.  
+      1. Test client reads HTTPServletResponse.  If response contains well-known success message, the test passes.  If the success message is missing, fail the test case with the HTTPServletResponse content as the failure message.
+   1. Test class `@AfterClass` runs.  Typically server is stopped here.  When server is stopped, the server logs are copied from `${wlp.install.dir}` into `build/libs/autoFVT/output/servers/<server_name>-<stop_timestamp>`
 
 ## Using the fattest.simplicity infrastructure
 
@@ -125,12 +127,116 @@ The ShrinkWrap API can get a little verbose, so we have a `ShrinkHelper` class t
 - `ShrinkHelper.exportToServer(LibertyServer s, String path, Archive<?> a)`<br>  Same thing as `ShrinkHelper#exportAppToServer` except you can indicate a `path` to export the archive at (relative to `${server.config.dir}` of the indicated server).
 - `ShrinkHelper.addDirectory(Archive<?> a, String path)`<br> Adds a directory (and all sub-dirs) to the indicated archive.
 
-### Common test client side utilties
+### The componentTest-1.0 feature
 
-- The `FATServletClient` class provides various static helper methods for invoking HTTP GET requests on a LibertyServer.
-- Extending the `FATServletClient` class will also give BEGIN/END logging for each test case
-
-### Common server side utilities
+There is a test-only feature in Liberty called `componentTest-1.0` which will provide some common utilities for FAT test apps.  
 
 - If the `componentTest-1.0` feature is enabled in server.xml, then JUnit will be made available to test applications.  This is useful for being able to do server-side assertions.
 - If the `componentTest-1.0` feature is enabled in server.xml, the `FATServlet` class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
+
+### Declaring test methods on the server side using `@TestServlet`
+
+With standard JUnit a "test stub" would be needed on the client side for each server-side test.  For example:
+```java
+// Client side
+public class MyTest {
+
+  // get and start server in @BeforeClass
+
+  @Test
+  public void myTest() throws Exception {
+    // invoke GET http://loclahost:8010/myApp/MyTestServlet?testMethod=myTest and assert response is successful
+    FATServletClient.runTest(server, "/myApp/MyTestServlet", "myTest");
+  }
+}
+
+// Server side
+@WebServlet("/MyTestServlet")
+public class MyTestServlet extends FATServlet {
+  public void myTest() throws Exception {
+    // run some server-side test
+  }
+}
+```
+
+This is inconvenient because the client side code is completely boiler plate and if the server side test moves or is renamed it requires a corresponding update on the client side class.<br>
+To eliminate this, we have the `@TestServlet` annotation which will scan the referenced test servlet class for `@Test` methods and add synthetic client-side test stubs at runtime.  So the example above becomes:
+```java
+// Client side
+@RunWith(FATRunner.class)
+public class MyTest {
+  @Server("MyServer")
+  @TestServlet(servlet = MyTestServlet.class, contextRoot = "myApp") // References class gets scanned for @Test methods
+  public static LibertyServer server;
+
+  // start server in @BeforeClass
+}
+
+// Server side
+@WebServlet("/MyTestServlet")
+public class MyTestServlet extends FATServlet {
+  @Test // Able to use standard JUnit @Test annotation in test servlet
+  public void myTest() throws Exception {
+    // run some server-side test
+  }
+}
+```
+
+### FAT test modes
+
+A FAT project should run in 5 minutes or less, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
+
+The simplicity test framework has an `@Mode` annotation for this purpose.  There are two primary modes: `LITE` and `FULL`, with `LITE` being the default mode.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
+```java
+public class MyTest {
+  @Test
+  public void regularTest() { } // No @Mode annotation, so LITE mode is assumed
+
+  @Test
+  @Mode(LITE)
+  public void liteTest() { } // functionally equivalent to 'regularTest()'
+
+  @Test
+  @Mode(FULL)
+  public void testThatTakesAWhile() { } // Will only be run the FAT is run in FULL mode
+}
+```
+To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch command, for example:<br>
+`./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL`
+
+### Error/Warning/FFDC scanning
+
+Sometimes things can go wrong during a FAT test case that doesn't cause the JUnit test case to fail, such as an error or warning message in server logs.  To catch this, whenever a LibertyServer is stopped, the messages.log file will be scanned for errors and warnings.  If any errors or warnings are found, an exception is thrown which will trigger a class-level JUnit failure.
+
+If a test generates errors or warnings that are *expected* to occur, then a list of expected errors can be passed into LibertyServer#stopServer.  For example:
+```java
+  @AfterClass
+  public void tearDown() throws Exception {
+    // Some test generated the *expected* error:  CWWK1234E: The server blew up because blah blah blah
+    server.stopServer("CWWK1234E"); // Stop the server and indicate the 'CWWK1234E' error message was expected
+  }
+```
+
+If a test generates an FFDC that is *expected* to occur, use the `@ExpectedFFDC` annotation.  For example:
+```java
+  @Test
+  @ExpectedFFDC("java.lang.IllegalStateException")
+  public void someErrorPathTest() {
+    // Do something that causes a java.lang.IllegalStateException
+  } 
+```
+
+If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the `@AllowedFFDC` annotation.  Obviously, this annotation should be used sparingly, and `@ExpectedFFDC` should be used instead whenever possible.  An example usage would be:
+```java
+  @Test
+  @AllowedFFDC // allows any FFDCs to occur
+  public void someNastyErrorPathTest() {
+    // Do something that could cause a variety of error paths to occur
+  }
+  
+  @Test
+  @AllowedFFDC("java.lang.IllegalStateException")
+  public void someErrorPathTest() {
+    // Do something that *sometimes* causes a java.lang.IllegalStateException
+  } 
+```
