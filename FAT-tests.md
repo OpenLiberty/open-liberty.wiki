@@ -15,6 +15,7 @@ Table of Contents
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
      * [Debugging a FAT](#debugging-a-fat)
      * [FAT test modes](#fat-test-modes)
+     * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
      * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
 
 ## Overview
@@ -239,6 +240,16 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
 ```
+
+### Skipping tests based on java level
+
+Currently OpenLiberty supports Java 7 and 8, with all new features requiring a minimum of Java 8 to run.  As a result, any FATs for new features must not run on Java 7.
+
+There are 3 ways to skip FAT tests based on Java level:
+
+- Setting `javac.source: 1.8` in the bnd.bnd file (i.e. compiling the FAT with Java 8) will indicate that the entire FAT should skip on Java 7.
+- Setting `runtime.minimum.java.level: 1.8` in the bnd.bnd file will indicate that the entire FAT should skip on Java 7.
+- Using the `@MinimumJavaLevel(javaLevel = 1.8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
 
 ### Error/Warning/FFDC scanning
 
