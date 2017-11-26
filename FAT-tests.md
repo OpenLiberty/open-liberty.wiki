@@ -13,6 +13,7 @@ Table of Contents
      * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
      * [The componentTest-1.0 feature](#the-componenttest-10-feature)
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
+     * [Debugging a FAT](#debugging-a-fat)
      * [FAT test modes](#fat-test-modes)
      * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
 
@@ -198,6 +199,22 @@ public class MyTestServlet extends FATServlet {
   }
 }
 ```
+
+### Debugging a FAT
+
+In a typical FAT there are two or more JVMs (client driver, and a server).
+
+To debug the test client, use the `-Ddebug.framework` option and attach a debugger on port 6666.  For example:
+```
+./gradlew build.example_fat:buildandrun -Ddebug.framework
+```
+If you are using the Eclipse IDE, you can attach a debugger by selecting `Liberty-FAT remote debug` from the debug menu dropdown.
+
+To debug a liberty server, use the `-Ddebug.server` option and attach a debugger on port 7777. For example:
+```
+./gradlew build.example_fat:buildandrun -Ddebug.server
+```
+If you are using the Eclipse IDE, you can attach the debugger by selecting `Liberty- server remote debug` from the debug menu dropdown.
 
 ### FAT test modes
 
