@@ -1,3 +1,21 @@
+Table of Contents
+=================
+
+  * [Overview](#overview)
+  * [FAT Project Layout](#fat-project-layout)
+  * [How to run an existing FAT](#how-to-run-an-existing-fat)
+     * [To run an entire FAT](#to-run-an-entire-fat-use-the-command)
+     * [To run only a single test class in a FAT](#to-run-only-a-single-test-class-in-a-fat-use-the-command)
+  * [Overview of how a FAT test runs](#overview-of-how-a-fat-test-runs)
+  * [Using the fattest.simplicity infrastructure](#using-the-fattestsimplicity-infrastructure)
+     * [Enabling the simplicity infrastructure](#enabling-the-simplicity-infrastructure)
+     * [Using LibertyServer](#using-libertyserver)
+     * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
+     * [The componentTest-1.0 feature](#the-componenttest-10-feature)
+     * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
+     * [FAT test modes](#fat-test-modes)
+     * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
+
 ## Overview
 
 The majority of OpenLiberty tests are Functional Acceptance Tests (FAT).  A FAT test project ends in `_fat` and executes tests with a running OpenLiberty image.  This differs from Unit tests because Unit tests do not execute on a running OpenLiberty image.
