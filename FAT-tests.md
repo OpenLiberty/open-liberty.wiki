@@ -235,8 +235,10 @@ public class MyTest {
   public void testThatTakesAWhile() { } // Will only be run the FAT is run in FULL mode
 }
 ```
-To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch command, for example:<br>
-`./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL`
+To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch command, for example:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
+```
 
 ### Error/Warning/FFDC scanning
 
