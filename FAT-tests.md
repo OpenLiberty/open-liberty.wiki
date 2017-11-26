@@ -287,3 +287,14 @@ If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the 
     // Do something that *sometimes* causes a java.lang.IllegalStateException
   } 
 ```
+
+### Java 2 Security testing
+
+OpenLiberty is supposed to work with Java 2 Security (j2sec) enabled.  To enable j2sec add `websphere.java.security` to the bootstrapping.properties file of a server.  Alternatively, this property can be programatically added to the bootstrapping.properties file of all servers by using `-Dglobal.java2.sec=true`, for example:
+```
+./gradlew build.example_fat:buildandrun -Dglobal.java2.sec=true
+```
+
+Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  To help with this, you can specify `-Dglobal.debug.java2.sec=true`, and a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log` which will contain unique occurrences of AccessControlExceptions.
+
+Alternatively, you can specify `websphere.java.security.unique=true` in the bootstrap.properties file.
