@@ -39,12 +39,11 @@ The example FAT project is `build.example_fat` and can be used as a minimalistic
     - servers/          # Root folder for OpenLiberty servers
       - myServer/       # Folder representing a server.  This folder gets copied to ${wlp.install.dir} at runtime
         - server.xml    # Server configuration for 'myServer'
-  - build/              # All generated output goes here
-    - libs/autoFVT/     # Root folder for a single execution of FAT output
-      - output/         # Root folder for server output
-      - results/        # Root folder for test client output
-        - junit.html/   # Contains JUnit-style test results which can be viewed in a web browser
-        - output.txt    # Log file for test client (i.e. fat/src/ classes)
+  - build/libs/autoFVT/ # Root folder for a single execution of FAT output
+    - output/           # Root folder for server output
+    - results/          # Root folder for test client output
+      - junit.html/     # Contains JUnit-style test results which can be viewed in a web browser
+      - output.txt      # Log file for test client (i.e. fat/src/ classes)
   - bnd.bnd             # Describes source folders and compile-time build dependencies
   - build.gradle        # Build file.  Must include "apply from: '../cnf/gradle/scripts/fat.gradle'"
 ```
