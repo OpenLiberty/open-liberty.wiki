@@ -299,3 +299,54 @@ OpenLiberty is supposed to work with Java 2 Security (j2sec) enabled.  To enable
 Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  To help with this, you can specify `-Dglobal.debug.java2.sec=true`, and a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log` which will contain unique occurrences of AccessControlExceptions.
 
 Alternatively, you can specify `websphere.java.security.unique=true` in the bootstrap.properties file.
+
+### Repeating FAT tests for different feature/JEE levels
+
+When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
+
+For example, if a FAT was written with Java EE 7 features, and you want to re-run the FAT with Java EE 8 equivalent features, you can do the following:
+```java
+@RunWith(Suite.class)
+@SuiteClasses({ ... })
+public class FATSuite {
+    // Using the RepeatTests @ClassRule in FATSuite will cause all tests in the FAT to be run twice.
+    // First without any modifications, then again with all features in all server.xml's upgraded to their EE8 equivalents.
+    @ClassRule
+    public static RepeatTests r = RepeatTests.withoutModification()
+                    .andWith(FeatureReplacementAction.EE8_FEATURES);
+}
+```
+Note that when using the `FeatureReplacementAction.EE8_FEATURES` action, the additional test iteration will be skipped automatically if the java level is less than Java 8.
+
+For a more fine-grained approach, the `RepeatTests` class rule can also be applied to individual test classes, for example:
+```java
+@RunWith(FATRunner.class)
+public class SomeTest extends FATServletClient {
+
+    // Runs all tests in 'SomeTest' first without modification, and then again after upgrading
+    // publish/servers/someServer/*.xml to use EE8 features
+    @ClassRule
+    public static RepeatTests r = RepeatTests.withoutModification()
+                    .andWith(FeatureReplacementAction.EE8_FEATURES
+                             .forServers("someServer"));
+```
+
+And finally, for maximum level of flexibility, it is possible to write custom actions by implementing the `RepeatTestAction` interface.  For example, a FAT could be repeated with multiple database types in the following way:
+```java
+public class RepeatTestsWithDB2 implements RepeatTestAction {
+
+  public RepeatTestsWithDB2(/* DB2 database info */) { }
+
+  @Override
+  public boolean isEnabled() {  /* check if a DB2 database is available for use */ }
+
+  @Override
+  public void setup() { /* get and modify server.xml's to use DB2 database config */ }
+}
+```
+And a custom action could be used as:
+```java
+  @ClassRule 
+  public static RepeatTests r = RepeatTests.withoutModification()
+                                           .andWith(new RepeatTestsWithDB2(/* db2 database info */));
+```
