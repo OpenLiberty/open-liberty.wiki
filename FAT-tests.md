@@ -18,6 +18,7 @@ Table of Contents
      * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
      * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
      * [Java 2 Security testing](#java-2-security-testing)
+     * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
 
 ## Overview
 
