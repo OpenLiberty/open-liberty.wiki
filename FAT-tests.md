@@ -17,6 +17,7 @@ Table of Contents
      * [FAT test modes](#fat-test-modes)
      * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
      * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
+     * [Java 2 Security testing](#java-2-security-testing)
 
 ## Overview
 
