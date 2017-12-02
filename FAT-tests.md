@@ -11,7 +11,7 @@ Table of Contents
      * [Enabling the simplicity infrastructure](#enabling-the-simplicity-infrastructure)
      * [Controlling server lifecycle with LibertyServer](#controlling-server-lifecycle-with-libertyserver)
      * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
-     * [Server-side JUnit and Servlet template with componentTest-1.0](#server-side-junit-and-servlet-template-with-componentTest-10)
+     * [Server-side JUnit and Servlet template with componentTest-1.0](#server-side-junit-and-servlet-template-with-componenttest-10)
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
      * [Debugging a FAT](#debugging-a-fat)
      * [FAT test modes](#fat-test-modes)
