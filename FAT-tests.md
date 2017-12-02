@@ -11,7 +11,7 @@ Table of Contents
      * [Enabling the simplicity infrastructure](#enabling-the-simplicity-infrastructure)
      * [Controlling server lifecycle with LibertyServer](#controlling-server-lifecycle-with-libertyserver)
      * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
-     * [The componentTest-1.0 feature](#the-componenttest-10-feature)
+     * [Server-side JUnit and Servlet template with componentTest-1.0](#server-side-junit-and-servlet-template-with-componentTest-10)
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
      * [Debugging a FAT](#debugging-a-fat)
      * [FAT test modes](#fat-test-modes)
@@ -148,7 +148,7 @@ The ShrinkWrap API can get a little verbose, so we have a `ShrinkHelper` class t
 - `ShrinkHelper.exportToServer(LibertyServer s, String path, Archive<?> a)`<br>  Same thing as `ShrinkHelper#exportAppToServer` except you can indicate a `path` to export the archive at (relative to `${server.config.dir}` of the indicated server).
 - `ShrinkHelper.addDirectory(Archive<?> a, String path)`<br> Adds a directory (and all sub-dirs) to the indicated archive.
 
-### The componentTest-1.0 feature
+### Server-side JUnit and Servlet template with componentTest-1.0
 
 There is a test-only feature in Liberty called `componentTest-1.0` which will provide some common utilities for FAT test apps.  
 
