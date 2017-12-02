@@ -9,7 +9,7 @@ Table of Contents
   * [Overview of how a FAT test runs](#overview-of-how-a-fat-test-runs)
   * [Using the fattest.simplicity infrastructure](#using-the-fattestsimplicity-infrastructure)
      * [Enabling the simplicity infrastructure](#enabling-the-simplicity-infrastructure)
-     * [Using LibertyServer](#using-libertyserver)
+     * [Controlling server lifecycle with LibertyServer](#controlling-server-lifecycle-with-libertyserver)
      * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
      * [The componentTest-1.0 feature](#the-componenttest-10-feature)
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
@@ -108,7 +108,7 @@ To get most of the custom value-adds of the simplicity infrastructure, test clas
 public class SimpleTest { /* ... */ }
 ```
 
-### Using LibertyServer
+### Controlling server lifecycle with LibertyServer
 
 The `LibertyServer` class gives the test client a POJO representation of an OpenLiberty server.  The easiest way to obtain an object instance is with the `@Server("<server_name>")` annotation.  With this object, you can do things like start and stop a server.
 
