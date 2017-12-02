@@ -157,7 +157,7 @@ There is a test-only feature in Liberty called `componentTest-1.0` which will pr
 
 ### Declaring test methods on the server side using `@TestServlet`
 
-**Without componentTest-1.0**<br>
+**Without @TestServlet**<br>
 With standard JUnit a "test stub" would be needed on the client side for each server-side test.  For example:
 ```java
 // Client side
@@ -182,7 +182,7 @@ public class MyTestServlet extends FATServlet {
 ```
 This is inconvenient because the client side code is completely boiler plate and if the server side test moves or is renamed it requires a corresponding update on the client side class.<br>
 
-**With componentTest-1.0**<br>
+**With @TestServlet**<br>
 To eliminate this, we have the `@TestServlet` annotation which will scan the referenced test servlet class for `@Test` methods and add synthetic client-side test stubs at runtime.  So the example above becomes:
 ```java
 // Client side
