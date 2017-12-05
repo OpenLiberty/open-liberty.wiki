@@ -303,6 +303,12 @@ Even if there are only a few distinct j2sec issues, the log files can quickly be
 
 Alternatively, you can specify `websphere.java.security.unique=true` in the bootstrap.properties file.
 
+**If a server should NOT run with java 2 security ever**<br>
+Add this to the bootstrap.properties file for the server you want to permanently disable java 2 security for:
+```
+websphere.java.security.exempt=true
+```
+
 ### Repeating FAT tests for different feature/JEE levels
 
 When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
