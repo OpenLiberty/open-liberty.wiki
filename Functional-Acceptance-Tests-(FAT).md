@@ -1,7 +1,7 @@
 Table of Contents
 =================
 
-  * [Overview](#overview)
+  * [Overview of Functional Acceptance Tests (FAT)](#overview)
   * [FAT Project Layout](#fat-project-layout)
   * [How to run an existing FAT](#how-to-run-an-existing-fat)
      * [To run an entire FAT](#to-run-an-entire-fat-use-the-command)
