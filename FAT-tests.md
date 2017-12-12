@@ -13,12 +13,12 @@ Table of Contents
      * [Building and deploying test applications with ShrinkWrap](#building-and-deploying-test-applications-with-shrinkwrap)
      * [Server-side JUnit and Servlet template with componentTest-1.0](#server-side-junit-and-servlet-template-with-componenttest-10)
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
-     * [Debugging a FAT](#debugging-a-fat)
-     * [FAT test modes](#fat-test-modes)
-     * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
-     * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
-     * [Java 2 Security testing](#java-2-security-testing)
-     * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+  * [Debugging a FAT](#debugging-a-fat)
+  * [FAT test modes](#fat-test-modes)
+  * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
+  * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
+  * [Java 2 Security testing](#java-2-security-testing)
+  * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
 
 ## Overview
 
@@ -205,7 +205,7 @@ public class MyTestServlet extends FATServlet {
 }
 ```
 
-### Debugging a FAT
+## Debugging a FAT
 
 In a typical FAT there are two or more JVMs (client driver, and a server).
 
@@ -213,15 +213,15 @@ To debug the test client, use the `-Ddebug.framework` option and attach a debugg
 ```
 ./gradlew build.example_fat:buildandrun -Ddebug.framework
 ```
-If you are using the Eclipse IDE, you can attach a debugger by selecting `Liberty-FAT remote debug` from the debug menu dropdown.
+If you are using the Eclipse IDE, you can attach a debugger by selecting the debug configuration `Liberty-FAT remote debug` from the debug menu dropdown.  If you've never used this debug configuration, it will not appear in the dropdown until you've visited Debug Configurations... from the Debug dropdown.  Look for 'Liberty-FAT remote debug' under 'Remote Java Application'.
 
 To debug a liberty server, use the `-Ddebug.server` option and attach a debugger on port 7777. For example:
 ```
 ./gradlew build.example_fat:buildandrun -Ddebug.server
 ```
-If you are using the Eclipse IDE, you can attach the debugger by selecting `Liberty- server remote debug` from the debug menu dropdown.
+If you are using the Eclipse IDE, you can attach the debugger by selecting `Liberty- server remote debug` from the debug menu dropdown.  See above if this item doesn't appear in your debug dropdown.
 
-### FAT test modes
+## FAT test modes
 
 A FAT project should run in 5 minutes or less, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
 
@@ -245,7 +245,7 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
 ```
 
-### Skipping tests based on java level
+## Skipping tests based on java level
 
 Currently OpenLiberty supports Java 7 and 8, with all new features requiring a minimum of Java 8 to run.  As a result, any FATs for new features must not run on Java 7.
 
@@ -255,7 +255,7 @@ There are 3 ways to skip FAT tests based on Java level:
 - Setting `runtime.minimum.java.level: 1.8` in the bnd.bnd file will indicate that the entire FAT should skip on Java 7.
 - Using the `@MinimumJavaLevel(javaLevel = 1.8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
 
-### Error/Warning/FFDC scanning
+## Error/Warning/FFDC scanning
 
 Sometimes things can go wrong during a FAT test case that doesn't cause the JUnit test case to fail, such as an error or warning message in server logs.  To catch this, whenever a LibertyServer is stopped, the messages.log file will be scanned for errors and warnings.  If any errors or warnings are found, an exception is thrown which will trigger a class-level JUnit failure.
 
@@ -292,7 +292,7 @@ If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the 
   } 
 ```
 
-### Java 2 Security testing
+## Java 2 Security testing
 
 OpenLiberty is supposed to work with Java 2 Security (j2sec) enabled.  To enable j2sec add `websphere.java.security` to the bootstrapping.properties file of a server.  Alternatively, this property can be programatically added to the bootstrapping.properties file of all servers by using `-Dglobal.java2.sec=true`, for example:
 ```
@@ -309,7 +309,7 @@ Add this to the `${server.config.dir}/bootstrap.properties` file for the server 
 websphere.java.security.exempt=true
 ```
 
-### Repeating FAT tests for different feature/JEE levels
+## Repeating FAT tests for different feature/JEE levels
 
 When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
 
