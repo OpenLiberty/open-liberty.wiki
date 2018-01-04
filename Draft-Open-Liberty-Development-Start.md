@@ -1,4 +1,4 @@
-# DRAFT!
+# DRAFT! NOT READY
 # Welcome to the Open Liberty Development Start page!
 
 This page was created to get a new user setup for developing Open Liberty. Open Liberty is licensed under EPL v-1.0.
