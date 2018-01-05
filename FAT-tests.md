@@ -322,7 +322,7 @@ public class FATSuite {
     // First without any modifications, then again with all features in all server.xml's upgraded to their EE8 equivalents.
     @ClassRule
     public static RepeatTests r = RepeatTests.withoutModification()
-                    .andWith(FeatureReplacementAction.EE8_FEATURES);
+                    .andWith(FeatureReplacementAction.EE8_FEATURES());
 }
 ```
 Note that when using the `FeatureReplacementAction.EE8_FEATURES` action, the additional test iteration will be skipped automatically if the java level is less than Java 8.
@@ -336,8 +336,24 @@ public class SomeTest extends FATServletClient {
     // publish/servers/someServer/*.xml to use EE8 features
     @ClassRule
     public static RepeatTests r = RepeatTests.withoutModification()
-                    .andWith(FeatureReplacementAction.EE8_FEATURES
+                    .andWith(FeatureReplacementAction.EE8_FEATURES()
                              .forServers("someServer"));
+```
+
+Additionally, it is possible to exclude individual test methods or classes from a given repeat phase using the `@SkipForRepeat` annotation.  For example:
+
+```java
+    @Test
+    @SkipForRepeat(SkipForRepeat.NO_MODIFICATION)
+    public void testEE8Only() throws Exception {
+        // This test will skip for the EE7 feature (i.e. NO_MODIFICATION) iteration
+    }
+
+    @Test
+    @SkipForRepeat(SkipForRepeat.EE8_FEATURES)
+    public void testEE7Only() throws Exception {
+        // This test will skip for the EE8 feature iteration
+    }
 ```
 
 And finally, for maximum level of flexibility, it is possible to write custom actions by implementing the `RepeatTestAction` interface.  For example, a FAT could be repeated with multiple database types in the following way:
