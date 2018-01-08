@@ -66,3 +66,11 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Gary Picher ([@garypicher](https://github.com/garypicher))
     * Tim Spewak ([@tspewak](https://github.com/tspewak))
     * Adam Wisniewski ([@awisniew90](https://github.com/awisniew90 ))
+
+* MicroProfileUK (expertise: MP Config, MP FaultTolerance, CDI, Transactions)
+    * Emily Jiang ([@Emily-Jiang](https://github.com/Emily-Jiang))
+    * Tom Evans ([@tevans78](https://github.com/tevans78))
+    * Ben Confino ([@benjamin-confino](https://github.com/benjamin-confino))
+    * Gordon Hutchison ([@hutchig](https://github.com/hutchig))
+    * Neil Young ([@neilgsyoung](https://github.com/neilgsyoung))
+    * Jon Hawkes ([@jonhawkes](https://github.com/jonhawkes))
