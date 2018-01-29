@@ -1,5 +1,9 @@
 ## DRAFT! NOT READY
 
+-----------------------------------
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step D: Delivery Process](Delivery-Process)
+
 ----------------------------------------
 ## Building Open Liberty in Eclipse
 
@@ -110,3 +114,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 To ensure all the Bnd Bundle paths resolve for bndtools inside of Eclipse for your Open Liberty workspace, ensure you do a **Project -> Build All**.
 
 **IMPORTANT** The this step of building the code within Eclipse is just for development time purposes to get errors out of your workspace.  **You must run builds from the command line tools for things to get generated properly!**
+
+-----------------------------------
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step D: Delivery Process](Delivery-Process)
