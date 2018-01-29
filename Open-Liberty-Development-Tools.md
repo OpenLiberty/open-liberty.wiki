@@ -63,4 +63,4 @@ For a new SSH key do the following:
 * Click OK to complete the configuration.
 
 * Overview [Open Liberty Start](Open-Liberty-Start)
-* Next step: [Step B: Setting up the Open liberty repository and workspace](Open-Liberty-Start-Step-B)
+* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
