@@ -35,12 +35,3 @@ This assumes that you have already cloned an [Open Liberty repository](Open-Libe
     The final openliberty zip can be found in
     
     ```open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip```
-
---------------------------------------------------
-   Some common errors when running the command above:
-
-   **Error** JVMJ9VM015W Initialization error for library j9gc28(2): Failed to instantiate heap; 2G requested. Error: Could not create the Java Virtual Machine. Error: A fatal exception has occurred. Program will exit.   
-   **Solution** Open up the `open-liberty/dev/gradle.properties` file and change the `org.gradle.jvmargs=-Xmx2048M` property to `1024M`
-
-   **ERROR** Expiring Daemon because JVM Tenured space is exhausted   
-   **Solution** did you edit the gradle.properties file to reduce -Xmx2048 to 1024M ? Why would you do that? Undo it.
