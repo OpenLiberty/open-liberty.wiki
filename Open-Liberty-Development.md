@@ -22,7 +22,7 @@ Since your eclipse workspace will be rather large, it is necessary to increase t
 For OpenLiberty eclipse use at least: `-Xmx2048m`<br>
 
 -----------------------------------
-## Step B: [Setting up the open-liberty git repository and Eclipse workspace](Workspace-Setup)
+## Step B: [Setting up the open-liberty git repository](Workspace-Setup)
 -----------------------------------
 ## Step C: [Building Open Liberty](Building-Open-Liberty)
 -----------------------------------
