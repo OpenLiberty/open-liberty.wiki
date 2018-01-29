@@ -1,7 +1,7 @@
 ## DRAFT! NOT READY
 -----------------------------------
-* Overview [Open Liberty Start](Open-Liberty-Start)
-* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Workspace-Setup)
 -----------------------------------
 ## Install and setup the required software
 
@@ -63,5 +63,5 @@ For a new SSH key do the following:
 * Optionally, you can enter your passphrase on the Key Management tab to reduce prompts for entering it manually.
 * Click OK to complete the configuration.
 ------------------------------------------
-* Overview [Open Liberty Start](Open-Liberty-Start)
-* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Workspace-Setup)
