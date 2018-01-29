@@ -11,7 +11,7 @@ This page details a step by step, developer focused view of the code delivery pr
 ## Prerequisite
 To do delivery work, you need to complete the following:
 
-* Complete all of the [Open Liberty Start](Open-Liberty-Start) setup instructions.
+* Complete all of the [Open Liberty Development](Open-Liberty-Development) setup instructions.
 * Ensure that you have read the [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
 * Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/master/cla/open-liberty-cla-individual.pdf)
 
