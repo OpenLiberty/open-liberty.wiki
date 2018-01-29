@@ -41,3 +41,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
     The final openliberty zip can be found in
     
     ```open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip```
+
+-----------------------------------
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step D: Delivery Process](Delivery-Process)
