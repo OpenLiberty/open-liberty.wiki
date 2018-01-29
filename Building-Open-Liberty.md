@@ -1,15 +1,21 @@
 ## DRAFT! NOT READY
 
+-----------------------------------
+* Overview [Open Liberty Development](Open-Liberty-Development)
+* Next step: [Step D: Delivery Process](Delivery-Process)
+
 ----------------------------------------
 ## Building Open Liberty
 
-This assumes that you have already cloned an [Open Liberty repository](Open-Liberty-Workspace). If you wish to build Open Liberty with Eclipse then follow these instructions: [Building Open Liberty with Eclipse](Building-Open-Liberty-With-Eclipse)
+If you wish to build Open Liberty with Eclipse then follow these instructions: [Building Open Liberty with Eclipse](Building-Open-Liberty-With-Eclipse)
 
 ------------------------------------------
 
 1. Clone the repository to your system.
 
     ```git clone git@github.com:OpenLiberty/open-liberty.git```
+
+For further details on cloning Open Liberty, see [here](Workspace-Setup). 
 
 2. Run a gradle build.
 
