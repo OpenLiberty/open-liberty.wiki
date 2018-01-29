@@ -17,6 +17,8 @@ For OpenLiberty eclipse use at least: `-Xmx2048m`<br>
 
 ## Step B: [Setting up the open-liberty git repository and Eclipse workspace](Open-Liberty-Start-Step-B)
 
-## Step C: [The Development Delivery Process](Open-Liberty-Delivery-Process)
+## Step C: [Building Open Liberty](Open-Liberty-Start-Step-C)
+
+## Step D: [The Development Delivery Process](Open-Liberty-Delivery-Process)
 
 After the completing the setup for the required software and for the git repositories and associated workspace above, you should be setup and ready to do development work.  From here you should proceed to the [Delivery Process](Open-Liberty-Delivery-Process) page to create a branch, change code, perform builds, and create a pull request.
