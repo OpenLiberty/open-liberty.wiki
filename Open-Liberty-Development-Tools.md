@@ -1,16 +1,16 @@
 ## DRAFT! NOT READY
-
+-----------------------------------
 * Overview [Open Liberty Start](Open-Liberty-Start)
 * Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
-
-## Step A: Install and setup the required software
+-----------------------------------
+## Install and setup the required software
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
 * Step 2 : [Download and install Eclipse with and Bnd Tools](#step-2--download-and-install-eclipse-with-bnd-tools)
 * Step 3 : [Optional - SSH exchange instructions for GitHub](#step-3--ssh-exchange-instructions-for-github)
 * Step 4 : [Optional - Setup eGit SSH inside of Eclipse](#step-5--setup-egit-ssh-inside-of-eclipse)
 * Step 5 : [Optional - Install ZenHub](#step-5--install-zenhub)
-
+-----------------------------------
 #### Step 1 : Install Git runtime (and optionally a Git UI Client)
 * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
 * [Download](https://git-lfs.github.com/) and install Git Large File Storage (LFS).
@@ -24,7 +24,7 @@
 * If you don't want to use "vi" editor when writing up the description for your commits, point git to your favorite text editor:
 
    `$ git config --global core.editor 'c:/utility/emacs-24.3/bin/emacs.exe'`
-
+-----------------------------------
 #### Step 2 : Download and install Eclipse with Bnd Tools 
 To start developing Open Liberty contributors must download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  It is recommended to download Eclipse 4.6 (Neon) **or higher** which also includes the eGIT plugin.  Detailed installation instructions along with Java JRE/JDK requirements can be found at this link [Eclipse/Installation](http://wiki.eclipse.org/Eclipse/Installation):
 
@@ -35,11 +35,11 @@ To start developing Open Liberty contributors must download the Eclipse IDE for 
 4. **Windows users performance tip:**  Same as above, always start the eclipse client with "Run as Administrator"
 
 **Eclipse workspace directory:** Eclipse will prompt you to select a workspace directory at some point (typically before starting for the first time). Your Eclipse workspace can theoretically be created just about anywhere, however it is recommended that the Eclipse workspace directory is kept separate from your local git repository.
-
+-----------------------------------
 #### Step 3 : Optional - Install ZenHub
 [Install ZenHub](https://www.zenhub.com/).
 ZenHub allows for viewing GitHub Issues on a task (aka kanban) board, and creation of Epic Issues.
-
+-----------------------------------
 #### Step 4 : Optional - SSH exchange instructions for GitHub
 For an existing key do the following:
 * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
@@ -52,7 +52,7 @@ For a new SSH key do the following:
 **NOTE**: All **git** commands which touch the network (fetch, push, pull) use SSH authentication. Ensure that you've started your SSH agent:
 
 ```eval "$(ssh-agent -s)"```
-
+-----------------------------------
 #### Step 5 : Optional - Setup eGit SSH inside of Eclipse
  
 * Inside of Eclipse navigate to Window -> Preferences -> General -> Network Connections -> SSH2.
@@ -61,7 +61,6 @@ For a new SSH key do the following:
 * Enter your passphrase when prompted.
 * Optionally, you can enter your passphrase on the Key Management tab to reduce prompts for entering it manually.
 * Click OK to complete the configuration.
-
 ------------------------------------------
 * Overview [Open Liberty Start](Open-Liberty-Start)
 * Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
