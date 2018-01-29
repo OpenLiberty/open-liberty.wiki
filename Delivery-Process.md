@@ -21,7 +21,7 @@ Follow these steps to deliver to the open-liberty repository:
 * Step 1 : [Development](#step-1--development)
 * Step 2 : [Pull Request](#step-3--pull-request)
 * Step 3 : [Code Review](#step-4--code-review)
-* Step 4 : [Clean-up and move to the next issue/defect](#step-7-clean-up-your-workspace)
+* Step 4 : [Clean-up](#step-7-clean-up-your-workspace)
 
 **NOTE**: All **git** commands in the remainder of these steps are executed from a Git-Bash command window. Ensure that you've started your SSH agent:
 
