@@ -15,7 +15,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
     ```git clone git@github.com:OpenLiberty/open-liberty.git```
 
-For further details on cloning Open Liberty, see [here](Workspace-Setup). 
+For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
 
 2. Run a gradle build.
 
