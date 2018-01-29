@@ -1,12 +1,11 @@
 ## DRAFT! NOT READY
 
 * Overview [Open Liberty Development Start](Open-Liberty-Development-Start)
-* Next step: [Step C: Setting up a NEW **ws-cd-open** repository and workspace](Liberty-Start-Step-C)
-* Alternative step: [Step D: Converting an existing **ws-cd-open** repository and workspace](Liberty-Start-Step-D)
+* Next step: [Step C: Setting up a new Open Liberty repository and workspace](Open-Liberty-Start-Step-C)
 
-## Step B: Setting up the **open-liberty** repository and workspace.
+## Step B: Setting up the Open Liberty repository and workspace.
 
-Complete the following steps to setup your Eclipse environment for your **open-liberty** repository and workspace. Ensure that you use the eclipse installation which included Bnd Tools.
+Complete the following steps to setup your Eclipse environment for your Open Liberty repository and workspace. Ensure that you use the eclipse installation which included Bnd Tools.
 
 * Step 1 : [Create a fork of open-liberty](#step-1--create-a-fork-of-open-liberty)
 * Step 2 : [Setting up the inbound/outbound "triangle"](#step-2--setting-up-the-inboundoutbound-triangle)
@@ -20,7 +19,7 @@ You need a fork called named <github-user>/open-liberty , a fork called was-libe
 
 **NOTE:**  The following highlighted commands are utilized from a Git-Bash command window.  Also ensure that you've started your SSH agent.
 
-![GitHub Triangular Workflow](https://github.ibm.com/was-liberty/WS-CD-Open/blob/master/images/OpenLibertyTriangularWorkflow.png)
+*TODO: Add "triangle" image
 
 First, create a directory on your local system to hold the source code.
 
@@ -32,11 +31,11 @@ Clone the main repository onto your local system via this command.  **NOTE**: We
 
 ```git clone git@github.com:OpenLiberty/open-liberty.git```
 
-Depending on your network (This takes ~5 minutes from RTP lab). If you have any type of failure delete the **libertyGit/open-liberty** folder and repeat the clone process.
+Depending on your network this could take a couple of minutes. If you have any type of failure delete the **libertyGit/open-liberty** folder and repeat the clone process.
 
 **If you run into checkout or SSH issues during the clone**, see the [Troubleshooting page](Troubleshooting-and-Common-problems) for help.
 
-Next, setup the second side of the triangle via this command (ensure you change **&lt;github-user&gt;** to your GitHub user name (this is your external github.com user, if that is different than your internal user name):
+Next, setup the second side of the triangle via this command (ensure you change **&lt;github-user&gt;** to your GitHub user name:
 
 ```cd open-liberty```
 
@@ -80,8 +79,7 @@ You will need to setup your 'master' branch since integration is the default:
 
 #### Step 3 : Build Open Liberty
 
-Follow the instructions at [Building Open Liberty](https://github.ibm.com/was-liberty/WS-CD-Open/wiki/Building-Open-Liberty-(Gradle-and-Eclipse)) to run a full build of your newly-cloned repository.
+Follow the instructions at [Building Open Liberty](Open-Liberty-Start-Step-C) to run a full build of your newly-cloned repository.
 
 * Overview [Liberty Start](Liberty-Start)
-* Next step: [Step C: Setting up a NEW **ws-cd-open** repository and workspace](Liberty-Start-Step-C)
-* Alternative step: [Step D: Converting an existing **ws-cd-open** repository and workspace](Liberty-Start-Step-D)
+* Next step: [Step C: Building Open Liberty](Open-Liberty-Start-Step-C)
