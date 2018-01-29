@@ -39,8 +39,6 @@ Follow these steps to deliver to the open-liberty repository:
 
      ```git pull```
 
-(After you have been doing this successfully for a while try ```./gradlew --parallel releaseNeeded``` which speeds up certain common scenarios.)
-
 3. Create a new feature branch to contain your code.
 
     ```git checkout -b <issue_number>-<short_name>```
@@ -53,6 +51,7 @@ Follow these steps to deliver to the open-liberty repository:
      ```./gradlew cnf:initialize``` **Initialize to the new branch**
 
      ```./gradlew releaseNeeded```
+(After you have been doing this successfully for a while try ```./gradlew --parallel releaseNeeded``` which speeds up certain common scenarios.)
 
 5. To run test buckets in open-liberty:
 
