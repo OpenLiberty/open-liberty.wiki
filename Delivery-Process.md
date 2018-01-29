@@ -15,13 +15,6 @@ To do delivery work, you need to complete the following:
 * Ensure that you have read the [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
 * Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/master/cla/open-liberty-cla-individual.pdf)
 
-
-## Sync the repository
-
-**NOTE**: All **git** commands in the remainder of these steps are executed from a Git-Bash command window. Ensure that you've started your SSH agent:
-
-```eval "$(ssh-agent -s)"```
-
 ## Delivery Process
 Follow these steps to deliver to the open-liberty repository:
 
@@ -29,6 +22,10 @@ Follow these steps to deliver to the open-liberty repository:
 * Step 2 : [Pull Request](#step-3--pull-request)
 * Step 3 : [Code Review](#step-4--code-review)
 * Step 4 : [Clean-up and move to the next issue/defect](#step-7-clean-up-your-workspace)
+
+**NOTE**: All **git** commands in the remainder of these steps are executed from a Git-Bash command window. Ensure that you've started your SSH agent:
+
+```eval "$(ssh-agent -s)"```
 
 -----------------------------------------
 ### Step 1 : Development
