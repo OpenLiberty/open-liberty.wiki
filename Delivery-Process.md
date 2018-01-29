@@ -46,11 +46,13 @@ Follow these steps to deliver to the open-liberty repository:
     ```git push --set-upstream```
 
 4. Make your development code changes and then [re-build](Building-Open-Liberty)
+
      ```cd dev```
 
      ```./gradlew cnf:initialize``` **Initialize to the new branch**
 
      ```./gradlew releaseNeeded```
+
 (After you have been doing this successfully for a while try ```./gradlew --parallel releaseNeeded``` which speeds up certain common scenarios.)
 
 5. To run test buckets in open-liberty:
