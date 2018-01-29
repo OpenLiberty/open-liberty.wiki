@@ -1,37 +1,20 @@
 ## DRAFT! NOT READY
 
-* Overview [Liberty Start](Liberty-Start)
-* [OL delivery process](Delivery-Process#the-delivery-process)releaseNeeded
-* [CL delivery process](Delivery-Process#delivery-process-ws-cd-open)
+----------------------------------------
+* Overview [Open Liberty Start](Open-Liberty-Start)
 
-# Welcome to the WAS Liberty Delivery Process page!
+# Welcome to the Open Liberty Delivery Process page!
 
-This page details a step by step, developer focused view of the code delivery process for WAS Liberty with **two repositories**.
+This page details a step by step, developer focused view of the code delivery process for Open Liberty.
 
 **Ready to get started??**  Jump down to the [Delivery Process](#the-delivery-process) for a quick start, else read through whats changed in the next section.
 
-## Whats new? - We now have two git repositories!
-As of the **17.12 iteration**, we have two git repositories that hold our source code.  The **open-liberty** repository contains all the source code which is open sourced.  The **WS-CD-Open** repository still remains, but it will now only contain the closed source features that will remain proprietary.  
-
-_How does this two workspace setup work?_
-
-Basically you'll have two repos each with a corresponding Eclipse workspace.  You should have already set that up in the [Liberty Start](Liberty-Start) instructions.  The sync process below builds the open-liberty artifacts and then takes those artifacts from open-liberty and pushes them over into the WS-CD-Open workspace so that everything resolves for the complete product assembly. 
-
-_What does this mean if I want to contribute to the open-liberty repository?_
-
-This means that whatever you contribute will be out in the open for the world to see in a few weeks.  Therefore, make sure you write quality code and comments, and don't disclose anything that we wouldn't want the whole world to see.  Now would be a good time to read through the [IBM Open Source Participation Guidelines(OSPG)](https://w3-connections.ibm.com/wikis/home?lang=en-us#!/wiki/W783ba5fa6c1a_40b3_945a_07d0eb0115bd/page/OSPG) education if you skimmed past it in the Liberty-Start setup instructions.
-
-_How do the split repositories change the Delivery process?_
-
-The high-level process of developing, building, and reviewing stays pretty much the same, however the steps to do those tasks change slightly given the respective repository.  **The most important change is that you need to sync both repositories before you start working on a new issue**.  Also, things like **git issues and pull requests** are repository based - so you'll be doing those respective of which repo your making changes against.  Lastly, the open-liberty repo will not have any Pull Request references (ie linkages) to RTC defects since it will become open in the near future.
-
 ## Prerequisite
-To do delivery work for either repo, you need to complete the following:
+To do delivery work, you need to complete the following:
 
-* Complete the [Liberty Start](Liberty-Start) instructions up through **Step C** to setup your Eclipse development environments for **both repositories**.
-* Read and understand the overview for our [Build Pipeline](Build-Pipeline)
-* Ensure you have taken the [IBM Open Source Participation Guidelines(OSPG)](https://w3-connections.ibm.com/wikis/home?lang=en-us#!/wiki/W783ba5fa6c1a_40b3_945a_07d0eb0115bd/page/OSPG) education.
-* Next, follow the steps below for the repository where your issue exists.
+* Complete all of the [Open Liberty Start](Open-Liberty-Start) setup instructions.
+* Ensure that you have read the [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
+* Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/master/cla/open-liberty-cla-individual.pdf)
 
 
 ## The Delivery Process
