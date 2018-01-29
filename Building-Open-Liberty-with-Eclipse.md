@@ -7,7 +7,7 @@
 
     ```git clone git@github.com:OpenLiberty/open-liberty.git```
 
-For more detailed instructions on setting up your clone, [see here](Open-Liberty-Workspace).
+For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
 
 ----------------------------------------
 #### Step 2 : Import cloned projects to Eclipse
