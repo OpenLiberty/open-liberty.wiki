@@ -1,6 +1,6 @@
 ## DRAFT! NOT READY
 
-* Overview [Open Liberty Start](OpenLiberty-Start)
+* Overview [Open Liberty Start](Open-Liberty-Start)
 * Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Open-Liberty-Start-Step-B)
 
 ## Step A: Install and setup the required software
