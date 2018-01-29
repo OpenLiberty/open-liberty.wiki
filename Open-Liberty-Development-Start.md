@@ -4,7 +4,10 @@
 
 This page was created to get a new user setup for developing Open Liberty. Open Liberty is licensed under EPL v-1.0.
 
-**If you have questions or need help** as you go through this process you can seek help at https://groups.io/g/openliberty
+**If you have questions or need help** as you go through this process you can seek help at
+1. [Open Liberty group.io](https://groups.io/g/openliberty)
+2. [OpenLibertyIO on Twitter](https://twitter.com/OpenLibertyIO)
+3. [open-liberty tag on stackoverflow](https://stackoverflow.com/questions/tagged/open-liberty)
 
 -----------------------------------
 ## Contributing to Open Liberty
