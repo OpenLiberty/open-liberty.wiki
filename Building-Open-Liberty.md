@@ -21,7 +21,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     ```cd open-liberty/dev```
     
-    ```./gradlew cnf:initialize``` **You should only have to run this command on the initial setup of the repo**
+    ```./gradlew cnf:initialize```
 
     ```./gradlew assemble```
 
