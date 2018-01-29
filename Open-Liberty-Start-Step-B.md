@@ -1,7 +1,7 @@
 ## DRAFT! NOT READY
 
 * Overview [Open Liberty Development Start](Open-Liberty-Development-Start)
-* Next step: [Step C: Setting up a new Open Liberty repository and workspace](Open-Liberty-Start-Step-C)
+* Next step: [Step C: Building Open Liberty](Open-Liberty-Start-Step-C)
 
 ## Step B: Setting up the Open Liberty repository and workspace.
 
