@@ -93,6 +93,9 @@ The following steps can be completed to import the forked clone into Eclipse.
    ``` ./gradlew cnf:initialize ```  **You should only have to run this command on the initial setup of the repo**
 
    ``` ./gradlew releaseNeeded```
+This task releases all projects to the local releaseRepo. The final openliberty zip can be found in
+    
+    ```open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip```
 
    Some common errors when running the command above:
 
