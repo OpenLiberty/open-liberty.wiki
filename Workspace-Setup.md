@@ -1,7 +1,7 @@
 ## DRAFT! NOT READY
 
 -----------------------------------
-* Overview [Open Liberty Development Start](Open-Liberty-Development-Start)
+* Overview [Open Liberty Development](Open-Liberty-Development)
 * Next step: [Step C: Building Open Liberty](Building-Open-Liberty)
 OR
 * Next step: [Step C: Building Open Liberty with Eclipse](Building-Open-Liberty-with-Eclipse)
@@ -87,5 +87,5 @@ You will need to setup your 'master' branch since integration is the default:
 
 Follow the instructions at [Building Open Liberty](Building-Open-Liberty) to run a full build of your newly-cloned repository.
 
-* Overview [Liberty Start](Liberty-Start)
+* Overview [Open Liberty Development](Open-Liberty-Development)
 * Next step: [Step C: Building Open Liberty](Building-Open-Liberty)
