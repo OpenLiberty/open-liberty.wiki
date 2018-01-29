@@ -1,18 +1,22 @@
 ## DRAFT! NOT READY
 
+----------------------------------------
 ## Building Open Liberty
 
-This assumes that you have already cloned an Open Liberty repository (either the [external development repository](https://github.ibm.com/was-liberty/WS-CD-Open/wiki/Liberty-Start-Step-B) for forward development or the [internal service repository](https://github.ibm.com/was-liberty/WS-CD-Open/wiki/Setting-up-a-new-open-liberty-service-repository) for creating iFixes against an existing fixpack.
+This assumes that you have already cloned an [Open Liberty repository](Open-Liberty-Workspace).
 
 The directory containing your cloned repository (e.g. /home/gpicher/libertyGit/open-liberty as an example of a development repository, or /home/gpicher/libertyGit/open-liberty-service as an example of a service repository) will be referred to as <ol_clone_dir>.
 
-* Step 1 : [Import fork clone projects to Eclipse](#step-1--import-fork-clone-projects-to-eclipse)
+Building Open Liberty in eclipse is optional (Steps 1 and 3). If you only want to build from the command line then only Step 2 is required.
+
+* Step 1 : [Optional - Import fork clone projects to Eclipse](#step-1--import-fork-clone-projects-to-eclipse)
 * Step 2 : [Run a Gradle build](#step-2-run-a-gradle-build)
-* Step 3 : [Run a project build all](#step-3-eclipse-build-all)
+* Step 3 : [Optional - Run a project build all](#step-3-eclipse-build-all)
 
-#### Step 1 : Import fork clone projects to Eclipse
+----------------------------------------
+#### Step 1 : Optional - Import fork clone projects to Eclipse
 
-The following steps can be completed to import the forked clone into Eclipse.   Ensure that you use the eclipse installation which included Bnd Tools.
+The following steps can be completed to import the forked clone into Eclipse.
 
 1. Ensure you **turn off build automatically** in Eclipse (click Project and ensure that Build Automatically is not checked).
 
@@ -79,9 +83,8 @@ The following steps can be completed to import the forked clone into Eclipse.   
 
 5. At this point, you should have all the projects into your Eclipse work space similar to what you have with the old RTC work space creation.
 
+----------------------------------------
 #### Step 2: Run a Gradle build
-
-* **IMPORTANT** - Artifactory integration **requires** passing credentials when running local builds. [Follow the steps in this link to configure Artifactory locally](Gradle-Build-changes-to-use-Artifactory)
 
 * To run a gradle build do the following:
 
@@ -99,6 +102,7 @@ The following steps can be completed to import the forked clone into Eclipse.   
    **ERROR** Expiring Daemon because JVM Tenured space is exhausted   
    **Solution** did you edit the gradle.properties file to reduce -Xmx2048 to 1024M ? Why would you do that? Undo it.
 
+----------------------------------------
 #### Step 3: Eclipse Build All
 To ensure all the Bnd Bundle paths resolve for bndtools inside of Eclipse for your **open-liberty** workspace, ensure you do a **Project -> Build All**.
 
