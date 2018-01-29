@@ -3,7 +3,7 @@
 ----------------------------------------
 ## Building Open Liberty
 
-This assumes that you have already cloned an [Open Liberty repository](Open-Liberty-Workspace). If you wish to build Open Liberty in Eclipse then follow these instructions first: [Building Open Liberty in Eclipse](Building-Open-Liberty-In-Eclipse)
+This assumes that you have already cloned an [Open Liberty repository](Open-Liberty-Workspace). If you wish to build Open Liberty with Eclipse then follow these instructions: [Building Open Liberty with Eclipse](Building-Open-Liberty-With-Eclipse)
 
 ------------------------------------------
 
