@@ -32,9 +32,10 @@ To start developing Open Liberty contributors must download the Eclipse IDE for 
 2. [Install Bnd Tools for your eclipse workspace](http://bndtools.org/installation.html)
 2. [Install the required JVM - Java 8](http://wiki.eclipse.org/Eclipse/Installation#Install_a_JVM). The IBM JDK (version 8 is required by Neon) can be downloaded from [IBM DeveloperWorks](https://developer.ibm.com/javasdk/downloads/sdk8/). _Mac users: Using Oracle (version >= 1.8.0-131) JDK works just fine._
 3. Configure [Eclipse to use the JVM](http://wiki.eclipse.org/Eclipse.ini).
-4. **Windows users performance tip:**  Same as above, always start the eclipse client with "Run as Administrator"
+4. *Windows users performance tip:*  Same as above, always start the eclipse client with "Run as Administrator"
 
-**Eclipse workspace directory:** Eclipse will prompt you to select a workspace directory at some point (typically before starting for the first time). Your Eclipse workspace can theoretically be created just about anywhere, however it is recommended that the Eclipse workspace directory is kept separate from your local git repository.
+*Eclipse workspace directory:* Eclipse will prompt you to select a workspace directory at some point (typically before starting for the first time). Your Eclipse workspace can theoretically be created just about anywhere, however it is recommended that the Eclipse workspace directory is kept separate from your local git repository.
+
 -----------------------------------
 #### Step 3 : Optional - Install ZenHub
 [Install ZenHub](https://www.zenhub.com/).
