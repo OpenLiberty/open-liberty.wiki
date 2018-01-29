@@ -2,7 +2,9 @@
 
 -----------------------------------
 * Overview [Open Liberty Development Start](Open-Liberty-Development-Start)
-* Next step: [Step C: Building Open Liberty](Open-Liberty-Start-Step-C)
+* Next step: [Step C: Building Open Liberty](Building-Open-Liberty)
+OR
+* Next step: [Step C: Building Open Liberty with Eclipse](Building-Open-Liberty-with-Eclipse)
 
 -----------------------------------
 ## Step B: Setting up the Open Liberty repository and workspace.
