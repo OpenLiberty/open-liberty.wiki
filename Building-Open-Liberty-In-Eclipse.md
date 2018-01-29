@@ -3,12 +3,11 @@
 ----------------------------------------
 ## Building Open Liberty in Eclipse
 
-This assumes that you have already cloned an [Open Liberty repository](Open-Liberty-Workspace).
-
-
 #### Step 1. Clone the repository to your system.
 
     ```git clone git@github.com:OpenLiberty/open-liberty.git```
+
+For more detailed instructions on setting up your clone, [see here](Open-Liberty-Workspace).
 
 ----------------------------------------
 #### Step 2 : Import cloned projects to Eclipse
