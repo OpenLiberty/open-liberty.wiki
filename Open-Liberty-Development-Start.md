@@ -8,16 +8,16 @@ This page was created to get a new user setup for developing Open Liberty. Open 
 ## Contributing to Open Liberty
 The Open Liberty community welcomes contributions at all levels but before doing so it is important to check out the **[Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)**. In particular, if you are contributing code changes via a pull request, you must signoff on the Contributor License Agreement.
 
-## Step A: [Install and setup the required software](Open-Liberty-Start-Step-A)
+## Step A: [Install and setup the required software](Open-Liberty-Development-Tools)
 
 [Installing Bnd Tools for your eclipse workspace](http://bndtools.org/installation.html)
 
 Since your eclipse workspace will be rather large, it is necessary to increase the max heap size.  You can do this in the $ECLIPSE_INSTALL_HOME/eclipse.ini file. <br>
 For OpenLiberty eclipse use at least: `-Xmx2048m`<br>
 
-## Step B: [Setting up the open-liberty git repository and Eclipse workspace](Open-Liberty-Start-Step-B)
+## Step B: [Setting up the open-liberty git repository and Eclipse workspace](Open-Liberty-Workspace)
 
-## Step C: [Building Open Liberty](Open-Liberty-Start-Step-C)
+## Step C: [Building Open Liberty](Building-Open-Liberty)
 
 ## Step D: [The Development Delivery Process](Open-Liberty-Delivery-Process)
 
