@@ -1,7 +1,7 @@
 ## DRAFT! NOT READY
 -----------------------------------
 * Overview [Open Liberty Development](Open-Liberty-Development)
-* Next step: [Step B: Setting up the Open Liberty git repository and Eclipse workspace](Workspace-Setup)
+* Next step: [Step B: Setting up the Open Liberty git repository](Workspace-Setup)
 -----------------------------------
 ## Install and setup the required software
 
