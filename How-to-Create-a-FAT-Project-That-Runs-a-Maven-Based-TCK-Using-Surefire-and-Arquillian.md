@@ -89,8 +89,7 @@ https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests#debugging-a-fat
 Editing the MvnUtils.java code to run mvnDebug instead of mvn
 ```
       mvnDebug -DforkCount=0 test
-or add the following to the cmd: 
-      "-Dmaven.surefire.debug=\"-DforkCount=0 -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8014 -Xnoagent -Djava.compiler=NONE\"";
+
 ```
 #### The surefire plugin can be caught with
 ```
