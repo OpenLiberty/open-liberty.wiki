@@ -1,4 +1,4 @@
-The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams.  The team membership is as follows:
+The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams. The team membership is as follows:
 
 * Blizzard (expertise: EJB, JPA, MDB)
     * Brian Decker([@brideck](https://github.com/brideck))
@@ -75,7 +75,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Emily Jiang ([@Emily-Jiang](https://github.com/Emily-Jiang))    
     * Neil Young ([@neilgsyoung](https://github.com/neilgsyoung))
 
-* Libra (expertise: documentation)
+* Libra (expertise: documentation, information development (ID))
     * Pam Helyar ([@helyarp](https://github.com/helyarp))    
     * Karen Deen ([@chirp1](https://github.com/chirp1))
     * Brandy Byrd ([@bsbyrd1](https://github.com/bsbyrd1))
