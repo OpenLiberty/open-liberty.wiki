@@ -74,3 +74,12 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Gordon Hutchison ([@hutchig](https://github.com/hutchig))
     * Emily Jiang ([@Emily-Jiang](https://github.com/Emily-Jiang))    
     * Neil Young ([@neilgsyoung](https://github.com/neilgsyoung))
+
+* Libra (expertise: documentation)
+    * Pam Helyar ([@helyarp](https://github.com/helyarp))    
+    * Karen Deen ([@chirp1](https://github.com/chirp1))
+    * Brandy Byrd ([@bsbyrd1](https://github.com/bsbyrd1))
+    * Robert Peterssen ([@rhpeters](https://github.com/rhpeters))
+    * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen)
+    * Sarah Ishida ([@sishida](https://github.com/sishida))    
+    * Laura Zdanski ([@lzdanski](https://github.com/lzdanski))
