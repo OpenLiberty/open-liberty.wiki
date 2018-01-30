@@ -83,4 +83,4 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen))
     * Sarah Ishida ([@sishida](https://github.com/sishida))    
     * Laura Zdanski ([@lzdanski](https://github.com/lzdanski))
-    * Brandi Swope ([@bcpswope](https://github.com/bcpswope))
+ 
