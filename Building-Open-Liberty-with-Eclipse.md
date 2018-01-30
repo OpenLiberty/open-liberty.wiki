@@ -9,7 +9,7 @@
 
 #### Step 1. Clone the repository to your system.
 
-    ```git clone git@github.com:OpenLiberty/open-liberty.git```
+    git clone git@github.com:OpenLiberty/open-liberty.git
 
 For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
 
