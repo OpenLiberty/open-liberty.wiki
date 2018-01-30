@@ -73,6 +73,43 @@ For a Liberty personal build on the EBC.
 Go to the Downloads tab; FAT Logs; File Name: fatoutput-myProject.zip -> myProject/results/...
 e.g. fatoutput-com.ibm.ws.microprofile.faulttolerance_fat_tck.zip Unzip then see {results/mvnOutput_TCK, results/junit.html/index.html, results/junit/TESTS-TestSuites.xml}
 
+### Debugging In Eclipse
+
+There are about 4 places/processes that one can catch with Eclipse: 
+
+#### The FAT bucket can be caught with: 
+
+https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests#debugging-a-fat
+```
+./gradlew com.ibm.ws.microprofile.config_fat_tck:buildandrun -Ddebug.framework
+```
+
+#### The Maven process the FAT launches can be caught with: 
+
+Editing the MvnUtils.java code to run mvnDebug instead of mvn
+```
+mvnDebug -DforkCount=0 test
+```
+#### The surefire plugin can be caught with
+```
+ mvn  -Dmaven.surefire.debug="-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8014" test
+```
+#### Archillian can be caught with
+```
+arquillian.xml
+ <property name="javaVmArguments">-agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n</property> 
+```
+### The Server Can be Caught With...
+Either run the server in debug mode and make sure you have. 
+```
+  <property name="allowConnectingToRunningServer">true</property>
+in arquillian.xml
+```
+
+
+
+
+
 # Useful Environment Variable Accessible in POMs, Surefire, Arquillian.xml
 
 ``` 
