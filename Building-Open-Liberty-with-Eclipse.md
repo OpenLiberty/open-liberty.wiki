@@ -9,15 +9,9 @@
 
 #### Step 1. Clone the repository to your system.
 
-1. For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
-
     ```git clone git@github.com:OpenLiberty/open-liberty.git```
 
 For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
-
-2. Add the IBM Open Liberty maven repository to your maven settings
-
-    Add `http://public.dhe.ibm.com/ibmdl/export/pub/software/openliberty/wasliberty-open-liberty/` as a server entry in `$HOME/.m2/settings.xml`.
 
 ----------------------------------------
 #### Step 2 : Import cloned projects to Eclipse
