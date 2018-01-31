@@ -7,10 +7,11 @@
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
 * Step 2 : [Install Java 8](#step-2--install-java-8)
-* Step 3 : [(Optional) Install Eclipse with and Bnd Tools](#step-3--optional-install-eclipse-with-bnd-tools)
-* Step 4 : [(Optional) SSH exchange instructions for GitHub](#step-4--optional-ssh-exchange-instructions-for-github)
-* Step 5 : [(Optional) Setup eGit SSH inside of Eclipse](#step-5--optional-setup-egit-ssh-inside-of-eclipse)
-* Step 6 : [(Optional) Install ZenHub](#step-6--optional-install-zenhub)
+* Step 3 : [(Optional) Install Eclipse with and Bnd Tools](#Step-3--Optional-Install-Eclipse-with-Bnd-Tools)
+* Step 4 : [(Optional) Install ZenHub](#step-4--optional-install-zenhub)
+* Step 5 : [(Optional) SSH exchange instructions for GitHub](#step-5--optional-ssh-exchange-instructions-for-github)
+* Step 6 : [(Optional) Setup eGit SSH inside of Eclipse](#step-6--optional-setup-egit-ssh-inside-of-eclipse)
+
 -----------------------------------
 #### Step 1 : Install Git runtime (and optionally a Git UI Client)
 * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
@@ -52,8 +53,10 @@ To start developing Open Liberty it is recommended that contributors download th
 
 -----------------------------------
 #### Step 4 : (Optional) Install ZenHub
+
 [Install ZenHub](https://www.zenhub.com/).
 ZenHub allows for viewing GitHub Issues on a task (aka kanban) board, and creation of Epic Issues.
+
 -----------------------------------
 #### Step 5 : (Optional) SSH exchange instructions for GitHub
 For an existing key do the following:
