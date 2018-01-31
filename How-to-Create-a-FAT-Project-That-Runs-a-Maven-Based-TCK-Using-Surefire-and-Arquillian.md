@@ -48,6 +48,11 @@ A server.xml element can ge used to grant permissions. For example:
    <javaPermission className="java.security.AllPermission"  name="*" actions="*" />
 ```
 
+The automated builds will test with Java 2 security if the following property is set:
+```
+global.java2.sec=true
+```
+
 ## Debugging
 ### Local Run Debugging
 
