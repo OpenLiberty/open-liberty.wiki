@@ -17,7 +17,10 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
 For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
 
-2. Run a gradle build.
+2. Add the IBM Open Liberty maven repository to your mavan settings
+    Add `http://public.dhe.ibm.com/ibmdl/export/pub/software/openliberty/wasliberty-open-liberty/` as a server in `$HOME/.m2/settings.xml`.
+
+3. Run a gradle build.
 
     ```cd open-liberty/dev```
     
@@ -25,7 +28,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     ```./gradlew assemble```
 
-3. Run the unit or FAT tests.
+4. Run the unit or FAT tests.
 
    ```./gradlew test``` for unit tests
    
@@ -33,7 +36,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
    
    **NOTE:** ```./gradlew build``` runs assemble and test targets
    
-4. Perform a local release
+5. Perform a local release
 
     ```./gradlew releaseNeeded```
     
