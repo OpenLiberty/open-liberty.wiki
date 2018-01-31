@@ -6,10 +6,11 @@
 ## Install and setup the required software
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
-* Step 2 : [Download and install Eclipse with and Bnd Tools](#step-2--download-and-install-eclipse-with-bnd-tools)
-* Step 3 : [Optional - SSH exchange instructions for GitHub](#step-3--ssh-exchange-instructions-for-github)
-* Step 4 : [Optional - Setup eGit SSH inside of Eclipse](#step-5--setup-egit-ssh-inside-of-eclipse)
-* Step 5 : [Optional - Install ZenHub](#step-5--install-zenhub)
+* Step 2 : [Download and install Java 8](#step-2--download-and-install-java-8)
+* Step 3 : [Optional - Download and install Eclipse with and Bnd Tools](#step-3--optional-download-and-install-eclipse-with-bnd-tools)
+* Step 4 : [Optional - SSH exchange instructions for GitHub](#step-4--optional-ssh-exchange-instructions-for-github)
+* Step 5 : [Optional - Setup eGit SSH inside of Eclipse](#step-5--optional-setup-egit-ssh-inside-of-eclipse)
+* Step 6 : [Optional - Install ZenHub](#step-6--optional-install-zenhub)
 -----------------------------------
 #### Step 1 : Install Git runtime (and optionally a Git UI Client)
 * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
@@ -24,24 +25,34 @@
 * If you don't want to use "vi" editor when writing up the description for your commits, point git to your favorite text editor:
 
    `$ git config --global core.editor 'c:/utility/emacs-24.3/bin/emacs.exe'`
+
 -----------------------------------
-#### Step 2 : Download and install Eclipse with Bnd Tools 
+
+#### Step 2 : Download and install Java 8
+Java 8 is the minimum version required to build Open Liberty.
+    - [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
+    - [OpenJDK](http://openjdk.java.net/)
+    - [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+Ensure that, once installed, The JDK is on your PATH.
+
+-----------------------------------
+#### Step 3 : Optional - Download and install Eclipse with Bnd Tools 
 To start developing Open Liberty contributors must download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  It is recommended to download Eclipse 4.6 (Neon) **or higher** which also includes the eGIT plugin.  Detailed installation instructions along with Java JRE/JDK requirements can be found at this link [Eclipse/Installation](http://wiki.eclipse.org/Eclipse/Installation):
 
 1. [Download and install Eclipse Neon](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon3)
 2. [Install Bnd Tools for your eclipse workspace](http://bndtools.org/installation.html)
-2. [Install the required JVM - Java 8](http://wiki.eclipse.org/Eclipse/Installation#Install_a_JVM). The IBM JDK (version 8 is required by Neon) can be downloaded from [IBM DeveloperWorks](https://developer.ibm.com/javasdk/downloads/sdk8/). _Mac users: Using Oracle (version >= 1.8.0-131) JDK works just fine._
 3. Configure [Eclipse to use the JVM](http://wiki.eclipse.org/Eclipse.ini).
 4. **Windows users performance tip:**  Same as above, always start the eclipse client with "Run as Administrator"
 
 **Eclipse workspace directory:** Eclipse will prompt you to select a workspace directory at some point (typically before starting for the first time). Your Eclipse workspace can theoretically be created just about anywhere, however it is recommended that the Eclipse workspace directory is kept separate from your local git repository.
 
 -----------------------------------
-#### Step 3 : Optional - Install ZenHub
+#### Step 4 : Optional - Install ZenHub
 [Install ZenHub](https://www.zenhub.com/).
 ZenHub allows for viewing GitHub Issues on a task (aka kanban) board, and creation of Epic Issues.
 -----------------------------------
-#### Step 4 : Optional - SSH exchange instructions for GitHub
+#### Step 5 : Optional - SSH exchange instructions for GitHub
 For an existing key do the following:
 * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
 * Add your existing SSH key to your GitHub account via [these instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
@@ -54,7 +65,7 @@ For a new SSH key do the following:
 
 ```eval "$(ssh-agent -s)"```
 -----------------------------------
-#### Step 5 : Optional - Setup eGit SSH inside of Eclipse
+#### Step 6 : Optional - Setup eGit SSH inside of Eclipse
  
 * Inside of Eclipse navigate to Window -> Preferences -> General -> Network Connections -> SSH2.
 * On the General tab, ensure that the "SSH2 home" setting is pointing to the location where your key is stored.
