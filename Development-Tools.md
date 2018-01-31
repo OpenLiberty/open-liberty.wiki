@@ -6,13 +6,14 @@
 ## Install and setup the required software
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
-* Step 2 : [Install Java 8](#step-2--install-java-8)
-* Step 3 : [(Optional) SSH exchange instructions for GitHub](#step-3--optional-ssh-exchange-instructions-for-github)
+* Step 2 : [SSH exchange instructions for GitHub](#step-2--ssh-exchange-instructions-for-github)
+* Step 3 : [Install Java 8](#step-3--install-java-8)
 * Step 4 : [(Optional) Install Eclipse with Bnd Tools](#step-4--optional-install-eclipse-with-bnd-tools)
 * Step 5 : [(Optional) Install ZenHub](#step-5--optional-install-zenhub)
 * Step 6 : [(Optional) Setup eGit SSH inside of Eclipse](#step-6--optional-setup-egit-ssh-inside-of-eclipse)
 
 -----------------------------------
+
 #### Step 1 : Install Git runtime (and optionally a Git UI Client)
 * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
 * [Download](https://git-lfs.github.com/) and install Git Large File Storage (LFS).
@@ -29,22 +30,7 @@
 
 -----------------------------------
 
-#### Step 2 : Install Java 8
-Java 8 is the minimum version required to build Open Liberty. Popular choices are:
-
-* [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
-* [OpenJDK](http://openjdk.java.net/)
-* [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
-
-For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
-
-* [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
-
-Once installed, ensure that the JDK is on your PATH.
-
------------------------------------
-
-#### Step 3 : (Optional) SSH exchange instructions for GitHub
+#### Step 2 : SSH exchange instructions for GitHub
 For an existing key do the following:
 * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
 * Add your existing SSH key to your GitHub account via [these instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
@@ -56,6 +42,21 @@ For a new SSH key do the following:
 **NOTE**: All **git** commands which touch the network (fetch, push, pull) use SSH authentication. Ensure that you've started your SSH agent:
 
 ```eval "$(ssh-agent -s)"```
+
+-----------------------------------
+
+#### Step 3 : Install Java 8
+Java 8 is the minimum version required to build Open Liberty. Popular choices are:
+
+* [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
+* [OpenJDK](http://openjdk.java.net/)
+* [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
+
+* [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
+
+Once installed, ensure that the JDK is on your PATH.
 
 -----------------------------------
 
