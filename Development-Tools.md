@@ -31,12 +31,14 @@
 
 #### Step 2 : Install Java 8
 Java 8 is the minimum version required to build Open Liberty. Popular choices are:
-    * [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
-    * [OpenJDK](http://openjdk.java.net/)
-    * [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+* [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
+* [OpenJDK](http://openjdk.java.net/)
+* [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
-    * [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
+
+* [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
 
 Once installed, ensure that the JDK is on your PATH.
 
