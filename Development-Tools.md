@@ -6,7 +6,7 @@
 ## Install and setup the required software
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
-* Step 2 : [Download and install Java 8](#step-2--download-and-install-java-8)
+* Step 2 : [Install Java 8](#step-2--install-java-8)
 * Step 3 : [Optional - Download and install Eclipse with and Bnd Tools](#step-3--optional-download-and-install-eclipse-with-bnd-tools)
 * Step 4 : [Optional - SSH exchange instructions for GitHub](#step-4--optional-ssh-exchange-instructions-for-github)
 * Step 5 : [Optional - Setup eGit SSH inside of Eclipse](#step-5--optional-setup-egit-ssh-inside-of-eclipse)
@@ -28,13 +28,16 @@
 
 -----------------------------------
 
-#### Step 2 : Download and install Java 8
-Java 8 is the minimum version required to build Open Liberty.
+#### Step 2 : Install Java 8
+Java 8 is the minimum version required to build Open Liberty. Popular choices are:
     - [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
     - [OpenJDK](http://openjdk.java.net/)
     - [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
-Ensure that, once installed, The JDK is on your PATH.
+For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
+    - [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
+
+Once installed, ensure that the JDK is on your PATH.
 
 -----------------------------------
 #### Step 3 : Optional - Download and install Eclipse with Bnd Tools 
