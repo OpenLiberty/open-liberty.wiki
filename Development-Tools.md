@@ -7,7 +7,7 @@
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
 * Step 2 : [Install Java 8](#step-2--install-java-8)
-* Step 3 : [Optional - Download and install Eclipse with and Bnd Tools](#step-3--optional-download-and-install-eclipse-with-bnd-tools)
+* Step 3 : [Optional - Install Eclipse with and Bnd Tools](#step-3--optional-install-eclipse-with-bnd-tools)
 * Step 4 : [Optional - SSH exchange instructions for GitHub](#step-4--optional-ssh-exchange-instructions-for-github)
 * Step 5 : [Optional - Setup eGit SSH inside of Eclipse](#step-5--optional-setup-egit-ssh-inside-of-eclipse)
 * Step 6 : [Optional - Install ZenHub](#step-6--optional-install-zenhub)
@@ -30,18 +30,18 @@
 
 #### Step 2 : Install Java 8
 Java 8 is the minimum version required to build Open Liberty. Popular choices are:
-    - [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
-    - [OpenJDK](http://openjdk.java.net/)
-    - [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+    * [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
+    * [OpenJDK](http://openjdk.java.net/)
+    * [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
-    - [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
+    * [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
 
 Once installed, ensure that the JDK is on your PATH.
 
 -----------------------------------
-#### Step 3 : Optional - Download and install Eclipse with Bnd Tools 
-To start developing Open Liberty contributors must download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  It is recommended to download Eclipse 4.6 (Neon) **or higher** which also includes the eGIT plugin.  Detailed installation instructions along with Java JRE/JDK requirements can be found at this link [Eclipse/Installation](http://wiki.eclipse.org/Eclipse/Installation):
+#### Step 3 : Optional - Install Eclipse with Bnd Tools 
+To start developing Open Liberty it is recommended that contributors download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  It is recommended to download Eclipse 4.6 (Neon) **or higher** which also includes the eGIT plugin.  Detailed installation instructions along with Java JRE/JDK requirements can be found at this link [Eclipse/Installation](http://wiki.eclipse.org/Eclipse/Installation):
 
 1. [Download and install Eclipse Neon](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon3)
 2. [Install Bnd Tools for your eclipse workspace](http://bndtools.org/installation.html)
