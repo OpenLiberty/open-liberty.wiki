@@ -32,6 +32,10 @@ First, create a directory on your local system to hold the source code.
 
 ```cd libertyGit```
 
+Windows users: Set this config flag to allow file paths to go beyond 260 chars.
+
+```git config --global core.longpaths true```
+
 Clone the main repository onto your local system via this command.  **NOTE**: We're using git lfs (large file storage) to track some of our large binary files.
 
 ```git clone git@github.com:OpenLiberty/open-liberty.git```
