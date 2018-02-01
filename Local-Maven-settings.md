@@ -1,4 +1,4 @@
-"<servers>
+<servers>
 
 <server>
 
@@ -47,4 +47,4 @@
 
 </profile>
 
-</profiles>"
+</profiles>
