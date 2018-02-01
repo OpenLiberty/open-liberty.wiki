@@ -3,6 +3,7 @@ Table of Contents
 
   * [Overview of Functional Acceptance Tests (FAT)](#overview)
   * [FAT Project Layout](#fat-project-layout)
+     * [TCK Projects](#tck-projects)
   * [How to run an existing FAT](#how-to-run-an-existing-fat)
      * [To run an entire FAT](#to-run-an-entire-fat-use-the-command)
      * [To run only a single test class in a FAT](#to-run-only-a-single-test-class-in-a-fat-use-the-command)
