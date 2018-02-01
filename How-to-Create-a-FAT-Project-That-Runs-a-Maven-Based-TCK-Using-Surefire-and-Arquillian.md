@@ -32,7 +32,10 @@ that can be used in the pom.xml. The prefix of the absolute path location comes 
 
 If you look at the arquillian.xml file you will see that the arquillian server configuration is set up in a similar fashion using environment variables. These are all set from the Simplicity framework's LibertyServer that is used in the JUnit testcase front end.
 
-When running a tckFat in your laptop then you should include IBM's artifactory in the set of places your local mvn will look at. Update your maven settings `~/.m2/settings.xml` to add artifactory... [example settings.xml](Local-Maven-settings)
+When running a tckFat in your laptop you need to have maven isntalled and on the path and you should include IBM's artifactory in the set of places your local mvn will look at
+(an alternative is to get maven to put all the needed jars in your local cache maven repo).
+
+Update your maven settings `~/.m2/settings.xml` to add artifactory... [example settings.xml](Local-Maven-settings)
 
 The TCK's TestNg tests all output report data in XML format. These raw XML files are copied into the same place and format that the Simplicity Tests' raw reports go to BEFORE the html report is created. Thus the final Simplicity HTML report will include all the TCK tests individually reported and TCK and LibertyFat tests can be freely mixed in the same FAT bucket if desired (for example testing non TCK issues like ranges) and will all appear in one HTML report directory and index.html summary in the usual places. 
 
