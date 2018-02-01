@@ -31,7 +31,7 @@
 <enabled>false</enabled>
 </snapshots>
 <name>libs-release</name>
-<url>http://localhost:8081/artifactory/libs-release</url>
+<url> http://localhost:8081/artifactory/libs-release </url>
 
 </repository>
 <repository>
@@ -39,7 +39,7 @@
 <id>snapshots</id>
 <snapshots />
 <name>libs-snapshot</name>
-<url>http://localhost:8081/artifactory/libs-snapshot</url>
+<url> http://localhost:8081/artifactory/libs-snapshot </url>
 
 </repository>
 
