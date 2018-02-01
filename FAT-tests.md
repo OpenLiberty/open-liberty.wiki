@@ -299,14 +299,28 @@ If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the 
 
 ## Java 2 Security testing
 
-OpenLiberty is supposed to work with Java 2 Security (j2sec) enabled.  To enable j2sec add `websphere.java.security` to the bootstrapping.properties file of a server.  Alternatively, this property can be programatically added to the bootstrapping.properties file of all servers by using `-Dglobal.java2.sec=true`, for example:
+OpenLiberty allows running with Java 2 Security (j2sec) enabled, and so the `buildandrun` task runs with j2sec enabled by default to test this scenario.
+
+This can be disabled by using `-Dglobal.java2.sec=false`, for example:
+  
 ```
-./gradlew build.example_fat:buildandrun -Dglobal.java2.sec=true
+./gradlew build.example_fat:buildandrun -Dglobal.java2.sec=false
 ```
 
-Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  To help with this, you can specify `-Dglobal.debug.java2.sec=true`, and a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log` which will contain unique occurrences of AccessControlExceptions.
+Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  It also can be a slow, iterative process to fix the issues one at a time.
 
-Alternatively, you can specify `websphere.java.security.unique=true` in the bootstrap.properties file.
+To speed up this process, you can use the following -D property combinations: 
+
+```
+./gradlew build.example_fat:buildandrun -Dglobal.java2.sec=false -Dglobal.debug.java2.sec=true
+```
+This will log j2sec issues, but "catch" the exception and continue execution of the test bucket (to flush out the issues more quickly).
+
+In this case, a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log`, and even more detailed information about the full list of  AccessControlException(s) will be contained within each of these server's console logs.
+
+### j2sec bootstrap.properties 
+The -D properties above cause the test framework to generate properties within each server's  `${server.config.dir}/bootstrap.properties` file, and so the properties in this file can be edited directly by the experienced user (as in the example below).   Note because of the test framework writing to these properties, simply editing the `bootstrap.properties` in the test source will not necessarily help (since the framework will add its own values).  See this [Knowledge Center article](https://www.ibm.com/support/knowledgecenter/en/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/cwlp_java2security.html) for more info.
+
 
 **If a server should NOT run with java 2 security ever**<br>
 Add this to the `${server.config.dir}/bootstrap.properties` file for the server you want to permanently disable java 2 security for:
