@@ -1,3 +1,4 @@
+```
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
@@ -306,3 +307,4 @@ under the License.
     <activeProfile>artifactory</activeProfile>
   </activeProfiles>
 </settings>
+```
