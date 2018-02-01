@@ -1,3 +1,7 @@
+When running a tckFat in your laptop then you should include IBM's artifactory in the set of places your local mvn will look at. Update your maven settings ~/.m2/settings.xml to add artifactory...
+
+Embedded from [How-to-Create-a-FAT-Project-That-Runs-a-Maven-Based-TCK-Using-Surefire-and-Arquillian]
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 
