@@ -28,7 +28,7 @@ The example FAT project is `build.example_fat` and can be used as a minimalistic
 
 ### TCK projects
 
-Note that TCK projects follow a slightly different layout and required mvn to be installed when run locally. See [here](How-to-Create-a-FAT-Project-That-Runs-a-Maven-Based-TCK-Using-Surefire-and-Arquillian) for more information on creating and running a TCK project. 
+Note that TCK projects follow a slightly different layout. A TCK project ends in `_fat_tck` and require `mvn` to be installed when run locally. See [here](How-to-Create-a-FAT-Project-That-Runs-a-Maven-Based-TCK-Using-Surefire-and-Arquillian) for more information on creating and running a TCK project. 
 
 ## FAT Project Layout
 
