@@ -115,7 +115,7 @@ public class SimpleTest { /* ... */ }
 
 ### Controlling server lifecycle with LibertyServer
 
-The `LibertyServer` class gives the test client a POJO representation of an OpenLiberty server.  The easiest way to obtain an object instance is with the `@Server("<server_name>")` annotation.  With this object, you can do things like start and stop a server.
+The [`LibertyServer`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/topology/impl/LibertyServer.java) class gives the test client a POJO representation of an OpenLiberty server.  The easiest way to obtain an object instance is with the `@Server("<server_name>")` annotation.  With this object, you can do things like start and stop a server.
 
 An example usage typically looks like:
 ```java
@@ -144,7 +144,7 @@ Typically FATs build application artifacts at FAT runtime using an open source l
 
 The official ShrinkWrap javadoc can be found here: [ShrinkWrap API 1.2.3 API](https://repository.jboss.org/nexus/content/repositories/unzip/org/jboss/shrinkwrap/shrinkwrap-api/1.2.3/shrinkwrap-api-1.2.3-javadoc.jar-unzip/index.html)
 
-The ShrinkWrap API can get a little verbose, so we have a `ShrinkHelper` class to make conventional operations more concise.  A few useful ones are:
+The ShrinkWrap API can get a little verbose, so we have a [`ShrinkHelper`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/com/ibm/websphere/simplicity/ShrinkHelper.java) class to make conventional operations more concise.  A few useful ones are:
 
 - `ShrinkHelper.defaultApp(LibertyServer s, String appName, String... packages)`<br> Builds an artifact named `<appName>.war` which includes resources from `test-applications/<appName>/resources/` and the specified java packages.  Also exports the .war to the indicated LibertyServer's `${server.config.dir}/apps/` directory.
 - `ShrinkHelper.defaultDropinApp(LibertyServer s, String appName, String... packages)`<br>  The same thing as `ShrinkHelper#defaultApp` except it exports the .war to the `${server.config.dir}/dropins/`, which means no server.xml configuration is needed for the application.
@@ -158,9 +158,9 @@ The ShrinkWrap API can get a little verbose, so we have a `ShrinkHelper` class t
 There is a test-only feature in Liberty called `componentTest-1.0` which will provide some common utilities for FAT test apps.  
 
 - If the `componentTest-1.0` feature is enabled in server.xml, then JUnit will be made available to test applications.  This is useful for being able to do server-side assertions.
-- If the `componentTest-1.0` feature is enabled in server.xml, the `FATServlet` class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
+- If the `componentTest-1.0` feature is enabled in server.xml, the [`FATServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.componenttest/src/componenttest/app/FATServlet.java) class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
 
-### Declaring test methods on the server side using `@TestServlet`
+### Declaring test methods on the server side using [`@TestServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/annotation/TestServlet.java)
 
 **Without @TestServlet**<br>
 With standard JUnit a "test stub" would be needed on the client side for each server-side test.  For example:
@@ -230,7 +230,7 @@ If you are using the Eclipse IDE, you can attach the debugger by selecting `Libe
 
 A FAT project should run in 5 minutes or less, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
 
-The simplicity test framework has an `@Mode` annotation for this purpose.  There are two primary modes: `LITE` and `FULL`, with `LITE` being the default mode.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
+The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  There are two primary modes: `LITE` and `FULL`, with `LITE` being the default mode.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
 public class MyTest {
   @Test
@@ -344,7 +344,7 @@ public class FATSuite {
                     .andWith(FeatureReplacementAction.EE8_FEATURES());
 }
 ```
-Note that when using the `FeatureReplacementAction.EE8_FEATURES` action, the additional test iteration will be skipped automatically if the java level is less than Java 8.
+Note that when using the `FeatureReplacementAction.EE8_FEATURES` [action](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/EE8FeatureReplacementAction.java), the additional test iteration will be skipped automatically if the java level is less than Java 8.
 
 For a more fine-grained approach, the `RepeatTests` class rule can also be applied to individual test classes, for example:
 ```java
@@ -394,3 +394,5 @@ And a custom action could be used as:
   public static RepeatTests r = RepeatTests.withoutModification()
                                            .andWith(new RepeatTestsWithDB2(/* db2 database info */));
 ```
+
+If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
