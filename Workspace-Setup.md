@@ -1,6 +1,3 @@
-## DRAFT! NOT READY
-
------------------------------------
 * Overview [Open Liberty Development](Open-Liberty-Development)
 * Next step: [Step C: Building Open Liberty](Building-Open-Liberty)
 OR
