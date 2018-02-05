@@ -21,14 +21,14 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
    **Mac Users**. Places to look: 
 
-   /Applications/Eclipse.app/Contents/Eclipse/plugins/org.apache.ant_1.9.6.v201510161327
+   `/Applications/Eclipse.app/Contents/Eclipse/plugins/org.apache.ant_1.9.6.v201510161327`
 
-   ~/.p2/pool/plugins/org.apache.ant_1.9.6.v201510161327
+   `~/.p2/pool/plugins/org.apache.ant_1.9.6.v201510161327`
 
    **Mac and Oxygen Users**. You may need to use your locally installed Ant
    
    For example:
-   /Users/<user>/apache-ant-1.8.4
+   `/Users/<user>/apache-ant-1.8.4`
 
 4. If you're on **Windows**, ensure you **disable content assist proposals for user defined Ant tasks** (click Window -> Preferences -> Ant -> Editor -> Content Assist and uncheck "Provide proposals for user defined tasks (may lock referenced JAR files)")
 
