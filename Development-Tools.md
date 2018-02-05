@@ -1,5 +1,3 @@
-## DRAFT! NOT READY
------------------------------------
 * Overview [Open Liberty Development](Open-Liberty-Development)
 * Next step: [Step B: Setting up the Open Liberty git repository](Workspace-Setup)
 -----------------------------------
