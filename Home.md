@@ -1,6 +1,6 @@
 Welcome to the open-liberty wiki!
 
-**Useful links
+# Useful links
 
 * [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
 * [Open Liberty Development](Open-Liberty-Development)
