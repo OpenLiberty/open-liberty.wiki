@@ -1,6 +1,3 @@
-## DRAFT! NOT READY
-
-----------------------------------------
 * Overview [Open Liberty Development](Open-Liberty-Development)
 
 # Welcome to the Open Liberty Delivery Process page!
