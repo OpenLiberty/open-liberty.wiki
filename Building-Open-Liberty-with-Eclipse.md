@@ -6,7 +6,7 @@
 
 #### Step 1. Clone the repository to your system.
 
-    ```git clone git@github.com:OpenLiberty/open-liberty.git```
+    `git clone git@github.com:OpenLiberty/open-liberty.git`
 
 For more detailed instructions on setting up your clone, [see here](Workspace-Setup).
 
@@ -64,7 +64,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     5. Ensure that you modify the CRLF properties to use **input**.  This can be done via the command line in Git bash:
 
-       ```git config --global core.autocrlf input```
+       `git config --global core.autocrlf input`
 
        or via Eclipse by Windows -> Preferences -> Team -> Git -> Configuration.  Under the Repository Settings tab   highlight the **core** key, and click Add Entry.  Enter **core.autocrlf** as the key, and for the value enter **input**.
 
@@ -83,28 +83,28 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
 2. Run a gradle build.
 
-    ```cd open-liberty/dev```
+    `cd open-liberty/dev`
     
-    ```./gradlew cnf:initialize``` **You should only have to run this command on the initial setup of the repo**
+    `./gradlew cnf:initialize` **You should only have to run this command on the initial setup of the repo**
 
-    ```./gradlew assemble```
+    `./gradlew assemble`
 
 3. Run the unit or FAT tests.
 
-   ```./gradlew test``` for unit tests
+   `./gradlew test` for unit tests
    
-   ```./gradlew build.example_fat:buildandrun``` to run a [FAT project](https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests)
+   `./gradlew build.example_fat:buildandrun` to run a [FAT project](https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests)
    
-   **NOTE:** ```./gradlew build``` runs assemble and test targets
+   **NOTE:** `./gradlew build` runs assemble and test targets
    
 4. Perform a local release
 
-    ```./gradlew releaseNeeded```
+    `./gradlew releaseNeeded`
     
     **NOTE:** This task releases all projects to the local releaseRepo.
     The final openliberty zip can be found in
     
-    ```open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip```
+    `open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip`
 
 ----------------------------------------
 #### Step 4: Eclipse Build All
