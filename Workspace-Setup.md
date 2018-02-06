@@ -21,7 +21,7 @@ You need a fork called named <github-user>/open-liberty , a fork called was-libe
 
 **NOTE:**  The following highlighted commands are utilized from a Git-Bash command window.  Also ensure that you've started your SSH agent.
 
-*TODO: Add "triangle" image
+![GitHub Triangular Workflow](https://github.com/Open-Liberty/open-liberty/blob/integration/images/Triangular workflow - OL white.png)
 
 First, create a directory on your local system to hold the source code.
 
