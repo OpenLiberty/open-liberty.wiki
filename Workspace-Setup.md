@@ -19,9 +19,9 @@ You need a fork called named <github-user>/open-liberty , a fork called was-libe
 -----------------------------------
 #### Step 2 : Setting up the inbound/outbound "triangle"
 
-**NOTE:**  The following highlighted commands are utilized from a Git-Bash command window.  Also ensure that you've started your SSH agent.
-
 ![GitHub Triangular Workflow](https://github.com/OpenLiberty/open-liberty/blob/integration/images/Triangular%20workflow%20-%20OL%20white.png)
+
+**NOTE:**  The following highlighted commands are utilized from a Git-Bash command window.  Also ensure that you've started your SSH agent.
 
 First, create a directory on your local system to hold the source code.
 
@@ -68,9 +68,9 @@ You can run the following command to verify your triangle was created successful
 You should see output similar to the following:
 > $ git remote -v
 
-> my_fork git@github.com:naumann/open-liberty.git (fetch)
+> my_fork git@github.com:jdoe/open-liberty.git (fetch)
 
-> my_fork git@github.com:naumann/open-liberty.git (push)
+> my_fork git@github.com:jdoe/open-liberty.git (push)
 
 > origin  git@github.com:OpenLiberty/open-liberty.git (fetch)
 
