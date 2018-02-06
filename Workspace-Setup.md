@@ -41,11 +41,11 @@ Depending on your network this could take a couple of minutes. If you have any t
 
 **If you run into checkout or SSH issues during the clone**, see the [Troubleshooting page](Troubleshooting-and-Common-problems) for help.
 
-Next, setup the second side of the triangle via this command (ensure you change **&lt;github-user&gt;** to your GitHub user name:
+Next, setup the second side of the triangle via this command (ensure you change **jdoe** to your GitHub user name:
 
 ```cd open-liberty```
 
-```git remote add my_fork git@github.com:<github-user>/open-liberty.git```
+```git remote add my_fork git@github.com:jdoe/open-liberty.git```
 
 Next, configure the local repository to push your commits to the fork repository you created above:
 
