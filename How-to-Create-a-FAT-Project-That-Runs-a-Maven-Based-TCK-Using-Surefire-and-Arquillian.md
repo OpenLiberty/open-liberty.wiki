@@ -235,3 +235,34 @@ JUnit testcase generates. For example:
 cd ...fat_tck/publish/tckRunner/tck
 
 mvn clean test -Dwlp=/libertyGit/open-liberty/dev/build.image/wlp -Dtck_server=FATServer -Dtck_port=8010 -DtargetDirectory=/libertyGit/open-liberty/dev/com.ibm.ws.microprofile.faulttolerance_fat_tck/build/libs/autoFVT/results/tck -Dcom.ibm.websphere.org.eclipse.microprofile.faulttolerance=/libertyGit/open-liberty/dev/build.image/wlp/dev/api/stable/com.ibm.websphere.org.eclipse.microprofile.faulttolerance.1.0_1.0.18.jar -Dcom.ibm.ws.microprofile.faulttolerance=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.faulttolerance_1.0.18.jar -Dcom.ibm.ws.microprofile.config=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.config_1.0.18.jar -Dcom.ibm.ws.microprofile.config.cdi=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.config.cdi_1.0.18.jar -Dcom.ibm.ws.microprofile.faulttolerance.cdi=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.faulttolerance.cdi_1.0.18.jar -Dcom.ibm.websphere.org.eclipse.microprofile.config=/libertyGit/open-liberty/dev/build.image/wlp/dev/api/stable/com.ibm.websphere.org.eclipse.microprofile.config.1.1_1.2.18.jar -DsuiteXmlFile=tck-suite.xml
+
+
+# Running A TCK Locally From A Non Released Branch or Version
+
+The method to run a prototype or unreleased version of a TCK is as follows: 
+
+1.Get hold of the TCK by cloning the git repo that contains it. 
+2.Modify your tests to fit your requirements
+3.Optionally change the version in -project-/tck/pom.xml (you might need to add a version element if the pom references a parent as by default versions can be omitted in that case)
+4. mvn clean install to get the TCK test into your local repo. (mvn clean install | grep -i Installing is useful)
+5. Go to the open libery FAT as TCK project edit -project-/publish/tckRunner/tck/pom.xml
+6. Search for the equivalent of:
+```
+<dependency>
+            <groupId>org.eclipse.microprofile.config</groupId>
+            <artifactId>microprofile-config-tck</artifactId>
+            <version>${microprofile.config.version}</version>
+</dependency>
+and edit the version number to match what you did in step 3 above.
+```
+7.This will probably work if you have not changed the package names but you can check
+the tck-suite.xml file in -project-/publish/tckRunner/tck/ to check it will reference
+your new classes.
+8.Run the FAT TCK as normal.
+
+
+
+
+
+
+
