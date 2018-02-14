@@ -1,4 +1,4 @@
-Here is a settings from Felix Wong:
+Here is a settings.xml from Felix Wong:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -40,16 +40,16 @@ Here is a settings from Felix Wong:
 <server>
 
 <id>central</id>
-<username>admin</username>
-<password>\{DESede\}kFposSPUydYZg89Sy/o4wA==</password>
+<username>user</username>
+<password>password</password>
 
 </server>
 
 <server>
 
 <id>snapshots</id>
-<username>admin</username>
-<password>\{DESede\}kFposSPUydYZg89Sy/o4wA==</password>
+<username>user</username>
+<password>password</password>
 
 </server>
  
