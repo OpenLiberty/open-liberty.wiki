@@ -15,11 +15,9 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Fred Rowe ([@frowe](https://github.com/frowe))
     * Jim Stephens ([@jmstephensgit](https://github.com/jmstephensgit))
     * Joe Zoght ([@jzoght](https://github.com/jzoght))
-    * Liam Westby ([@realModusOperandi](https://github.com/realModusOperandi))
     * Mark Swatosh ([@mswatosh](https://github.com/mswatosh))
     * Nathan Rauh ([@njr-11](https://github.com/njr-11))
     * Nathan Mittlestat ([@nmittles](https://github.com/nmittles))
-    * Raymond Scott
 
 * OSGi Infrastructure (expertise: Classloading, Kernel, OSGi)
     * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
