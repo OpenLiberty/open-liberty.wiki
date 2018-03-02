@@ -1,3 +1,4 @@
+The following table is a mapping of common message IDs of interest in traditional WebSphere Application Server to message IDs in WebSphere Liberty. This table is not a complete mapping of all message IDs.
 
 |  T-WAS Code  |  T-WAS Message  |  Liberty Code  |  Liberty Message  |  Comments  |
 |----|-----|----|---|---|
