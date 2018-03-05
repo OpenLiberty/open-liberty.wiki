@@ -81,13 +81,22 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 ----------------------------------------
 #### Step 3: Run a Gradle build
 
-2. Run a gradle build.
+1. Run a gradle build.
 
     `cd open-liberty/dev`
     
     `./gradlew cnf:initialize` **You should only have to run this command on the initial setup of the repo**
 
-    `./gradlew assemble`
+    `./gradlew assemble` - This will compile and assemble bundles, but releaseNeeded is required to run any tests.
+
+2. After a successful assemble build.
+
+    `./gradlew releaseNeeded`
+
+    **NOTE:** This task releases all projects to the local releaseRepo.
+    The final openliberty zip can be found in
+    
+    `open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip`
 
 3. Run the unit or FAT tests.
 
@@ -96,15 +105,8 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
    `./gradlew build.example_fat:buildandrun` to run a [FAT project](https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests)
    
    **NOTE:** `./gradlew build` runs assemble and test targets
-   
-4. Perform a local release
+    
 
-    `./gradlew releaseNeeded`
-    
-    **NOTE:** This task releases all projects to the local releaseRepo.
-    The final openliberty zip can be found in
-    
-    `open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip`
 
 ----------------------------------------
 #### Step 4: Eclipse Build All
