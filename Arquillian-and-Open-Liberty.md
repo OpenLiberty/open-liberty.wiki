@@ -14,3 +14,8 @@ holds the current set of Arquillian related issues and the board:
 
 holds the current activity and priority order of what is being worked. Each issue is discussed in the
 individual issue.
+
+Removal of the internal IBM version i.e.
+#1462 delivery/effectiveness/use is currently blocked by 1463, 2506 and providing an external
+solution to #2485 and #2456. All 5 of these need to be fixed for us to be able to remove the
+use of the internal IBM Arquillian. 
