@@ -93,7 +93,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     `./gradlew releaseNeeded`
 
-    **NOTE:** This task releases all projects to the local releaseRepo.
+    **NOTE:** This task processes features and releases all projects to the local releaseRepo.
     The final openliberty zip can be found in
     
     `open-liberty\dev\cnf\release\dev\openliberty\<version>\openliberty-xxx.zip`
