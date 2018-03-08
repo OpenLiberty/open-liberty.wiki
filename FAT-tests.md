@@ -85,17 +85,18 @@ For example:
 ## Overview of how a FAT test runs
 
 When a FAT runs there are two or more JVMs in use:
- - A test-client side JVM which manages server lifecycle, deploys apps, and drives individual test cases on the server side
+ - A test-client side JVM which manages server lifecycle, deploys apps, and drives individual test cases on the server side.
  - An OpenLiberty server with zero or more test apps running on it.
 
 Most FATs use a test client to drive HTTP GET requests on a test servlet within a test application.  The steps for this style of FAT test is the following.
 
-1. Build packages everything needed to run the FAT into an autoFVT.zip archive
+1. The build packages everything needed to run the FAT into an autoFVT.zip archive.
 1. On an automated build, the autoFVT.zip for each FAT is built on the parent build machine.  Then the autoFVT.zip archives are distributed evenly among about a dozen child build engines where they will be extracted and run.  This allows us to pack about 36 hours of FAT tests into about 3 hours.
-1. Build unzips autoFVT.zip and starts a JUnit process with the class named `FATSuite` as the entry point.  Each test class in the `@SuiteClasses` will be run in sequence.
+1. The build unzips autoFVT.zip and starts a JUnit process with the class named `FATSuite` as the entry point.  Each test class in the `@SuiteClasses` will be run in sequence.
 1. Test class runs
    1. Test class `@BeforeClass` runs.  Typically applications are deployed to server and then server is started here.
-   1. Test client runs each test case in class in sequence.  Typically each test case is a single HTTP GET.  For example `GET http://localhost:8010/myApp/MyTestServlet?testMethod=myTest`  
+   1. Test client runs each test case in class in sequence.  Typically each test case is a single HTTP GET.  For example:  
+ `GET http://localhost:8010/myApp/MyTestServlet?testMethod=myTest`  
       1. Test application receives HTTP GET request via a Servlet.  For example, inside `MyTestServlet.doGet()` the `testMethod` parameter is checked, and reflection is used to invoke a method indicated by the parameter value, so `MyTestSevlet.myTest()` is invoked.  
       1. If the test case passes, the test servlet prints a well-known success message string to the HTTPServletResponse.  If the test case fails, the test servlet does not print the success message, and instead dumps the stack trace of the failure to the HTTPServletResponse.  
       1. Test client reads HTTPServletResponse.  If response contains well-known success message, the test passes.  If the success message is missing, fail the test case with the HTTPServletResponse content as the failure message.
