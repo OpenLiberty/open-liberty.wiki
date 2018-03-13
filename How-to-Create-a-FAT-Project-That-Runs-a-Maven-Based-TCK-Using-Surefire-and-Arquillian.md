@@ -210,6 +210,20 @@ variables.
                 </packages>
         </test>
 </suite>
+
+Note, if you use this to cherry pick particular methods such as:
+
+                        method.getName().contains("testBooleanLookupProgrammatically") || method.getName().contains("testEnvironmentConfigSource") 
+
+
+then you are likely to get an Arquillian error, 
+
+No TestRunnerAdaptor found, @BeforeSuite has not been called java.lang.IllegalStateException: No TestRunnerAdaptor found, @BeforeSuite has not been called
+
+the trick here is to add in:
+                         || method.getName().contains("arquillian")
+ so that the Arquillian utility methods, e.g. beforeTest and afterTest can be run.
+
 ```
 # TCK Has Failures (or might have in future) or Takes too Long
 
