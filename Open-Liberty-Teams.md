@@ -57,6 +57,8 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
 
 * Narwhals (expertise: z/OS Integration)
     * Mike Andrasak ([@uberskigeek](https://github.com/uberskigeek))
+    * Joe Archer ([@jarcher-IBM](https://github.com/jarcher-IBM))
+    * Kyle Berkoski ([@kberkos-public](https://github.com/kberkos-public))
     * Mike Ginnick ([@ginnick](https://github.com/ginnick))
     * Tim Kaczynski ([@kaczyns](https://github.com/kaczyns))
     * Ed Mezarina ([@mezarin](https://github.com/mezarin))
