@@ -16,6 +16,7 @@ While all issues should be descriptive, with these especially it should include:
 * Version of the server the problem was encountered
 * Instructions to reproduce
 * Any error messages or stacks relevant to the issue
+# If there's a known workaround
 
 ## Reasoning
 
