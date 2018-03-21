@@ -80,7 +80,9 @@ After making a change to OpenLiberty, run:
 
 ## Key Concepts
 
-1. TODO
+1. Review the [API specification](https://github.com/eclipse/microprofile-opentracing/blob/master/spec/src/main/asciidoc/microprofile-opentracing.asciidoc).
+1. A [`Span`](https://github.com/opentracing/opentracing-java/blob/release-0.30.0/opentracing-api/src/main/java/io/opentracing/BaseSpan.java#L18) represents an execution of code such as a JAX-RS web service method, a method annotated with `@Traced`, or an explicitly traced block of code. The `Span` is the main conceptual unit, representing a traced piece of code, how long it took, and any tags or baggage that add metadata to the span (e.g. the URL of a request).
+1. The "main" way to create a span is to use [`Tracer.buildSpan`](https://github.com/opentracing/opentracing-java/blob/release-0.30.0/opentracing-api/src/main/java/io/opentracing/Tracer.java#L23) with an operation name. When `startActive` is called, it returns an [`ActiveSpan`](https://github.com/opentracing/opentracing-java/blob/release-0.30.0/opentracing-api/src/main/java/io/opentracing/ActiveSpan.java) object which must be [`deactivate`d](https://github.com/opentracing/opentracing-java/blob/release-0.30.0/opentracing-api/src/main/java/io/opentracing/ActiveSpan.java#L46) (`ActiveSpan` implements `Closeable` so it can be wrapped in a [`try-with-resources`](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) statement to automatically close at the end of the block).
 
 ## Debugging
 
