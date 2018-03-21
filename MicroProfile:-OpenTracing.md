@@ -50,14 +50,6 @@ The TCK FAT is defined in the [tck-suite.xml](https://github.com/OpenLiberty/ope
 
 The logs of the TCK runner are in less `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/results/mvnOutput_TCK` and the logs of the server under test are in `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/output/servers/OpentracingTCKServer*/logs/trace.log`.
 
-When doing open source development additions to a new version of the TCK, you'll need to update `microprofile.opentracing.version` in the pom.xml above to something like `1.1-SNAPSHOT` and then build the TCK locally:
-
-    git clone https://github.com/eclipse/microprofile-opentracing
-    cd microprofile-opentracing
-    git checkout -b new_development
-    # make changes (including updating version to e.g. 1.1)
-    mvn install
-
 To run the TCK FAT, run:
 
     ./gradlew :com.ibm.ws.opentracing_fat:buildandrun
@@ -65,6 +57,15 @@ To run the TCK FAT, run:
 After making a change to OpenLiberty, run:
 
     ./gradlew assemble && ./gradlew releaseNeeded && ./gradlew :com.ibm.ws.opentracing_fat:buildandrun
+
+When doing open source development additions to a new version of the TCK, you'll need to update `microprofile.opentracing.version` in the pom.xml above to something like `1.1-SNAPSHOT` and then build the TCK locally:
+
+    git clone https://github.com/eclipse/microprofile-opentracing
+    cd microprofile-opentracing
+    git checkout -b new_development
+    # make changes (including updating version to e.g. 1.1)
+    mvn install
+    # Then go run com.ibm.ws.opentracing_fat:buildandrun
 
 # OpenLiberty OpenTracing Development
 
