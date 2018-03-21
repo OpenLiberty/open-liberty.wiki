@@ -25,7 +25,7 @@ To use MP OpenTracing in OpenLiberty, the user must create a user feature with a
 
 Additional configuration in `server.xml` may be needed for the particular user feature.
 
-The way the user feature works is that it uses an [OpenLiberty SPI through OpentracingTracerFactory](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.javadoc.liberty.doc/com.ibm.websphere.appserver.spi.opentracing_1.0-javadoc/com/ibm/ws/opentracing/tracer/OpentracingTracerFactory.html) to provider the Tracer implementation.
+The way the user feature works is that it uses an [OpenLiberty Service Provider Interface through OpentracingTracerFactory](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.javadoc.liberty.doc/com.ibm.websphere.appserver.spi.opentracing_1.0-javadoc/com/ibm/ws/opentracing/tracer/OpentracingTracerFactory.html) to provide the Tracer implementation.
 
 In addition to automatically tracing JAX-RS endpoints and clients, an application may additionally trace arbitrary Java classes used within a JAX-RS call, and/or disable or change the operation name of particular JAX-RS endpoints using an [injected `Tracer` and/or the `@Traced` annotation](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/twlp_dist_tracing_code_inst.html), respectively.
 
@@ -37,3 +37,7 @@ Important links:
 * Real time development chat on Gitter: https://gitter.im/eclipse/microprofile-opentracing
 * MicroProfile mailing list: https://groups.google.com/forum/#!forum/microprofile
 * Google Calendar which may show periodic "Open Tracing hangout" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
+
+## MP OpenTracing TCK
+
+MP OpenTracing has a [Technology Compatibility Toolkit (TCK)](https://github.com/eclipse/microprofile-opentracing/tree/master/tck) that's used to confirm that a Microprofile OpenTracing implementation (such as OpenLiberty) implements the MP OpenTracing specification.
