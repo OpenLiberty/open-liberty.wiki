@@ -48,7 +48,7 @@ The [original FAT tests](https://github.com/OpenLiberty/open-liberty/blob/integr
 
 The TCK FAT is defined in the [tck-suite.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/tck-suite.xml), the TCK runner [pom.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/pom.xml), and the [arquillian.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/src/test/resources/arquillian.xml). The original FAT tests are largely redundant with the TCK FAT tests but mainly they're kept around because they test just `opentracing-1.0` without `mpOpenTracing-1.0`.
 
-The logs of the TCK runner are in less `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/results/mvnOutput_TCK` and the logs of the server under test are in `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/output/servers/OpentracingTCKServer*/logs/trace.log`.
+The logs of the TCK runner are in `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/results/mvnOutput_TCK` and the logs of the server under test are in `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/output/servers/OpentracingTCKServer*/logs/trace.log`.
 
 To run the TCK FAT, run:
 
