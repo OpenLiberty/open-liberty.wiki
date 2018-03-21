@@ -19,8 +19,8 @@ The Server Configuration
 The Application Configuration  
 - XML parsing, config models, configurators, binding overrides
 
-The Containers  
-- Servlet, EJB, CDI...
+The Programming Models
+- Servlet, EJB, MicroProfile(?), CDI...
 
 The Transports  
 - HTTP, ORB, websockets
