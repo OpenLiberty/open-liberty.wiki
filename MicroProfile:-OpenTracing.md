@@ -47,3 +47,15 @@ The TCK tests are in [OpentracingClientTests](https://github.com/eclipse/micropr
 The [original FAT tests](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/fat/src/com/ibm/ws/testing/opentracing/test/FATOpentracing.java) use a different approach of the [`OpentracingMockTracer`](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/test-bundles/opentracing.mock/src/com/ibm/ws/opentracing/mock/OpentracingMockTracer.java) which wraps the MockTracer and uses a [`toString`](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/test-bundles/opentracing.mock/src/com/ibm/ws/opentracing/mock/OpentracingMockTracer.java#L118) method to send back the spans which the FAT checks. This is still the [default for the FAT user feature's tracer factory](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/test-bundles/opentracing.mock/src/com/ibm/ws/opentracing/mock/OpentracingMockTracerFactory.java#L70). However, the TCK requires that the Tracer is a MockTracer, but to simplify development, the TCK FAT uses the same user feature, so if `-DUSE_MOCK_TRACER=true` is set on the JVM, then `OpentracingMockTracerFactory` will return a `MockTracer` instead. This is set in the TCK server in its [`jvm.options` file](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/servers/OpentracingTCKServer/jvm.options).
 
 The TCK FAT is defined in the [tck-suite.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/tck-suite.xml), the TCK runner [pom.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/pom.xml), and the [arquillian.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/src/test/resources/arquillian.xml). The original FAT tests are largely redundant with the TCK FAT tests but mainly they're kept around because they test just `opentracing-1.0` without `mpOpenTracing-1.0`.
+
+When doing open source development additions to a new version of the TCK, you'll need to update `microprofile.opentracing.version` in the pom.xml above to something like `1.1-SNAPSHOT` and then build the TCK locally:
+
+    git clone https://github.com/eclipse/microprofile-opentracing
+    cd microprofile-opentracing
+    git checkout -b new_development
+    # make changes (including updating version to e.g. 1.1)
+    mvn install
+
+To run the TCK FAT, run:
+
+    ./gradlew :com.ibm.ws.opentracing_fat:buildandrun
