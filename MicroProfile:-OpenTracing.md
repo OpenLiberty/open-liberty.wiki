@@ -1,0 +1,5 @@
+# MicroProfile OpenTracing
+
+The [Eclipse MicroProfile](https://microprofile.io/) project is an [open collaboration between developers, the community, and vendors](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/rwlp_microprofile.html) to create a programming model for [microservices](https://www.ibm.com/blogs/insights-on-business/gbs-strategy/can-microservices-next-enabler-innovation/) applications which is complementary to JEE.
+
+The [Eclipse Microprofile OpenTracing project](https://github.com/eclipse/microprofile-opentracing/) defines the specification and an API for tracing JAX-RS web service operations as they flow into, within, between, and out of servers. This trace information can be fed to OpenTracing-compliant distributed tracing systems such as [Zipkin](https://zipkin.io/). Then, the distributed tracing systems may be used to track performance, diagnose problems, feed load distribution algorithms, etc.
