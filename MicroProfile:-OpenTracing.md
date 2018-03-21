@@ -10,7 +10,7 @@ The MP OpenTracing project is largely a wrapper around the [OpenTracing project]
 
 Important links:
 
-* MP OpenTracing specification: https://github.com/eclipse/microprofile-opentracing/blob/master/spec/src/main/asciidoc/microprofile-opentracing.asciidoc
+1. MP OpenTracing specification: https://github.com/eclipse/microprofile-opentracing/blob/master/spec/src/main/asciidoc/microprofile-opentracing.asciidoc
 
 # MP OpenTracing in OpenLiberty
 
@@ -33,10 +33,10 @@ In addition to automatically tracing JAX-RS endpoints and clients, an applicatio
 
 Important links:
 
-* Main development hub: https://github.com/eclipse/microprofile-opentracing/
-* Real time development chat on Gitter: https://gitter.im/eclipse/microprofile-opentracing
-* MicroProfile mailing list: https://groups.google.com/forum/#!forum/microprofile
-* Google Calendar which may show periodic "Open Tracing hangout" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
+1. Main development hub: https://github.com/eclipse/microprofile-opentracing/
+1. Real time development chat on Gitter: https://gitter.im/eclipse/microprofile-opentracing
+1. MicroProfile mailing list: https://groups.google.com/forum/#!forum/microprofile
+1. Google Calendar which may show periodic "Open Tracing hangout" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
 
 ## MP OpenTracing TCK
 
