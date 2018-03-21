@@ -48,6 +48,8 @@ The [original FAT tests](https://github.com/OpenLiberty/open-liberty/blob/integr
 
 The TCK FAT is defined in the [tck-suite.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/tck-suite.xml), the TCK runner [pom.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/pom.xml), and the [arquillian.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/com.ibm.ws.opentracing_fat/publish/tckRunner/tck/src/test/resources/arquillian.xml). The original FAT tests are largely redundant with the TCK FAT tests but mainly they're kept around because they test just `opentracing-1.0` without `mpOpenTracing-1.0`.
 
+The logs of the TCK runner are in less `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/results/mvnOutput_TCK` and the logs of the server under test are in `dev/com.ibm.ws.opentracing_fat/build/libs/autoFVT/output/servers/OpentracingTCKServer*/logs/trace.log`.
+
 When doing open source development additions to a new version of the TCK, you'll need to update `microprofile.opentracing.version` in the pom.xml above to something like `1.1-SNAPSHOT` and then build the TCK locally:
 
     git clone https://github.com/eclipse/microprofile-opentracing
@@ -85,3 +87,7 @@ After making a change to OpenLiberty, run:
 The following trace specification should be used for the most common issues:
 
     *=info:com.ibm.ws.opentracing*=all:com.ibm.ws.microprofile.opentracing*=all
+
+If there may be CDI issues:
+
+    *=info:com.ibm.ws.opentracing*=all:com.ibm.ws.microprofile.opentracing*=all:CDI=all:com.ibm.ws.cdi*=all
