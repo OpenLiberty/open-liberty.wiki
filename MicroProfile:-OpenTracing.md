@@ -4,13 +4,15 @@ The [Eclipse MicroProfile](https://microprofile.io/) project is an [open collabo
 
 The [Eclipse MicroProfile OpenTracing project](https://github.com/eclipse/microprofile-opentracing/) defines the specification and an API for tracing JAX-RS web service operations as they flow into, within, between, and out of servers. This trace information can be fed to [OpenTracing-compliant distributed tracing systems](http://opentracing.io/documentation/pages/supported-tracers.html) such as [Zipkin](https://zipkin.io/). Then, the distributed tracing systems may be used to display each JAX-RS call and how long it took, track performance, diagnose problems, feed load distribution algorithms, etc. This is particularly useful in a microservices architecture because such architectures often have many separate JVMs tied together with JAX-RS calls.
 
+The MP OpenTracing project is largely a wrapper around the [OpenTracing project](http://opentracing.io/) which provides a vendor-neutral open standard for distributed tracing and uses parts of [version 0.30.0 of its Java implementation](https://github.com/opentracing/opentracing-java/releases/tag/0.30.0).
+
 [Version 1.0 of OpenTracing](https://github.com/eclipse/microprofile-opentracing/releases/download/1.0/microprofile-opentracing.pdf) was delivered as part of [version 1.3](https://docs.google.com/presentation/d/1BYfVqnBIffh-QDIrPyromwc9YSwIbsawGUECSsrSQB0/edit#slide=id.p) of the overall MicroProfile.
 
 Important links:
 
 * MP OpenTracing specification: https://github.com/eclipse/microprofile-opentracing/blob/master/spec/src/main/asciidoc/microprofile-opentracing.asciidoc
 
-# OpenTracing in OpenLiberty
+# MP OpenTracing in OpenLiberty
 
 OpenLiberty contains two features to support OpenTracing: [opentracing-1.0](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.liberty.autogen.nd.doc/ae/rwlp_feature_opentracing-1.0.html) and [mpOpenTracing-1.0](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.liberty.autogen.nd.doc/ae/rwlp_feature_mpOpenTracing-1.0.html). `opentracing-1.0` was delivered before the MP OpenTracing 1.0 specification was finalized, and `mpOpenTracing-1.0` delivered the full specification compliance with [OpenTracing 1.0](https://github.com/eclipse/microprofile-opentracing/releases/tag/1.0). Therefore, unless a user is on a version of Liberty before `mpOpenTracing-1.0` was released, users should just use `mpOpenTracing-1.0` which a superset of `opentracing-1.0` and implicitly enables it.
 
@@ -24,3 +26,14 @@ To use MP OpenTracing in OpenLiberty, the user must create a user feature with a
 Additional configuration in `server.xml` may be needed for the particular user feature.
 
 The way the user feature works is that it uses an [OpenLiberty SPI through OpentracingTracerFactory](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.javadoc.liberty.doc/com.ibm.websphere.appserver.spi.opentracing_1.0-javadoc/com/ibm/ws/opentracing/tracer/OpentracingTracerFactory.html) to provider the Tracer implementation.
+
+In addition to automatically tracing JAX-RS endpoints and clients, an application may additionally trace arbitrary Java classes used within a JAX-RS call, and/or disable or change the operation name of particular JAX-RS endpoints using an [injected `Tracer` and/or the `@Traced` annotation](https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/twlp_dist_tracing_code_inst.html), respectively.
+
+# MP OpenTracing Development
+
+Important links:
+
+* Main development hub: https://github.com/eclipse/microprofile-opentracing/
+* Real time development chat on Gitter: https://gitter.im/eclipse/microprofile-opentracing
+* MicroProfile mailing list: https://groups.google.com/forum/#!forum/microprofile
+* Google Calendar which may show periodic "Open Tracing hangout" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
