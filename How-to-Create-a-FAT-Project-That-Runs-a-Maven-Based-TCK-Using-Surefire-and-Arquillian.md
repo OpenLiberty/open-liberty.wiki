@@ -3,7 +3,7 @@
 [Quickstart](#quickstart-if-you-already-run-the-tck-manually)  
 [Dynamically Download A TCK From GIT As Part of the TestRun](#creating-a-fat-bucket-to-dynamically-download-a-tck-branch-from-git)  
 [Java 2 Security](#java-2-security)  
-[Excluding Tests](#how-to-exclude-classes-where-the-testngxml-dtd-does-not-have-exclude-using-beanshell)
+[Excluding Tests](#how-to-exclude-classes-where-the-testngxml-dtd-does-not-have-exclude-using-beanshell)  
 [Debugging](#debugging)  
 [Useful Environment Variables](#useful-environment-variable-accessible-in-poms-surefire-arquillianxml)  
 
