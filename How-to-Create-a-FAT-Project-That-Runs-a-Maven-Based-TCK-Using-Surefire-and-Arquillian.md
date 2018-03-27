@@ -1,5 +1,10 @@
-##### Table of Contents  
-[Dynamically Download A TCK From GIT As Part of the TestRun](#creating-a-fat-bucket-to-dynamically-download-a-tck-branch-from-git)  
+##### Table of Contents
+  
+[Quickstart](#quickstart-if-you-already-run-the-tck-manually)  
+[Dynamically Download A TCK From GIT As Part of the TestRun](#creating-a-fat-bucket-to-dynamically-download-a-tck-branch-from-git)
+[Java 2 Security](#java-2-security)
+[Debugging](#debugging)
+[Useful Environment Variables](#useful-environment-variable-accessible-in-poms-surefire-arquillianxml)
 
 # Quickstart (If you already run the TCK manually)
 
@@ -122,7 +127,7 @@ Unfortunately, I have not been able to find out how to debug the Containers depl
 
 
 
-# Useful Environment Variable Accessible in POMs, Surefire, Arquillian.xml
+# Useful Environment Variables Accessible in POMs, Surefire, Arquillian.xml
 
 ``` 
 runTests:
