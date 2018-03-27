@@ -1,9 +1,13 @@
 ##### Table of Contents
   
 [Quickstart](#quickstart-if-you-already-run-the-tck-manually)  
+
 [Dynamically Download A TCK From GIT As Part of the TestRun](#creating-a-fat-bucket-to-dynamically-download-a-tck-branch-from-git)
+
 [Java 2 Security](#java-2-security)
+
 [Debugging](#debugging)
+
 [Useful Environment Variables](#useful-environment-variable-accessible-in-poms-surefire-arquillianxml)
 
 # Quickstart (If you already run the TCK manually)
