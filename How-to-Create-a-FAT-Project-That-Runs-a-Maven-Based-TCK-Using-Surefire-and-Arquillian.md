@@ -1,3 +1,10 @@
+##### Table of Contents  
+[Headers](#headers)  
+[Emphasis](#emphasis)  
+...snip...    
+<a name="headers"/>
+## Headers
+
 # Quickstart (If you already run the TCK manually)
 
 1. Copy project com.ibm.ws.microprofile.config_fat_tck from integration
