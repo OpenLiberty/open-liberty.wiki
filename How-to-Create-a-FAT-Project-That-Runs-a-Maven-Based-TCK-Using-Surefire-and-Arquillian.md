@@ -1,9 +1,5 @@
 ##### Table of Contents  
-[Headers](#headers)  
-[Emphasis](#emphasis)  
-...snip...    
-<a name="headers"/>
-## Headers
+[Dynamically Download A TCK From GIT As Part of the TestRun](#creating-a-fat-bucket-to-dynamically-download-a-tck-branch-from-git)  
 
 # Quickstart (If you already run the TCK manually)
 
