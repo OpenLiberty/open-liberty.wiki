@@ -251,7 +251,34 @@ cd ...fat_tck/publish/tckRunner/tck
 mvn clean test -Dwlp=/libertyGit/open-liberty/dev/build.image/wlp -Dtck_server=FATServer -Dtck_port=8010 -DtargetDirectory=/libertyGit/open-liberty/dev/com.ibm.ws.microprofile.faulttolerance_fat_tck/build/libs/autoFVT/results/tck -Dcom.ibm.websphere.org.eclipse.microprofile.faulttolerance=/libertyGit/open-liberty/dev/build.image/wlp/dev/api/stable/com.ibm.websphere.org.eclipse.microprofile.faulttolerance.1.0_1.0.18.jar -Dcom.ibm.ws.microprofile.faulttolerance=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.faulttolerance_1.0.18.jar -Dcom.ibm.ws.microprofile.config=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.config_1.0.18.jar -Dcom.ibm.ws.microprofile.config.cdi=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.config.cdi_1.0.18.jar -Dcom.ibm.ws.microprofile.faulttolerance.cdi=/libertyGit/open-liberty/dev/build.image/wlp/lib/com.ibm.ws.microprofile.faulttolerance.cdi_1.0.18.jar -Dcom.ibm.websphere.org.eclipse.microprofile.config=/libertyGit/open-liberty/dev/build.image/wlp/dev/api/stable/com.ibm.websphere.org.eclipse.microprofile.config.1.1_1.2.18.jar -DsuiteXmlFile=tck-suite.xml
 ```
 
-# Running A TCK Locally From A Non Released Branch or Version
+# Creating a FAT bucket to 
+
+The PR 
+https://github.com/OpenLiberty/open-liberty/pull/2818
+creates a FAT bucket that firstly downloads a branch of the TCK from github before run
+
+It can be run with
+```
+./gradlew -Dfat.test.mode=experimental com.ibm.ws.microprofile.faulttolerance_git_fat_tck:buildandrun
+./gradlew -Dfat.test.mode=experimental -Dbranch=emily_ft com.ibm.ws.microprofile.faulttolerance_git_fat_tck:buildandrun
+
+```
+Note that you need to set the test mode to experimental. This is to protect from an external party from adding a test that does not pass to the master branch and then that test causing Liberty builds to fail.
+
+The command line can take the following parameters:
+```
+-Dbranch=emily_ft     // This is the branch that gets downloaded
+-Dimpl.version=       // This is poked into the regex that looks for Jars
+                      // like "com.ibm.websphere.org.eclipse.microprofile.[impl.version]"
+                      // to find com.ibm.websphere.org.eclipse.microprofile.faulttolerance.1.0_1.0.20.jar
+-Dapi.version=        // This can be used to override the tckRunner's pom.xml api dependancy version  
+-Dtck.version=        // This can be used to override the tckRunner's pom.xml tck dependancy version
+-DsuiteXmlFile=       // This can be used for custom test suite files like a standard TCK runner.
+ ```
+### Limitations
+Currently due to a limitations in the FeatureDependencyProcessor that checks server.xml files we don't dynamically change the feature in server.xml.
+
+# Manually Running A TCK Locally From A Non Released Branch or Version
 
 The method to run a prototype or unreleased version of a TCK is as follows: 
 
