@@ -16,6 +16,7 @@ Table of Contents
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
   * [Debugging a FAT](#debugging-a-fat)
   * [FAT test modes](#fat-test-modes)
+  * [Running FAT tests with different java levels](#running-fat-tests-locally-with-different-java-levels)
   * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
@@ -249,6 +250,23 @@ public class MyTest {
 To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch command, for example:
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
+```
+
+## Running FAT tests locally with different java levels
+
+Normally everything in OpenLiberty runs/builds with JDK 8. If you want to build and run a FAT on a different java level locally, do the following:
+```
+export JAVA_HOME=/path/to/desired/jdk_home
+export PATH=$JAVA_HOME/bin:$PATH
+./gradlew --stop
+./gradlew :com.ibm.ws.whatever_fat:buildandrun
+```
+NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
+
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
+```
+mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
+echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
 ```
 
 ## Skipping tests based on java level
