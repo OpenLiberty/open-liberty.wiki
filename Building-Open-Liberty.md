@@ -18,9 +18,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     ```cd open-liberty/dev```
     
-    ```./gradlew cnf:initialize```
-
-    ```./gradlew assemble```
+    ```./gradlew cnf:initialize assemble :com.ibm.websphere.appserver.features:releaseNeeded```
 
 3. Run the unit or FAT tests.
 
@@ -28,7 +26,7 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
    
    ```./gradlew build.example_fat:buildandrun``` to run a [FAT project](https://github.com/OpenLiberty/open-liberty/wiki/FAT-tests)
    
-   **NOTE:** ```./gradlew build``` runs assemble and test targets
+   **NOTE:** ```./gradlew build``` runs `assemble` and `test` tasks
    
 4. Perform a local release
 
