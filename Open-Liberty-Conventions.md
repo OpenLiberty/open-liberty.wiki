@@ -29,8 +29,7 @@ In practice, this is worked from the code delivery backwards by:
 1. Seeing a PR merged into the stream using the key "Merge pull request #XXXX". This is the definitive text we use to notice a chunk of code was delivered
 2. Searching the PR for Issue mentions to verify if the PR was standalone or not
 3. Looking at each mentioned issue to see if a **"release bug"** label exists, if it does this is to be considered a Release Bug
-4. Crawl back from the Release Bug labelled issue to any mentioned PRs to verify they're all merged and that the issue is closed. If anything is still open, this item is incomplete and therefore not to be considered a fixed release bug in the next release.
-5. If the issue and all related PRs are closed/merged, this is a completed Release Bug and will go into the notes (todo) of that release as being a potential user-visible bug that's been fixed.
+4. If the issue and is closed, this is a completed Release Bug and will go into the notes (todo) of that release as being a potential user-visible bug that's been fixed.
 
 
 ## The integration stream
