@@ -10,7 +10,7 @@ Pull requests are generally complementary to issues, but sometimes a pull reques
 
 ## Release bugs
 
-A particularly important class of issues are those reporting problems in released code. These are important since they describe problems that could be encountered by a user with a stable driver. If a particular issue is being reported because it was seen in a full release (like 17.0.0.4, 18.0.0.1, etc. Not a nightly driver) **OR** if it can be verified that a user with a full release **could** encounter the problem, then this is a bug in released code or a "release bug". Accordingly, these should be labelled as a **release_bug** for further documentation.
+A particularly important class of issues are those reporting problems in released code. These are important since they describe problems that could be encountered by a user with a stable driver. If a particular issue is being reported because it was seen in a full release (like 17.0.0.4, 18.0.0.1, etc. Not a nightly driver) **OR** if it can be verified that a user with a full release **could** encounter the problem, then this is a bug in released code or a "release bug". Accordingly, these should be labelled as a **"release bug"** for further documentation.
 
 While all issues should be descriptive, with these especially it should include:
 * Version of the server the problem was encountered
@@ -28,7 +28,7 @@ At each full release (17.0.0.4, 18.0.0.1, etc.) we'll in the future keep a listi
 In practice, this is worked from the code delivery backwards by:
 1. Seeing a PR merged into the stream using the key "Merge pull request #XXXX". This is the definitive text we use to notice a chunk of code was delivered
 2. Searching the PR for Issue mentions to verify if the PR was standalone or not
-3. Looking at each mentioned issue to see if a **release_bug** label exists, if it does this is to be considered a Release Bug
+3. Looking at each mentioned issue to see if a **"release bug"** label exists, if it does this is to be considered a Release Bug
 4. Crawl back from the Release Bug labelled issue to any mentioned PRs to verify they're all merged and that the issue is closed. If anything is still open, this item is incomplete and therefore not to be considered a fixed release bug in the next release.
 5. If the issue and all related PRs are closed/merged, this is a completed Release Bug and will go into the notes (todo) of that release as being a potential user-visible bug that's been fixed.
 
