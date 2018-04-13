@@ -18,7 +18,9 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     ```cd open-liberty/dev```
     
-    ```./gradlew cnf:initialize assemble :com.ibm.websphere.appserver.features:releaseNeeded```
+    ```./gradlew cnf:initialize```
+    
+    ```./gradlew assemble :com.ibm.websphere.appserver.features:releaseNeeded```
 
 3. Run the unit or FAT tests.
 
