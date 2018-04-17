@@ -94,3 +94,7 @@ The following trace specification should be used for the most common issues:
 If there may be CDI issues:
 
     *=info:com.ibm.ws.opentracing*=all:com.ibm.ws.microprofile.opentracing*=all:CDI=all:com.ibm.ws.cdi*=all
+
+## Issues
+
+* Excessive log output if an open tracing feature is enabled without an OpentracingTracerFactory: https://github.com/OpenLiberty/open-liberty/issues/2928
