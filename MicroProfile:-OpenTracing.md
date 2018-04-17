@@ -36,7 +36,7 @@ Important links:
 1. Main development hub: https://github.com/eclipse/microprofile-opentracing/
 1. Real time development chat on Gitter: https://gitter.im/eclipse/microprofile-opentracing
 1. MicroProfile mailing list: https://groups.google.com/forum/#!forum/microprofile
-1. Google Calendar which may show periodic "Open Tracing hangout" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
+1. Google Calendar which may show periodic "MP OpenTracing bi-weekly call" meetings: https://calendar.google.com/calendar/embed?src=gbnbc373ga40n0tvbl88nkc3r4%40group.calendar.google.com
 
 ## MP OpenTracing TCK
 
