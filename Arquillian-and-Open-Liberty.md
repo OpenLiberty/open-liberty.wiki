@@ -12,8 +12,7 @@ Please (if you work in the Liberty dev team)
 do not create a local/internal IBM fork of the Liberty
 Arquillian Container but merge a pull request and build
 a new jar form the external source and store in artifactory
-if necessary. (People who don't work in the Liberty dev team
-- then feel free to do anything the License allows :-) )
+if necessary. (People who don't work in the Liberty dev team - then feel free to do anything the License allows :-) )
 
 If you need a 'faster' pull request review to enable you
 to not fork the external Arquillian Container Code then
