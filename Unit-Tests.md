@@ -1,5 +1,3 @@
-# Unit Tests
-
 Normally, code should be tested (explicitly or implicitly) by [FAT tests](FAT-tests) which run test applications that access APIs exposed by configured features.
 
 However, in some cases, it may be useful to write unit tests outside of the FAT infrastructure.
