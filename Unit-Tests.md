@@ -26,7 +26,7 @@ Different ways to run unit tests:
 * `./gradlew com.ibm.ws.whatever:test`
 * `./gradlew com.ibm.ws.whatever:build`
 * In Eclipse, right-click on the `test` directory and select Run As > JUnit Test
-* If you want a code coverage report to be generated (in addition to running the unit tests), you can do `./gradlew com.ibm.ws.whatever:jacocoTestReport`
+* If you want a code coverage report to be generated (in addition to running the unit tests), you can do `./gradlew com.ibm.ws.whatever:jacocoTestReport` - the report is output to `com.ibm.ws.whatever/build/libs/reports/jacoco/test/html/jacoco-sessions.html`
 
 ## Adding test-only dependencies
 
