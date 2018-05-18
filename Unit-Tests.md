@@ -1,4 +1,4 @@
-Normally, code should be tested (explicitly or implicitly) by [FAT tests](FAT-tests) which run test applications that access APIs exposed by configured features.
+Normally, code should be tested (explicitly or implicitly) by [FAT tests](FAT-tests) which run test applications that access APIs exposed by configured features. This is partly because unit tests are only run during compile/build phase, and when the full test suites are run, the compile/build phase is generally only run on one or a few machines, rather than all of them (FAT tests run on all).
 
 However, in some cases, it may be useful to write unit tests outside of the FAT infrastructure.
 
