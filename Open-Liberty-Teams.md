@@ -80,8 +80,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Karen Deen ([@chirp1](https://github.com/chirp1))
     * Brandy Byrd ([@bsbyrd1](https://github.com/bsbyrd1))
     * Robert Peterssen ([@rhpeters](https://github.com/rhpeters))
-    * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen))
-    * Sarah Ishida ([@sishida](https://github.com/sishida))    
+    * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen)) 
     * Laura Zdanski ([@lzdanski](https://github.com/lzdanski))
     * Brandi Swope ([@bcpswope](https://github.com/bcpswope))
  
