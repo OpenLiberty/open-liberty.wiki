@@ -28,6 +28,26 @@ Different ways to run unit tests:
 * In Eclipse, right-click on the `test` directory and select Run As > JUnit Test
 * If you want a code coverage report to be generated (in addition to running the unit tests), you can do `./gradlew com.ibm.ws.whatever:jacocoTestReport` - the report is output to `com.ibm.ws.whatever/build/libs/reports/jacoco/test/html/jacoco-sessions.html`
 
+### Running Individual Classes/Tests
+Individual tests can be run using `--tests ` followed by the fully qualified class or test name.
+
+`./gradlew com.ibm.ws.whatever:test --tests com.ibm.ws.whatever.ImportantTest`
+
+`./gradlew com.ibm.ws.whatever:test --tests com.ibm.ws.whatever.ImportantTest.testImportantThings`
+
+**Note:** Using --tests seems to cause a lot of additional startup with bnd, so it can take over a minute to initialize before running the tests.
+
+### Debugging Unit Tests
+Tests can be debugged by attaching the Eclipse debugger. Start by adding the `--debug-jvm` flag to your gradle command. For example:
+
+`./gradlew com.ibm.ws.whatever:test --debug-jvm`
+
+By default this will pause before running tests, and wait for a debugger to attach on port 5005.
+
+In eclipse, create a Debug Configuration for `Remote Java Application` for the project containing the unit tests. Under Connection Properties, set the port to 5005. 
+
+When gradle says `Listening for transport dt_socket at address: 5005` run the eclipse debug configuration.
+
 ## Adding test-only dependencies
 
 If you need to add extra dependencies to your unit test classpath, do so via `-testpath` in bnd.bnd instead of `-buildpath`. Note that `-buildpath` gets inherited into the `-testpath`.
