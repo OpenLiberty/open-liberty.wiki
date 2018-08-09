@@ -1,5 +1,3 @@
-**For internal developers**
-
 Do you need a writer to review your static guide or interactive guide? If you are working on a static guide, you probably already have an issue in OpenLiberty/guides-common, which is the repository for common files and common issues.
 
 If you are working an interactive guide, please create an issue in OpenLiberty/guides-common. Use the following guidance to get your issue to the Libra team:
