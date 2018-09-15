@@ -83,6 +83,9 @@ You will need to setup your 'master' branch since integration is the default:
 
 > $ git push
 
+
+Finally, IBM contributors may need to configure their [Artifactory Auth Token](https://github.ibm.com/was-liberty/WS-CD-Open/wiki/Gradle-Build-changes-to-use-Artifactory).
+
 -----------------------------------
 * Overview [Open Liberty Development](Open-Liberty-Development)
 * Next step: [Step C: Building Open Liberty](Building-Open-Liberty)
