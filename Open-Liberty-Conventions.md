@@ -33,3 +33,9 @@ In practice, this is worked from the code delivery backwards by:
 
 
 ## The integration stream
+
+## Steps the Developer needs to take
+
+1. Associate issue number in the PR by #<issueNumber>
+2. Make sure the issue has `release bug` tag
+3. State of the issue must be closed. 
