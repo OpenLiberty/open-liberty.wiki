@@ -21,6 +21,7 @@ Table of Contents
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+  * [Adding libraries to the test path](#adding-libraries-to-the-test-path)
 
 ## Overview
 
@@ -157,9 +158,10 @@ The ShrinkWrap API can get a little verbose, so we have a [`ShrinkHelper`](https
 
 ### Server-side JUnit and Servlet template with componentTest-1.0
 
-There is a test-only feature in Liberty called `componentTest-1.0` which will provide some common utilities for FAT test apps.  
+There is a test-only feature in Liberty called `componentTest-1.0` which will provide some common utilities for FAT test apps.
 
 - If the `componentTest-1.0` feature is enabled in server.xml, then JUnit will be made available to test applications.  This is useful for being able to do server-side assertions.
+
 - If the `componentTest-1.0` feature is enabled in server.xml, the [`FATServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.componenttest/src/componenttest/app/FATServlet.java) class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
 
 ### Declaring test methods on the server side using [`@TestServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/annotation/TestServlet.java)
@@ -410,3 +412,18 @@ And a custom action could be used as:
 ```
 
 If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
+
+### Adding libraries to the test path
+
+To add libraries to the test path - so that they are available from your test classes at runtime - add them under `requiredLibs` in your dependencies in your `build.gradle` file.
+
+```
+dependencies {
+  requiredLibs 'javax.ws.rs:javax.ws.rs-api:2.0',
+	'org.apache.cxf:cxf-core:3.1.16',
+	'org.apache.cxf:cxf-rt-frontend-jaxrs:3.1.16',
+  	'org.apache.cxf:cxf-rt-rs-client:3.1.16',
+	'org.apache.cxf:cxf-rt-rs-extension-providers:3.1.16',
+	'org.apache.cxf:cxf-rt-transports-http:3.1.16'
+}
+```
