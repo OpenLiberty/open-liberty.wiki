@@ -92,5 +92,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Lavena Chan ([@lavenal](https://github.com/lavenal))
     * Annie Nguyen ([@aknguyen7](https://github.com/aknguyen7))
     * Denise Morganti ([@dmorgant](https://github.com/dmorgant))
+    * Amy Reitmeyer ([@amyreit](https://github.com/amyreit))
     * Ellen Wyllie ([@ellenwyllie](https://github.com/ellenwyllie))
     
