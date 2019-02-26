@@ -3,7 +3,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
 * Blizzard (expertise: EJB, JPA, MDB)
     * Brian Decker([@brideck](https://github.com/brideck))
     * Jody Grassel([@jgrassel](https://github.com/jgrassel))
-    * Katie Vance([@k8vance88](https://github.com/k8vance88))
     * Olen Cook([@olendvcook](https://github.com/olendvcook))
     * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
     * William Dazey([@dazey3](https://github.com/dazey3))
@@ -83,4 +82,15 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen)) 
     * Laura Zdanski ([@lzdanski](https://github.com/lzdanski))
     * Brandi Swope ([@bcpswope](https://github.com/bcpswope))
- 
+
+* Admin UI (openliberty.io and interactive guides)
+    * Katie Vance ([@k8vance88](https://github.com/k8vance88))
+    * Kin Ueng ([@kinueng](https://github.com/kinueng))
+    * Michal Broz ([@mbroz2](https://github.com/mbroz2))
+    * Erica Banda ([@erica-banda-03](https://github.com/erica-banda-03))
+    * Steven Zvonek ([@steven1046](https://github.com/steven1046))
+    * Lavena Chan ([@lavenal](https://github.com/lavenal))
+    * Annie Nguyen ([@aknguyen7](https://github.com/aknguyen7))
+    * Denise Morganti ([@dmorgant](https://github.com/dmorgant))
+    * Ellen Wyllie ([@ellenwyllie](https://github.com/ellenwyllie))
+    
