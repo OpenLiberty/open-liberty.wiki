@@ -374,6 +374,15 @@ public class SomeTest extends FATServletClient {
                     .andWith(FeatureReplacementAction.EE8_FEATURES()
                              .forServers("someServer"));
 ```
+You can have the repeated tests run in Full Fat only: 
+
+```
+FeatureReplacementAction.EE8_FEATURES().fullFATOnly()
+```
+Or specify one of the FAT run modes (FULL, LITE, QUARANTINE, etc)
+```
+FeatureReplacementAction.EE8_FEATURES().withTestMode(TestMode.LITE)
+``` 
 
 Additionally, it is possible to exclude individual test methods or classes from a given repeat phase using the `@SkipForRepeat` annotation.  For example:
 
