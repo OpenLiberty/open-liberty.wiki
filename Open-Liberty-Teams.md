@@ -33,7 +33,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Chunlong Liang ([@chunlongliang-ibm](https://github.com/chunlongliang-ibm))
 
 * Wendigo East (expertise: Federated Repositories, LDAP, SCIM)
-    * Gary Grimm ([@pubgagrimm](https://github.com/pubgagrimm))
+    * Arun Giridharan ([@agiridharan](https://github.com/agiridharan))
     * Jesse Van Hill ([@jvanhill](https://github.com/jvanhill))
     * Kristi Peterson ([@kristip17](https://github.com/kristip17))
     * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
