@@ -431,7 +431,7 @@ dependencies {
   requiredLibs 'javax.ws.rs:javax.ws.rs-api:2.0',
 	'org.apache.cxf:cxf-core:3.1.16',
 	'org.apache.cxf:cxf-rt-frontend-jaxrs:3.1.16',
-  	'org.apache.cxf:cxf-rt-rs-client:3.1.16',
+	'org.apache.cxf:cxf-rt-rs-client:3.1.16',
 	'org.apache.cxf:cxf-rt-rs-extension-providers:3.1.16',
 	'org.apache.cxf:cxf-rt-transports-http:3.1.16'
 }
