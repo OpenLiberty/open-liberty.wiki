@@ -47,10 +47,9 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
 * CSI (expertise: Cognitive Test, Elastic Build Cloud, Infrastructure, Quality)
     * Kevin Smith ([@sabolo](https://github.com/sabolo))
     * Martin Holder ([@mhldr](https://github.com/mhldr))
-    * Michael (Mike) Bettle-Shaffer ([@mikejshaffer](https://github.com/mikejshaffer))
     * Chris Webster ([@websterc87](https://github.com/websterc87))
     * Sylvain Garcon ([@SYLVAING](https://github.com/SYLVAING))
-    * Jay Wong ([@Jay-A-W](https://github.com/Jay-A-W))
+    * Qasim Tauseef
     * Dave Waddling ([@dave-waddling](https://github.com/dave-waddling))
 
 * Narwhals (expertise: z/OS Integration)
