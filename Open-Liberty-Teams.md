@@ -74,13 +74,11 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Neil Young ([@neilgsyoung](https://github.com/neilgsyoung))
 
 * Libra (expertise: Documentation, Information Development (ID))
-    * Pam Helyar ([@helyarp](https://github.com/helyarp))    
+    * Charlotte Holt ([Charlotte-Holt](https://github.com/Charlotte-Holt))
+    * David Mueller ([dmuelle](https://github.com/dmuelle))
+    * Jeff Antley ([jantley-ibm](https://github.com/jantley-ibm))
     * Karen Deen ([@chirp1](https://github.com/chirp1))
-    * Brandy Byrd ([@bsbyrd1](https://github.com/bsbyrd1))
-    * Robert Peterssen ([@rhpeters](https://github.com/rhpeters))
-    * Carolyn Carpenter ([@cjcarpen](https://github.com/cjcarpen)) 
-    * Laura Zdanski ([@lzdanski](https://github.com/lzdanski))
-    * Brandi Swope ([@bcpswope](https://github.com/bcpswope))
+    * Pam Helyar ([@helyarp](https://github.com/helyarp))    
 
 * Admin UI (openliberty.io and interactive guides)
     * Katie Vance ([@k8vance88](https://github.com/k8vance88))
