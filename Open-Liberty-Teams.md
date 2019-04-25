@@ -79,6 +79,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Jeff Antley ([@jantley-ibm](https://github.com/jantley-ibm))
     * Karen Deen ([@chirp1](https://github.com/chirp1))
     * Pam Helyar ([@helyarp](https://github.com/helyarp))    
+    * Richard Walls ([@Rwalls1](https://github.com/Rwalls1))
 
 * Admin UI (openliberty.io and interactive guides)
     * Katie Vance ([@k8vance88](https://github.com/k8vance88))
