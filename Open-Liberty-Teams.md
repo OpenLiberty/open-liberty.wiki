@@ -74,9 +74,9 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Neil Young ([@neilgsyoung](https://github.com/neilgsyoung))
 
 * Libra (expertise: Documentation, Information Development (ID))
-    * Charlotte Holt ([Charlotte-Holt](https://github.com/Charlotte-Holt))
-    * David Mueller ([dmuelle](https://github.com/dmuelle))
-    * Jeff Antley ([jantley-ibm](https://github.com/jantley-ibm))
+    * Charlotte Holt ([@Charlotte-Holt](https://github.com/Charlotte-Holt))
+    * David Mueller ([@dmuelle](https://github.com/dmuelle))
+    * Jeff Antley ([@jantley-ibm](https://github.com/jantley-ibm))
     * Karen Deen ([@chirp1](https://github.com/chirp1))
     * Pam Helyar ([@helyarp](https://github.com/helyarp))    
 
