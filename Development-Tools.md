@@ -43,18 +43,13 @@ For a new SSH key do the following:
 
 -----------------------------------
 
-#### Step 3 : Install Java 8
-Java 8 is the minimum version required to build Open Liberty. Popular choices are:
+#### Step 3 : Install Java 11
+Java 11 is the recommended version to build Open Liberty. Popular choices are:
 
-* [The IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/)
-* [OpenJDK](http://openjdk.java.net/)
-* [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+* [OpenJDK builds from adoptopenjdk.net](https://adoptopenjdk.net)
+* [Oracle Java](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
-For Windows, you can also download an Eclipse bundle which includes the IBM SDK:
-
-* [IBM Development Package for Eclipse](https://developer.ibm.com/javasdk/downloads/eclipse/)
-
-Once installed, ensure that the JDK is on your PATH.
+Once installed, ensure that Java is on your PATH.
 
 -----------------------------------
 
