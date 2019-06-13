@@ -14,7 +14,6 @@
 
 #### Step 1 : Install Git runtime (and optionally a Git UI Client)
 * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
-* [Download](https://git-lfs.github.com/) and install Git Large File Storage (LFS).
 * Optionally, you can install a Git UI Client, but this step is 100% optional, and not needed if you plan on using Eclipse.  Here is a list of [Git UI Clients](https://git-scm.com/downloads/guis).
 * **Windows users performance tip:**  Always start any git client including the git bash shell with "Run as Administrator"
 * Configure your user name and email address.
