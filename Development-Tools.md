@@ -46,9 +46,9 @@ For a new SSH key do the following:
 Java 11 is the recommended version to build Open Liberty. Popular choices are:
 
 * [OpenJDK builds from adoptopenjdk.net](https://adoptopenjdk.net)
-* [Oracle Java](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
+* [Oracle JDK](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
-Once installed, ensure that Java is on your PATH.
+Once installed, ensure that the installed Java is on your PATH.
 
 -----------------------------------
 
