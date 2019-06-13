@@ -5,7 +5,7 @@
 
 * Step 1 : [Install Git runtime (and optionally a Git UI Client)](#step-1--install-git-runtime-and-optionally-a-git-ui-client)
 * Step 2 : [SSH exchange instructions for GitHub](#step-2--ssh-exchange-instructions-for-github)
-* Step 3 : [Install Java 8](#step-3--install-java-8)
+* Step 3 : [Install Java 11](#step-3--install-java-11)
 * Step 4 : [(Optional) Install Eclipse with Bnd Tools](#step-4--optional-install-eclipse-with-bnd-tools)
 * Step 5 : [(Optional) Install ZenHub](#step-5--optional-install-zenhub)
 * Step 6 : [(Optional) Setup eGit SSH inside of Eclipse](#step-6--optional-setup-egit-ssh-inside-of-eclipse)
