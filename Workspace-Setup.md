@@ -8,20 +8,14 @@ OR
 
 Complete the following steps to setup your Eclipse environment for your Open Liberty repository and workspace. Ensure that you use the eclipse installation which included Bnd Tools.
 
-* Step 1 : [Create a fork of open-liberty](#step-1--create-a-fork-of-open-liberty)
-* Step 2 : [Setting up the inbound/outbound "triangle"](#step-2--setting-up-the-inboundoutbound-triangle)
+* Step 1 : [Clone the open-liberty repository](#step-1--check-out-the-open-liberty-repository)
+* Step 2 : [Create a fork of open-liberty](#step-2--create-a-fork-of-open-liberty)
+* Step 3 : [Add your fork as a git remote](#step-3--add-your-fork-as-a-git-remote)
 
 -----------------------------------
-#### Step 1 : Create a fork of open-liberty
-Navigate to the [open-liberty page](https://github.com/OpenLiberty/open-liberty) and click the **Fork button** in the top upper right corner and select your account as the location to hold the fork.  Already have a fork, you say?  Well, click the **Fork button** anyway, and you will see your existing fork.  
-You need a fork called named <github-user>/open-liberty , a fork called was-liberty/open-liberty is not what you need for this step and just shows you are a confused admin.
+#### Step 1 : Clone the open-liberty repository
 
------------------------------------
-#### Step 2 : Setting up the inbound/outbound "triangle"
-
-![GitHub Triangular Workflow](https://github.com/OpenLiberty/open-liberty/blob/integration/images/Triangular%20workflow%20-%20OL%20white.png)
-
-**NOTE:**  The following highlighted commands are utilized from a Git-Bash command window.  Also ensure that you've started your SSH agent.
+**Windows users**: Run everything here in a Git bash window
 
 First, create a directory on your local system to hold the source code.
 
@@ -29,19 +23,30 @@ First, create a directory on your local system to hold the source code.
 
 ```cd libertyGit```
 
-Windows users: Set this config flag to allow file paths to go beyond 260 chars.
+**Windows users**: Set this config flag to allow file paths to go beyond 260 chars.
 
 ```git config --global core.longpaths true```
 
-Clone the main repository onto your local system via this command.  **NOTE**: We're using git lfs (large file storage) to track some of our large binary files.
+Clone the main repository onto your local system via this command.
 
 ```git clone git@github.com:OpenLiberty/open-liberty.git```
 
-Depending on your network this could take a couple of minutes. If you have any type of failure delete the **libertyGit/open-liberty** folder and repeat the clone process.
-
 **If you run into checkout or SSH issues during the clone**, see the [Troubleshooting page](Troubleshooting-and-Common-problems) for help.
 
-Next, setup the second side of the triangle via this command (ensure you change **jdoe** to your GitHub user name:
+-----------------------------------
+#### Step 2 : Create a fork of open-liberty
+
+To contribute to open-liberty, you need a fork of the repository.
+
+Navigate to the [open-liberty page](https://github.com/OpenLiberty/open-liberty) and click the **Fork button** in the top upper right corner and select your account as the location to hold the fork.  Already have a fork, you say?  Well, click the **Fork button** anyway, and you will see your existing fork.  
+You need a fork called named <github-user>/open-liberty , a fork called was-liberty/open-liberty is not what you need for this step and just shows you are a confused admin.
+
+-----------------------------------
+#### Step 3 : Add your fork as a git remote
+
+Your fork is the outbound part of the git triangular workflow. To allow you to push to your fork, we need to add it as a git remote.
+
+![GitHub Triangular Workflow](https://github.com/OpenLiberty/open-liberty/blob/integration/images/Triangular%20workflow%20-%20OL%20white.png)
 
 ```cd open-liberty```
 
@@ -58,8 +63,6 @@ This option requires at least Git 1.8.4. It is also recommended that you configu
 ```git config push.default simple```
 
 unless you are already using Git 2.0 where it is the default.
-
-Finally, the third side of the triangle is pull requests from your fork repo to the main repo.
 
 You can run the following command to verify your triangle was created successfully:
 
@@ -82,7 +85,6 @@ You will need to setup your 'master' branch since integration is the default:
 > $ git pull
 
 > $ git push
-
 
 Finally, IBM contributors may need to configure their [Artifactory Auth Token](https://github.ibm.com/was-liberty/WS-CD-Open/wiki/Gradle-Build-changes-to-use-Artifactory).
 
