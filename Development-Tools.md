@@ -52,13 +52,16 @@ Once installed, ensure that Java is on your PATH.
 
 -----------------------------------
 
-#### Step 4 : (Optional) Install Eclipse with Bnd Tools 
-To start developing Open Liberty it is recommended that contributors download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  It is recommended to download Eclipse 4.6 (Neon) **or higher** which also includes the eGIT plugin.  Detailed installation instructions along with Java JRE/JDK requirements can be found at this link [Eclipse/Installation](http://wiki.eclipse.org/Eclipse/Installation):
+#### Step 4 : (Optional) Install the Eclipse IDE with Bnd Tools 
+To start developing Open Liberty it is recommended that contributors download the Eclipse IDE for Java Developers and the Bnd Tools plugin for eclipse.  A recent Eclipse version is required for Java 11 support.
 
-1. [Download and install Eclipse Neon](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon3)
-2. [Install Bnd Tools for your eclipse workspace](http://bndtools.org/installation.html)
-3. Configure [Eclipse to use the JVM](http://wiki.eclipse.org/Eclipse.ini).
-4. **Windows users performance tip:**  Same as above, always start the eclipse client with "Run as Administrator"
+1. [Download and install Eclipse](https://www.eclipse.org/downloads/)
+   * The eclipse installer offers you a choice of Eclipse versions
+   * For developing OpenLiberty, you can use the latest released version of _Eclipse IDE for Java Developers_
+   * If you don't use the installer, you may need to [Configure Eclipse to use the JVM](http://wiki.eclipse.org/Eclipse.ini).
+2. Install Bndtools into your eclipse (either go to *Help* -> *Marketplace* and search or drag and drop from the [marketplace page](https://marketplace.eclipse.org/content/bndtools))
+
+**Windows users performance tip:**  Same as above, always start the eclipse client with "Run as Administrator"
 
 **Eclipse workspace directory:** Eclipse will prompt you to select a workspace directory at some point (typically before starting for the first time). Your Eclipse workspace can theoretically be created just about anywhere, however it is recommended that the Eclipse workspace directory is kept separate from your local git repository.
 
