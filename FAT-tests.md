@@ -22,6 +22,7 @@ Table of Contents
   * [Java 2 Security testing](#java-2-security-testing)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
   * [Adding libraries to the test path](#adding-libraries-to-the-test-path)
+  * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
 
 ## Overview
 
@@ -422,11 +423,11 @@ And a custom action could be used as:
 
 If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
 
-### Adding libraries to the test path
+### Adding libraries to the FAT classpath
 
-To add libraries to the test path - so that they are available from your test classes at runtime - add them under `requiredLibs` in your dependencies in your `build.gradle` file.
+To add libraries to the FAT classpath - so that they are available from your test classes at runtime - add them under `requiredLibs` in your dependencies in your `build.gradle` file.
 
-```
+```groovy
 dependencies {
   requiredLibs 'javax.ws.rs:javax.ws.rs-api:2.0',
 	'org.apache.cxf:cxf-core:3.1.16',
@@ -435,4 +436,33 @@ dependencies {
 	'org.apache.cxf:cxf-rt-rs-extension-providers:3.1.16',
 	'org.apache.cxf:cxf-rt-transports-http:3.1.16'
 }
+```
+
+### Adding libraries to a specific location
+
+Typically if your server needs a `<library>` of some sort, you you will need to put a binary dependency at some specific location. This can be accomplished with the following code in the `build.gradle` file.
+
+```groovy
+configurations {
+    // Defines a dependency group called "myLibs"
+    // can have multiple dependency groups if needed
+    myLibs
+}
+
+dependencies {
+  // A dependency group can have multiple dependencies
+  myLibs 'com.foo.somelib:1.0',
+         'com.foo.anotherlib:2.0'
+}
+
+task copyMyLibs(type: Copy) {
+  shouldRunAfter jar
+  from configurations.myLibs
+  into new File(autoFvtDir, 'publish/shared/resources/myLibs')
+  // Optionally rename files as they are copied (useful for stripping off version numbers)
+  rename 'somelib-.*.jar', 'somelib.jar'
+}
+
+// Hook into the standard 'addRequiredLibraries' task that runs at FAT build time
+addRequiredLibraries.dependsOn copyMyLibs
 ```
