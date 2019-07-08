@@ -2,6 +2,14 @@
 
 # DRAFT
 
+## Legend
+
+<dl>
+  <dt>[project:]taskName - TaskType</dt>
+  <dd>Depends on: List of tasks this task depends on</dd>
+  <dd>Description of this task.</dd>
+</dl>
+
 ## Development Tasks
 Tasks are listed roughly in order of execution time.
 
