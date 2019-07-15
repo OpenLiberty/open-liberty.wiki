@@ -8,11 +8,10 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * William Dazey([@dazey3](https://github.com/dazey3))
 
 * Zombie Apocalypse (expertise: Bean Validation, Concurrency, JCA, JDBC, JSON-B, JSON-P)
-    * Alex Motley ([@alexsm82](https://github.com/alexsm82))
     * Andrew Guibert ([@aguibert](https://github.com/aguibert))
     * Fred Rowe ([@frowe](https://github.com/frowe))
     * Jim Stephens ([@jmstephensgit](https://github.com/jmstephensgit))
-    * Joe Zoght ([@jzoght](https://github.com/jzoght))
+    * Kyle Aure ([@KyleAure](https://github.com/KyleAure))
     * Mark Swatosh ([@mswatosh](https://github.com/mswatosh))
     * Nathan Rauh ([@njr-11](https://github.com/njr-11))
     * Nathan Mittlestat ([@nmittles](https://github.com/nmittles))
