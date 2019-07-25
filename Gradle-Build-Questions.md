@@ -1,3 +1,7 @@
+[Back to Gradle Build Documentation](Gradle-Build-Documentation)
+
+# DRAFT
+
 > Why do we use BND to load in the Gradle projects rather than Gradle itself?
 
 Like Gradle provides a Java plugin for Java projects to define common tasks, Bnd maintains a plugin that configures those existing Java tasks and adds additional tasks that are configured by properties in bnd.bnd files. The Bnd plugin handles configuring dependencies between projects that are defined using the `-buildpath` instruction in bnd.bnd files.
