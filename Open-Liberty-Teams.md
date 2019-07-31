@@ -1,6 +1,6 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams. The team membership is as follows:
 
-* Blizzard (expertise: EJB, JPA, MDB)
+* Blizzard (expertise: EJB, JPA, MDB, @Resource Injection, Metering)
     * Brian Decker([@brideck](https://github.com/brideck))
     * Jody Grassel([@jgrassel](https://github.com/jgrassel))
     * Olen Cook([@olendvcook](https://github.com/olendvcook))
