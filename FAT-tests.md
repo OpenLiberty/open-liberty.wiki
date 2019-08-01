@@ -21,7 +21,7 @@ Table of Contents
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
-  * [Adding libraries to the test path](#adding-libraries-to-the-fat-classpath)
+  * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
 
 ## Overview
