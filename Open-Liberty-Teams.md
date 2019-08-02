@@ -30,6 +30,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Bruce Tiffany ([@brutif](https://github.com/brutif))
     * Chris Crane ([@c00crane](https://github.com/c00crane))
     * Chunlong Liang ([@chunlongliang-ibm](https://github.com/chunlongliang-ibm))
+    * Eric Zhou ([@ezhou365](https://github.com/ezhou365))
 
 * Wendigo East (expertise: Federated Repositories, LDAP, SCIM)
     * Arun Giridharan ([@agiridharan](https://github.com/agiridharan))
