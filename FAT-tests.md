@@ -318,6 +318,10 @@ If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the 
     // Do something that *sometimes* causes a java.lang.IllegalStateException
   } 
 ```
+NOTE: `@AllowedFFDC()` can be added at the servlet level to apply to all tests in that class, or at the test runner class
+to apply to all tests it runs.
+
+
 
 ## Java 2 Security testing
 
