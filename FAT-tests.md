@@ -23,6 +23,7 @@ Table of Contents
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
   * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
+  * [Test Features](#test-features)
 
 ## Overview
 
@@ -427,7 +428,7 @@ And a custom action could be used as:
 
 If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
 
-### Adding libraries to the FAT classpath
+## Adding libraries to the FAT classpath
 
 To add libraries to the FAT classpath - so that they are available from your test classes at runtime - add them under `requiredLibs` in your dependencies in your `build.gradle` file.
 
@@ -442,7 +443,7 @@ dependencies {
 }
 ```
 
-### Adding libraries to a specific location
+## Adding libraries to a specific location
 
 Typically if your server needs a `<library>` of some sort, you you will need to put a binary dependency at some specific location. This can be accomplished with the following code in the `build.gradle` file.
 
@@ -469,4 +470,66 @@ task copyMyLibs(type: Copy) {
 
 // Hook into the standard 'addRequiredLibraries' task that runs at FAT build time
 addRequiredLibraries.dependsOn copyMyLibs
+```
+
+## Test Features
+
+If your FAT is testing against a custom test feature, there is some project refactoring that will need to take place for your test feature to be available to the application during runtime.
+
+1. First create two new bnd files, `{my_fat}.bnd` and `{my_feature}.bnd` in the root of your project.
+```
+- com.ibm.ws.my_fat/
+  ...
+  - bnd.bnd             # Describes source folders and compile-time build dependencies
+  - {my_fat}.bnd          # Describes the main fat bundle
+  - {my_feature}.bnd      # Describes the user feature fat bundle
+```
+2. In the `bnd.bnd` file enable sub-features by including the line `-sub: *.bnd`
+3. In the `{my_fat}.bnd` file add the following properties to differentiate it from the test-feature.
+```bnd
+-include= ~../cnf/resources/bnd/bundle.props
+
+bVersion=1.0
+
+#This file defines the main fat bundle
+Bundle-Name: {Project_Name}
+Bundle-SymbolicName: {Project_Name}
+```
+4. In the `{my_feature}.bnd` file add the following properties and configurations
+```bnd
+-include= ~../cnf/resources/bnd/bundle.props
+bVersion=1.0
+
+#This file defines the {my_feature}-1.0 user feature bundle
+
+Bundle-Name: {my_feature}
+Bundle-SymbolicName: {feature.package}; singleton:=true
+Bundle-Description: Bundles that tests a user feature that uses persistent executor; version=${bVersion}
+
+Export-Package: {feature.package};version=1.0
+
+Private-Package: {feature.package}.internal*
+
+Include-Resource:\
+ OSGI-INF/metatype/metatype.xml=test-bundles/userFeature/resources/OSGI-INF/metatype/metatype.xml
+
+-dsannotations: \
+  {feature.package}.{component},\
+  {feature.package}.internal.{component}
+```
+5. Add gradle dependency to build feature at runtime
+```groovy 
+dependencies {
+  requiredLibs project(':com.ibm.ws.my_fat')
+}
+
+task copyFeatureBundle(type: Copy) {
+  from buildDir
+  into new File(autoFvtDir, 'lib/LibertyFATTestFiles/bundles')
+  include '{feature.package}.jar'
+}
+
+autoFVT {
+  dependsOn copyFeatureBundle
+}
 ```
