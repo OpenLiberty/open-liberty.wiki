@@ -1,0 +1,9 @@
+An Open Liberty release is complete when the release blog post, which summarises what's new in the release (link:https://openliberty.io/blog/2019/08/16/microprofile-context-propagation-19008.html[example]), has been published on OpenLiberty.io/blog. A prerequisite to publishing the blog post is uploading download packages to several locations, including the backend of OpenLiberty.io/downloads, Maven Central, and Docker Hub. Parts of those processes are not public so only the blog post creation and publishing process are described here.
+
+
+
+
+
+
+
+[19.0.0.9]
