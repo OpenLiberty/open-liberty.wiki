@@ -465,17 +465,17 @@ These issues are alleviated by putting external resources in Docker containers. 
     import org.testcontainers.containers.output.OutputFrame;
     import com.ibm.websphere.simplicity.log.Log;
 
-    // Can be added to the FATSuite to make the resource lifecycle bound to the entire FAT bucket
-    // Or, you can add this to any JUnit test class and the container will be started just before
-    // the @BeforeClass and stopped after the @AfterClass 
+    // Can be added to the FATSuite to make the resource lifecycle bound to the entire
+    // FAT bucket. Or, you can add this to any JUnit test class and the container will
+    // be started just before the @BeforeClass and stopped after the @AfterClass 
     @ClassRule
-    public static GenericContainer<?> myContainer = new GenericContainer<>("somecontainer:1.0")
-                                                             .withEnv("SOME_ENV_VAR", "some value")
-                                                             .withLogConsumer(MyTestClass::log);
+    public static GenericContainer<?> myContainer = new GenericContainer<>("foo:1.0")
+                                               .withEnv("SOME_ENV_VAR", "some value")
+                                               .withLogConsumer(MyTestClass::log);
 
     // This helper method is passed into `withLogConsumer()` of the container
-    // It will consume all of the logs (System.out) of the container, which we will use
-    // to pipe container output to our standard FAT output logs (output.txt)
+    // It will consume all of the logs (System.out) of the container, which we will
+    // use to pipe container output to our standard FAT output logs (output.txt)
     private static void log(OutputFrame frame) {
         String msg = frame.getUtf8String();
         if (msg.endsWith("\n"))
