@@ -438,7 +438,7 @@ Sometimes a FAT test requires an external resource, such as a database. In the p
 
 These issues are alleviated by putting external resources in Docker containers. Thanks to a library called [Testcontainers](https://www.testcontainers.org/), we can easily integrate our JUnit-based FATs with containers.
 
-### To use Testconatiners in a FAT
+### To use Testcontainers in a FAT
 
 1. Add the following dependencies to your FAT's build.gradle file:
 
