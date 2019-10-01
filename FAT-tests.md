@@ -461,17 +461,33 @@ These issues are alleviated by putting external resources in Docker containers. 
 1. Next, define the containers you want to start using the Testcontainers API, for example:
 
         import org.testcontainers.containers.GenericContainer;
+        import org.testcontainers.containers.output.OutputFrame;
+        import com.ibm.websphere.simplicity.log.Log;
 
         // Can be added to the FATSuite to make the resource lifecycle bound to the entire FAT bucket
         // Or, you can add this to any JUnit test class and the container will be started just before
         // the @BeforeClass and stopped after the @AfterClass 
         @ClassRule
         public static GenericContainer<?> myContainer = new GenericContainer<>("somecontainer:1.0")
-                                                             .withEnv("SOME_ENV_VAR", "some value");
+                                                             .withEnv("SOME_ENV_VAR", "some value")
+                                                             .withLogConsumer(MyTestClass::log);
+
+        // This helper method is passed into `withLogConsumer()` of the container
+        // It will consume all of the logs (System.out) of the container, which we will use
+        // to pipe container output to our standard FAT output logs (output.txt)
+        private static void log(OutputFrame frame) {
+            String msg = frame.getUtf8String();
+            if (msg.endsWith("\n"))
+                msg = msg.substring(0, msg.length() - 1);
+            Log.info(c, "somecontainer", msg);
+        }
+
+
+By default, the FAT will run the containers on your local machine if you have Docker installed. If you do not have Docker installed, or if the FAT is running on a remote build engine, then an external pool of Docker host machines (IBM internal only) will be used. To force an external Docker host to be used, you can run the FAT with the `-Dfat.test.use.remote.docker=true` option.
 
 For a simple example of using Testcontainers in a FAT, check out the [ValidateCloudantTest](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.rest.handler.validator.cloudant_fat/fat/src/com/ibm/ws/rest/handler/validator/cloudant/fat/ValidateCloudantTest.java#L64) from the com.ibm.ws.rest.handler.validator.cloudant_fat bucket. A more complex example can be found in the com.ibm.ws.jdbc_fat_postgresql or com.ibm.ws.cloudant_fat buckets.
 
-For more details on using Testcontainers in general, check out testcontainers.org
+For more details on using Testcontainers in general, check out [testcontainers.org](https://www.testcontainers.org/)
 
 ## Adding libraries to the FAT classpath
 
