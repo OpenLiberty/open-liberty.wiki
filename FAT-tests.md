@@ -21,6 +21,7 @@ Table of Contents
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+  * [Using Docker containers with FATs via Testcontainers](#using-docker-containers-with-fats-via-testcontainers)
   * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
   * [Test Features](#test-features)
@@ -427,6 +428,50 @@ And a custom action could be used as:
 ```
 
 If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
+
+## Using Docker containers with FATs via Testcontainers
+
+Sometimes a FAT test requires an external resource, such as a database. In the past, external resources have been manually maintained on external machines, but this can result in a number of issues:
+ - The people who set up/maintained the external resource have moved on, and now nobody knows how to set up the resource
+ - The external resource crashes, and needs to be manually restarted
+ - Current tests and older service streams point to the same resources, but sometimes external resources need to be updated to newer versions as the FATs evolve
+
+These issues are alleviated by putting external resources in Docker containers. Thanks to a library called [Testcontainers](https://www.testcontainers.org/), we can easily integrate our JUnit-based FATs with containers.
+
+### To use Testconatiners in a FAT
+
+1. Add the following dependencies to your FAT's build.gradle file:
+
+        requiredLibs 'org.testcontainers:testcontainers:1.12.0',
+               'org.apache.commons:commons-compress:1.19',
+               'org.rnorth.duct-tape:duct-tape:1.0.7',
+               'org.rnorth.visible-assertions:visible-assertions:2.1.2',
+               'org.rnorth:tcp-unix-socket-proxy:1.0.2',
+               'net.java.dev.jna:jna:5.2.0',
+               'org.slf4j:slf4j-api:1.7.7',
+               'org.slf4j:slf4j-jdk14:1.7.7'
+
+1. Add the following dependencies to your FAT's bnd.bnd file `-buildpath`:
+
+        -buildpath: \
+          org.rnorth.duct-tape:duct-tape;version=1.0.7,\
+          org.testcontainers:testcontainers;version=1.12.0,\
+          org.slf4j:slf4j-api;version=1.7.7
+
+1. Next, define the containers you want to start using the Testcontainers API, for example:
+
+        import org.testcontainers.containers.GenericContainer;
+
+        // Can be added to the FATSuite to make the resource lifecycle bound to the entire FAT bucket
+        // Or, you can add this to any JUnit test class and the container will be started just before
+        // the @BeforeClass and stopped after the @AfterClass 
+        @ClassRule
+        public static GenericContainer<?> myContainer = new GenericContainer<>("somecontainer:1.0")
+                                                             .withEnv("SOME_ENV_VAR", "some value");
+
+For a simple example of using Testcontainers in a FAT, check out the [ValidateCloudantTest](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.rest.handler.validator.cloudant_fat/fat/src/com/ibm/ws/rest/handler/validator/cloudant/fat/ValidateCloudantTest.java#L64) from the com.ibm.ws.rest.handler.validator.cloudant_fat bucket. A more complex example can be found in the com.ibm.ws.jdbc_fat_postgresql or com.ibm.ws.cloudant_fat buckets.
+
+For more details on using Testcontainers in general, check out testcontainers.org
 
 ## Adding libraries to the FAT classpath
 
