@@ -86,7 +86,14 @@ For example:
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.class.name=com.ibm.ws.example.SimpleTest
 ```
-
+#### To run only a single test in a FAT class, use the command:
+```
+./gradlew <fat_project_name>:buildandrun -Dfat.test.class.name=<fully_qualified_java_test_class> -Dfat.test.method.name=<java_method_name>
+```
+For example:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.class.name=com.ibm.ws.example.SimpleTest -Dfat.test.method.name=exampleTest
+```
 ## Overview of how a FAT test runs
 
 When a FAT runs there are two or more JVMs in use:
