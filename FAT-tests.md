@@ -95,7 +95,7 @@ You can also use '*' to wildcard match multiple test classes:
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.class.name=SimpleTest*
 ```
-#### To run only a single test in a FAT class, use the command:
+### To run only a single test in a FAT class, use the command:
 ```
 ./gradlew <fat_project_name>:buildandrun -Dfat.test.class.name=<fully_qualified_java_test_class> -Dfat.test.method.name=<java_method_name>
 ```
