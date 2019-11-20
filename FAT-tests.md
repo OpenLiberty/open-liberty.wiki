@@ -86,6 +86,15 @@ For example:
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.class.name=com.ibm.ws.example.SimpleTest
 ```
+
+You no longer have to fully qualify the test name and can specify multiple test classes with a comma separated list:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.class.name=SimpleTestA,SimpleTestB
+```
+You can also use '*' to wildcard match multiple test classes:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.class.name=SimpleTest*
+```
 #### To run only a single test in a FAT class, use the command:
 ```
 ./gradlew <fat_project_name>:buildandrun -Dfat.test.class.name=<fully_qualified_java_test_class> -Dfat.test.method.name=<java_method_name>
@@ -94,6 +103,16 @@ For example:
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.class.name=com.ibm.ws.example.SimpleTest -Dfat.test.method.name=exampleTest
 ```
+
+You can now specify multiple test classes with a comma separated list:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.class.name=SimpleTest -Dfat.test.method.name=exampleTest1,exampleTest2
+```
+You can also use '*' to wildcard match multiple tests:
+```
+./gradlew build.example_fat:buildandrun -Dfat.test.class.name=SimpleTest -Dfat.test.method.name=exampleTest*
+```
+
 ## Overview of how a FAT test runs
 
 When a FAT runs there are two or more JVMs in use:
