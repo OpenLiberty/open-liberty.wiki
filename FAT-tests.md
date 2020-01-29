@@ -308,7 +308,7 @@ There are 3 ways to skip FAT tests based on Java level:
 
 - Setting `javac.source: 1.8` in the bnd.bnd file (i.e. compiling the FAT with Java 8) will indicate that the entire FAT should skip on Java 7.
 - Setting `runtime.minimum.java.level: 1.8` in the bnd.bnd file will indicate that the entire FAT should skip on Java 7.
-- Using the `@MinimumJavaLevel(javaLevel = 1.8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
+- Using the `@MinimumJavaLevel(javaLevel = 8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
 
 ## Error/Warning/FFDC scanning
 
