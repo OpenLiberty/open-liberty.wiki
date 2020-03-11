@@ -71,9 +71,9 @@ You can run the following command to verify your triangle was created successful
 You should see output similar to the following:
 > $ git remote -v
 
-> my_fork git@github.com:'<your username>'/open-liberty.git (fetch)
+> my_fork git@github.com:`<your username>`/open-liberty.git (fetch)
 
-> my_fork git@github.com:'<your username>'/open-liberty.git (push)
+> my_fork git@github.com:`<your username>`/open-liberty.git (push)
 
 > origin  git@github.com:OpenLiberty/open-liberty.git (fetch)
 
