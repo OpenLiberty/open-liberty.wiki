@@ -50,7 +50,7 @@ Your fork is the outbound part of the git triangular workflow. To allow you to p
 
 ```cd open-liberty```
 
-```git remote add my_fork git@github.com:jdoe/open-liberty.git```
+```git remote add my_fork git@github.com:<your username>/open-liberty.git```
 
 Next, configure the local repository to push your commits to the fork repository you created above:
 
@@ -71,9 +71,9 @@ You can run the following command to verify your triangle was created successful
 You should see output similar to the following:
 > $ git remote -v
 
-> my_fork git@github.com:jdoe/open-liberty.git (fetch)
+> my_fork git@github.com:<your username>/open-liberty.git (fetch)
 
-> my_fork git@github.com:jdoe/open-liberty.git (push)
+> my_fork git@github.com:<your username>/open-liberty.git (push)
 
 > origin  git@github.com:OpenLiberty/open-liberty.git (fetch)
 
