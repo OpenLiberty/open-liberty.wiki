@@ -470,8 +470,16 @@ To enable the Jakarta EE 9 repeat action in a specific test class or entire FAT 
     public static RepeatTests r = RepeatTests.withoutModification() // run all tests as-is (e.g. EE8 features)
                         .andWith(new JakartaEE9Action()); // run all tests again with EE9 features+packages
     ```
-2. Add the following line in the FAT bucket's `build.gradle` file: `addRequiredLibraries.dependsOn addJakartaTransformer`
-3. Update the `bnd.bnd` file of the FAT bucket to include the new EE 9 `tested.features` (e.g. `tested.features: servlet-5.0`)
+2. Add the following line in the FAT bucket's `build.gradle` file: 
+    ```
+    addRequiredLibraries.dependsOn addJakartaTransformer
+    ```
+3. Update the `bnd.bnd` file of the FAT bucket to include the new EE 9 `tested.features`. For example:
+    ```
+    tested.features: \
+      servlet-5.0,\
+      jsp-3.0
+    ```
 4. *(Optional)* If certain tests don't apply to Jakarta EE 9, they may be skipped by adding the `@SkipForRepeat(EE9_FEATURES)` annotation to the `@Test` method or class element.
 5. *(Optional)* If any extra files/archives need to be transformed that aren't server.xml's or archives created by `ShrinkHelper`, you can programmatically invoke the JakartaEE transformer like this:
     ```java
