@@ -21,6 +21,7 @@ Table of Contents
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+     * [Repeating FAT tests for Jakarta EE 9](#repeating-fat-tests-for-jakarta-ee-9)
   * [Using Docker containers with FATs via Testcontainers](#using-docker-containers-with-fats-via-testcontainers)
   * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
@@ -454,6 +455,31 @@ And a custom action could be used as:
 ```
 
 If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
+
+### Repeating FAT tests for Jakarta EE 9
+
+Jakarta EE 9 brings the "big bang" `javax.*` --> `jakarta.*` package namespace change. We have a repeat action called `componenttest.rules.repeater.JakartaEE9Action` in fattest.simplicity that will do 2 things:
+1. It will update all server.xml's in `autoFVT/publish/` to use their Jakarta EE 9 equivalent feature (e.g. `servlet-4.0` --> `servlet-5.0`)
+2. Any archives that are exported via `ShrinkWrap` will be automatically transformed to Jakarta EE packages (e.g. `javax.servlet` --> `jakarta.servlet`)
+
+To enable the Jakarta EE 9 repeat action in a specific test class or entire FAT bucket, add the following items:
+
+1. Add a `RepeatTests` `@ClassRule` (if one is not present already) and append `.andWith(new JakartaEE9Action())`. If the `RepeatTest` rule is placed in the `FATSuite.java` it will repeat the entire bucket. If it is placed on a specific test class, it will repeat the tests in that class.
+    ```java
+    @ClassRule
+    public static RepeatTests r = RepeatTests.withoutModification() // run all tests as-is (e.g. EE8 features)
+                        .andWith(new JakartaEE9Action()); // run all tests again with EE9 features+packages
+    ```
+2. Add the following line in the FAT bucket's `build.gradle` file: `addRequiredLibraries.dependsOn addJakartaTransformer`
+3. Update the `bnd.bnd` file of the FAT bucket to include the new EE 9 `tested.features` (e.g. `tested.features: servlet-5.0`)
+4. *(Optional)* If certain tests don't apply to Jakarta EE 9, they may be skipped by adding the `@SkipForRepeat(EE9_FEATURES)` annotation to the `@Test` method or class element.
+5. *(Optional)* If any extra files/archives need to be transformed that aren't server.xml's or archives created by `ShrinkHelper`, you can programmatically invoke the JakartaEE transformer like this:
+    ```java
+    if (JakartaEE9Action.isActive()) {
+      Path someArchive = Paths.get(...);
+      JakartaEE9Action.transform(someArchive);
+    }
+    ```
 
 ## Using Docker containers with FATs via Testcontainers
 
