@@ -10,6 +10,7 @@
    * 3rd Party would download Jakarta 9 implementation jars.
 * Create Jakarta versions of Open-liberty features.
 * Create API feature projects for Jakarta API JARs.
+* Creation of projects for com.ibm API jars - depending on javax signatures.
 * FAT tests must be enabled.
 * Add completed feature to convenience features(jakartaee-9.0, jakartaeeClient-9.0, webProfile-9.0)
 * CTS must be notified when the enablement is complete, so that the appropriate CTS test cases can be activated.
@@ -61,7 +62,9 @@ When updating a particular feature to jakarta, it will be helpful to first revie
 * Open-liberty features for jakarta are added by hand.
 * At this time all features should be using "kind: noship".
 * The new jakarta features are generally created by copying the project of an existing javax open liberty feature, updating the feature name appropriately, and updating the feature metadata to point to the jakarta bundle jars.
-    * for example we create a servlet-5.0 feature - copied from servlet-4.0 but changed to point to the new *.jakarta bundles.
+   * for example we create a servlet-5.0 feature - copied from servlet-4.0 but changed to point to the new *.jakarta bundles.
+*  Inspect the feature metadata: If the feature depends on “com.ibm.websphere.appserver.javaeeCompatible-8.0”, change the dependency to “com.ibm.websphere.appserver.eeCompatible-9.0".
+    
 
 ### Creation of projects for jakarta API jars:
 
@@ -72,6 +75,10 @@ A first step is to ensure that the jakarta API jar is available on the open-libe
 * Update the dev/cnf/oss_dependencies.maven file
 * Create new wrapped bundle project that will publish the api's  https://github.com/OpenLiberty/open-liberty/pull/11177/files#diff-729c5beb45b1cc46d8db69972c3005a6
 * Create Feature for the API's - https://github.com/OpenLiberty/open-liberty/pull/11177/files#diff-eac70e97659b4117ba08a76c4e9887f8
+
+### Creation of projects for com.ibm API jars.  
+
+* These jars contain com.ibm classes with java javax.* packages in method signatures/dependencies, and can thus need to be transformed.  Follow the resolution of this design issue: https://github.com/OpenLiberty/open-liberty/issues/11497
 
 ### FAT test enablement:
 
