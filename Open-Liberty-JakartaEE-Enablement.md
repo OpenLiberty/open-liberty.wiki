@@ -95,7 +95,7 @@ These features are used by CTS, so its important you test enablement using these
 When a build is available for the newly enabled function, contact Asosa Khoddamhazrati, and Brian Decker in the CTS team, to let them know that CTS can be started on the function.
 
 
-#Sample Changes
+# Sample Changes
 
 Sample changes made for servlet-5 are located on the pull request:
   * https://github.com/OpenLiberty/open-liberty/pull/11177
