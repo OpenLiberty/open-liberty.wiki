@@ -1,5 +1,7 @@
 The schedule for transforming the Java EE features to JakartaEE 9 will follow the Jakarta EE "Waves" explained in the project release plan:  https://eclipse-ee4j.github.io/jakartaee-platform/jakartaee9/JakartaEE9ReleasePlan
 
+More detailed listing of stories and assigned teams is located here: https://ibm.box.com/s/e7swawshy9fn5wi03opm16i9b1ir1208
+
 ## Waves
 
 **Independent Wave (standalone)**
