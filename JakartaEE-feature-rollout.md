@@ -1,6 +1,6 @@
 * The schedule for transforming the Java EE features to JakartaEE 9 will follow the Jakarta EE "Waves" explained in the project release plan:  https://eclipse-ee4j.github.io/jakartaee-platform/jakartaee9/JakartaEE9ReleasePlan
 * In addition to the Jakarta features, Liberty has many dependent features that compile against javax (JavaEE) packages, and also need to be transformed - these will need to be scheduled as dependent components are finished.
-* More detailed listing of stories and assigned teams is located here: https://ibm.box.com/s/e7swawshy9fn5wi03opm16i9b1ir1208
+* More detailed listing of stories and assigned teams can be tracked by viewing this query:  https://github.com/OpenLiberty/open-liberty/labels/jakartaEE
 
 ## Waves
 
