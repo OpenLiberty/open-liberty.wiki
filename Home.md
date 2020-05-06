@@ -6,7 +6,7 @@ Welcome to the open-liberty wiki!
 * [Developing Open Liberty](Open-Liberty-Development)
 * [Teams](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-Teams)
 * [FAT Tests](FAT-Tests)
-* [Jakarta EE Enablement](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-JakartaEE-Enablement)
+* [Jakarta EE 9 Enablement](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-JakartaEE-Enablement)
 * [Downloads](https://www.openliberty.io/downloads/)
 * [Open Liberty group.io](https://groups.io/g/openliberty)
 * [OpenLibertyIO on Twitter](https://twitter.com/OpenLibertyIO)
