@@ -4,8 +4,6 @@
 - SPI - io.openliberty.xxx.spi
 - Internal - io.openliberty.xxx.internal
 
-Where xxx is the short name for the external feature, e.g. jsp
-
 Within reason, this applies to everything. e.g.
 - Java packages
 - Project names
@@ -13,41 +11,48 @@ Within reason, this applies to everything. e.g.
 - API/SPI jar names
 - Feature names (long)
 
+`xxx` is the short name for the external feature. When used within a package name, it would not normally include a version number (package versioning is done by other means). Project, bundle, jar and feature names should include the version.
+
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is important to maintain consistency. It is difficult to cover all the possible variations but here some examples.
 
 # Examples
 
-A brand new feature called `example-1.0` would have a feature file like this;
-`com.ibm.websphere.appserver.features/visibility/public/example-1.0/io.openliberty.example-1.0.feature`
+A brand new Open Liberty feature called `example-1.0` would have the following;
+
+- Short Feature name = `example-1.0`
+- Long Feature name = `io.openliberty.example-1.0`
+
+- API Java package = `io.openliberty.example`
+- SPI Java package = `io.openliberty.example.spi`
+- Internal Java package = `io.openliberty.example.internal`
+
+- API project/bundle name = `io.openliberty.example-1.0`
+- SPI project/bundle name = `io.openliberty.example-1.0.spi`
+- Internal project/bundle name = `io.openliberty.example-1.0.internal`
+- Internal project/bundle name = `io.openliberty.example-1.0.internal.cdi`
 
 An example project for an API bundle & jar might look like this;
 ```
-dev/io.openliberty.example/
-   src/io/openliberty/example/Example.java
-```
-
-Notice that for the first version of a feature, the version number is _optionally_ left out of the project/bundle names. For a second version of that feature (`example-2.0`), the number should be included;
-```
-dev/io.openliberty.example.2.0/
+dev/io.openliberty.example-1.0/
    src/io/openliberty/example/Example.java
 ```
 
 An example SPI;
 ```
-dev/io.openliberty.example.spi/
+dev/io.openliberty.example-1.0.spi/
    src/io/openliberty/example/spi/ExampleSPI.java
 ```
 
 An implementation bundle;
 ```
-dev/io.openliberty.example.internal/
+dev/io.openliberty.example-1.0.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
    test/io/openliberty/example/internal/test/ExampleTest.java
 ```
 
 Another implementation bundle;
 ```
-dev/io.openliberty.example.internal.subname/
+dev/io.openliberty.example-1.0.internal.subname/
    src/io/openliberty/example/internal/subname/ExampleImpl.java
    test/io/openliberty/example/internal/subname/test/ExampleTest.java
 ```
@@ -59,5 +64,5 @@ dev/io.openliberty.org.acme.widget/
 
 A rebundling of a external specification jar;
 ```
-dev/io.openliberty.org.eclipse.microprofile.newspec.2.0/
+dev/io.openliberty.org.eclipse.microprofile.newspec-2.0/
 ```
