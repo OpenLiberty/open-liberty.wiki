@@ -1,6 +1,6 @@
 # Naming
 
-In general, all _**NEW**_ Open Liberty artifacts should follow roughly the same naming conventions;
+ALL _**NEW**_ Open Liberty artifacts MUST follow the same naming conventions;
 
 - API - io.openliberty.xxx
 - SPI - io.openliberty.xxx.spi
@@ -8,14 +8,14 @@ In general, all _**NEW**_ Open Liberty artifacts should follow roughly the same 
 
 Where xxx is the short name for the external feature, e.g. jsp
 
-This applies to pretty much everything
+Within reason, this applies to everything;
 - Java packages
 - Project names
 - OSGi Bundle names
 - API/SPI jar names
 - Feature names (long)
 
-These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is always good to maintain some consistency.
+These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is important to maintain consistency.
 
 A brand new feature called `example-1.0` would have a feature file like this;
 `com.ibm.websphere.appserver.features/visibility/public/example-1.0/io.openliberty.example-1.0.feature`
