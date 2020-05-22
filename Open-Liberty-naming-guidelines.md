@@ -1,8 +1,8 @@
 # ALL _**NEW**_ Open Liberty artifacts MUST follow the same naming conventions
 
-- API - io.openliberty.xxx
-- SPI - io.openliberty.xxx.spi
-- Internal - io.openliberty.xxx.internal
+### - API - `io.openliberty.xxx`
+### - SPI - `io.openliberty.xxx.spi`
+### - Internal - `io.openliberty.xxx.internal`
 
 Within reason, this applies to everything. e.g.
 - Java packages
