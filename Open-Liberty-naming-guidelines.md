@@ -1,5 +1,3 @@
-# Naming
-
 ALL _**NEW**_ Open Liberty artifacts MUST follow the same naming conventions;
 
 - API - io.openliberty.xxx
