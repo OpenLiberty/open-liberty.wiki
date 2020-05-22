@@ -17,13 +17,17 @@ This applies to pretty much everything
 
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is always good to maintain some consistency.
 
+A brand new feature called `example-1.0` would have a feature file like this;
+`com.ibm.websphere.appserver.features/visibility/public/example-1.0/io.openliberty.example-1.0.feature`
+
 An example project for an API bundle & jar might look like this;
 ```
 dev/io.openliberty.example/
    src/io/openliberty/example/Example.java
    bnd.bnd
 ```
-Its implementation bundle;
+
+With an implementation bundle;
 ```
 dev/io.openliberty.example.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
