@@ -34,3 +34,9 @@ dev/io.openliberty.example.internal/
    test/io/openliberty/example/internal/test/ExampleTest.java
    bnd.bnd
 ```
+
+A rebundling of a third-party library;
+```
+dev/io.openliberty.org.acme.widget/
+   bnd.bnd
+```
