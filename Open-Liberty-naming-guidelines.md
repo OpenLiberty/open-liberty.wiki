@@ -31,9 +31,9 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 - Internal project/bundle name = `io.openliberty.example-1.0.internal`
 - Internal project/bundle name = `io.openliberty.example-1.0.internal.subname`
 
-- Rebundling of an external specification API = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
-- Rebundling of a third party library = `io.openliberty.org.acme.widget`
--- Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
+- External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
+- Third party library bundle = `io.openliberty.org.acme.widget`
+* * Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
 
 An example project for an API bundle & jar might look like this;
 ```
