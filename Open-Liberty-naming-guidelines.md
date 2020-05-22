@@ -15,46 +15,46 @@ Within reason, this applies to everything. e.g.
 
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is important to maintain consistency. It is difficult to cover all the possible variations but here some examples.
 
-# Examples
+## Examples
 
 A brand new Open Liberty feature called `example-1.0` would have the following;
 
-- Short Feature name = `example-1.0`
-- Long Feature name = `io.openliberty.example-1.0`
+* Short Feature name = `example-1.0`
+* Long Feature name = `io.openliberty.example-1.0`
 
-- API Java package = `io.openliberty.example`
-- SPI Java package = `io.openliberty.example.spi`
-- Internal Java package = `io.openliberty.example.internal`
+* API Java package = `io.openliberty.example`
+* SPI Java package = `io.openliberty.example.spi`
+* Internal Java package = `io.openliberty.example.internal`
 
-- API project/bundle name = `io.openliberty.example-1.0`
-- SPI project/bundle name = `io.openliberty.example-1.0.spi`
-- Internal project/bundle name = `io.openliberty.example-1.0.internal`
-- Internal project/bundle name = `io.openliberty.example-1.0.internal.subname`
+* API project/bundle name = `io.openliberty.example-1.0`
+* SPI project/bundle name = `io.openliberty.example-1.0.spi`
+* Internal project/bundle name = `io.openliberty.example-1.0.internal`
+* Internal project/bundle name = `io.openliberty.example-1.0.internal.subname`
 
-- External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
-- Third party library bundle = `io.openliberty.org.acme.widget`
-* * Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
+* External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
+* Third party library bundle = `io.openliberty.org.acme.widget`
+** Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
 
-An example project for an API bundle & jar might look like this;
+##An example project for an API bundle & jar might look like this;
 ```
 dev/io.openliberty.example-1.0/
    src/io/openliberty/example/Example.java
 ```
 
-An example SPI;
+##An example SPI;
 ```
 dev/io.openliberty.example-1.0.spi/
    src/io/openliberty/example/spi/ExampleSPI.java
 ```
 
-An implementation bundle;
+##An implementation bundle;
 ```
 dev/io.openliberty.example-1.0.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
    test/io/openliberty/example/internal/test/ExampleTest.java
 ```
 
-Another implementation bundle;
+##Another implementation bundle;
 ```
 dev/io.openliberty.example-1.0.internal.subname/
    src/io/openliberty/example/internal/subname/ExampleImpl.java
