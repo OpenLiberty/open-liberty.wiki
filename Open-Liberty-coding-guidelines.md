@@ -27,7 +27,14 @@ dev/io.openliberty.example/
    bnd.bnd
 ```
 
-With an implementation bundle;
+An example SPI;
+```
+dev/io.openliberty.example.spi/
+   src/io/openliberty/example/spi/ExampleSPI.java
+   bnd.bnd
+```
+
+An implementation bundle;
 ```
 dev/io.openliberty.example.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
@@ -35,7 +42,7 @@ dev/io.openliberty.example.internal/
    bnd.bnd
 ```
 
-A rebundling of a third-party library;
+A rebundling of a third party library;
 ```
 dev/io.openliberty.org.acme.widget/
    bnd.bnd
