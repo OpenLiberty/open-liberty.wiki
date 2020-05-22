@@ -23,7 +23,7 @@ dev/io.openliberty.example/
    src/io/openliberty/example/Example.java
    bnd.bnd
 ```
-...and it's implementation bundle...
+Its implementation bundle;
 ```
 dev/io.openliberty.example.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
