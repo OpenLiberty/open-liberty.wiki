@@ -33,28 +33,28 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 
 * External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
 * Third party library bundle = `io.openliberty.org.acme.widget`
-** Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
+* * Note that this last one does not have a version in the name. Doing so makes it harder to upgrade the version later on.
 
-##An example project for an API bundle & jar might look like this;
+## An example project for an API bundle & jar might look like this;
 ```
 dev/io.openliberty.example-1.0/
    src/io/openliberty/example/Example.java
 ```
 
-##An example SPI;
+## An example SPI;
 ```
 dev/io.openliberty.example-1.0.spi/
    src/io/openliberty/example/spi/ExampleSPI.java
 ```
 
-##An implementation bundle;
+## An implementation bundle;
 ```
 dev/io.openliberty.example-1.0.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
    test/io/openliberty/example/internal/test/ExampleTest.java
 ```
 
-##Another implementation bundle;
+## Another implementation bundle;
 ```
 dev/io.openliberty.example-1.0.internal.subname/
    src/io/openliberty/example/internal/subname/ExampleImpl.java
