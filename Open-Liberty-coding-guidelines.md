@@ -42,6 +42,14 @@ dev/io.openliberty.example.internal/
    bnd.bnd
 ```
 
+Another implementation bundle;
+```
+dev/io.openliberty.example.internal.subname/
+   src/io/openliberty/example/internal/subname/ExampleImpl.java
+   test/io/openliberty/example/internal/subname/test/ExampleTest.java
+   bnd.bnd
+```
+
 A rebundling of a third party library;
 ```
 dev/io.openliberty.org.acme.widget/
