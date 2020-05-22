@@ -2,9 +2,9 @@
 
 In general, all _**NEW**_ Open Liberty artifacts should follow roughly the same naming conventions;
 
-API - io.openliberty.xxx
-SPI - io.openliberty.xxx.spi
-Internal - io.openliberty.xxx.internal
+- API - io.openliberty.xxx
+- SPI - io.openliberty.xxx.spi
+- Internal - io.openliberty.xxx.internal
 
 Where xxx is the short name for the external feature, e.g. jsp
 
