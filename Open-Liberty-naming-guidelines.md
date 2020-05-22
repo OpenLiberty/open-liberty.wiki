@@ -8,7 +8,7 @@ ALL _**NEW**_ Open Liberty artifacts MUST follow the same naming conventions;
 
 Where xxx is the short name for the external feature, e.g. jsp
 
-Within reason, this applies to everything;
+Within reason, this applies to everything. e.g.
 - Java packages
 - Project names
 - OSGi Bundle names
