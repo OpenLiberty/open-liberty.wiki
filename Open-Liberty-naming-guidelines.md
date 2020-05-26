@@ -28,38 +28,38 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 * SPI Java package = `io.openliberty.example.spi`
 * Internal Java package = `io.openliberty.example.internal`
 
-* API project/bundle name = `io.openliberty.example-1.0`
-* SPI project/bundle name = `io.openliberty.example-1.0.spi`
-* Internal project/bundle name = `io.openliberty.example-1.0.internal`
-* Internal project/bundle name = `io.openliberty.example-1.0.internal.subname`
+* API project/bundle name = `io.openliberty.example.1.0`
+* SPI project/bundle name = `io.openliberty.example.1.0.spi`
+* Internal project/bundle name = `io.openliberty.example.1.0.internal`
+* Internal project/bundle name = `io.openliberty.example.1.0.internal.subname`
 
-* External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec-2.0`
+* External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec.2.0`
 * Third party library bundle = `io.openliberty.org.acme.widget`
 
 Note that the third party library bundle does not have a version in the name. Doing so makes it harder to upgrade the version later on.
 
 ## An example project for an API bundle & jar might look like this;
 ```
-dev/io.openliberty.example-1.0/
+dev/io.openliberty.example.1.0/
    src/io/openliberty/example/Example.java
 ```
 
 ## An example SPI;
 ```
-dev/io.openliberty.example-1.0.spi/
+dev/io.openliberty.example.1.0.spi/
    src/io/openliberty/example/spi/ExampleSPI.java
 ```
 
 ## An implementation bundle;
 ```
-dev/io.openliberty.example-1.0.internal/
+dev/io.openliberty.example.1.0.internal/
    src/io/openliberty/example/internal/ExampleImpl.java
    test/io/openliberty/example/internal/test/ExampleTest.java
 ```
 
 ## Another implementation bundle;
 ```
-dev/io.openliberty.example-1.0.internal.subname/
+dev/io.openliberty.example.1.0.internal.subname/
    src/io/openliberty/example/internal/subname/ExampleImpl.java
    test/io/openliberty/example/internal/subname/test/ExampleTest.java
 ```
