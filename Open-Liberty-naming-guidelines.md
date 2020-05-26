@@ -13,7 +13,7 @@ Within reason, this applies to everything. e.g.
 - API/SPI jar names
 - Feature names (long)
 
-`xxx` is the short name for the external feature. When used within a package name, it would not normally include a version number (package versioning is done by other means). Project, bundle, jar and feature names should include the version.
+`xxx` is the short name for the external feature, including its version. Project, bundle and jar names should include the that feature version but use a dot rather than a dash (`example-1.0` -> `example.1.0`). A Java package name would normally omit the version as package versioning is done by other means.
 
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is important to maintain consistency. It is difficult to cover all the possible variations but here some examples.
 
