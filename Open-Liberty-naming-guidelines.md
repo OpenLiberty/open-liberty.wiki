@@ -12,6 +12,8 @@ Within reason, this applies to everything. e.g.
 - OSGi Bundle names
 - API/SPI jar names
 - Feature names (long)
+- Liberty Configuration PIDs
+- System properties
 
 `xxx` is the short name for the external feature, including its version. Project, bundle and jar names should include the that feature version but use a dot rather than a dash (`example-1.0` -> `example.1.0`). A Java package name would normally omit the version as package versioning is done by other means.
 
