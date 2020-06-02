@@ -32,9 +32,9 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 * Internal Java package = `io.openliberty.example.internal`
 
 * API project/bundle name = `io.openliberty.example.1.0`
-* * Maven Coordinates = `io.openliberty.api:io.openliberty.example.1.0:1.0.40` (40 is the release minor version)
+* * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
 * SPI project/bundle name = `io.openliberty.example.1.0.spi`
-* * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.1.0.spi:1.0.40` (40 is the release minor version)
+* * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
 * Internal project/bundle name = `io.openliberty.example.1.0.internal`
 * Internal project/bundle name = `io.openliberty.example.1.0.internal.subname`
 
