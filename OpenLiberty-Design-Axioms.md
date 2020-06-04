@@ -1,4 +1,4 @@
-## When writing new features for OpenLiberty it is useful to consider the following points which have been established over the many years of developemnt.
+### When writing new features for OpenLiberty it is useful to consider the following points which have been established over the many years of developemnt.
 
 * The right size of app server...
    ** Always deliver features that keep OpenLiberty componentised and maintain the ability to shrink package the server from stripped out Servlet container to full JEE/Microprofile
