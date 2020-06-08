@@ -262,9 +262,19 @@ If you are using the Eclipse IDE, you can attach the debugger by selecting `Libe
 
 ## FAT test modes
 
-A FAT project should run in 5 minutes or less, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
+There are two primary FAT test modes: `LITE` and `FULL`, with `LITE` being the default mode.
 
-The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  There are two primary modes: `LITE` and `FULL`, with `LITE` being the default mode.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
+The `LITE` mode is intended to be for "golden path" flows and the 80% use cases (within reason). These are the tests that go through:
+  - The most common or ideal scenario, where everything is configured exactly as it needs to be.
+  - The configurations or scenarios that are most likely to appear in the field, including error path cases.
+
+Tests that are configured to run in `LITE` mode will run every time the bucket is run. That means that the `LITE` FAT tests are running multiple times a day across our various automated builds, which allows us to spot glaring regressions or errors in the product code more quickly.
+
+The `FULL` mode is intended for long-running tests, less common situations/configurations, edge cases, and generally anything that doesn't belong in the `LITE` mode.
+
+A FAT project should run in 5 minutes or less in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
+
+The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
 public class MyTest {
   @Test
