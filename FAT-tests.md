@@ -272,7 +272,7 @@ Tests that are configured to run in `LITE` mode will run every time the bucket i
 
 The `FULL` mode is intended for long-running tests, less common situations/configurations, edge cases, and generally anything that doesn't belong in the `LITE` mode.
 
-A FAT project should run in **5 minutes or less** in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
+A FAT project should run in **5 minutes or less** in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive. A FAT project should run in **30 minutes or less** in `FULL` mode. Since our FAT buckets can be run in parallel, having multiple shorter buckets is better than one long one.
 
 The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
