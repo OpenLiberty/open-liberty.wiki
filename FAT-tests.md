@@ -264,7 +264,7 @@ If you are using the Eclipse IDE, you can attach the debugger by selecting `Libe
 
 There are two primary FAT test modes: `LITE` and `FULL`, with `LITE` being the default mode.
 
-The `LITE` mode is intended to be for "golden path" flows and the 80% use cases (within reason). These are the tests that go through:
+The `LITE` mode is intended to be for **"golden path"** flows and the 80% use cases (within reason). These are the tests that go through:
   - The most common or ideal scenario, where everything is configured exactly as it needs to be.
   - The configurations or scenarios that are most likely to appear in the field, including error path cases.
 
@@ -272,7 +272,7 @@ Tests that are configured to run in `LITE` mode will run every time the bucket i
 
 The `FULL` mode is intended for long-running tests, less common situations/configurations, edge cases, and generally anything that doesn't belong in the `LITE` mode.
 
-A FAT project should run in 5 minutes or less in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
+A FAT project should run in **5 minutes or less** in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive.
 
 The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
@@ -297,6 +297,11 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ## Repeating FAT tests for different feature/JEE levels
 
 When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
+
+Important note:
+> The RepeatTests annotation described below will repeat tests within the same bucket as the original. This means that a bucket that previously took 5 minutes to run in LITE mode may take 10 minutes or more if repeated in its entirety. This problem is even worse for a FULL mode run which may also run some long and complex tests.
+
+> Therefore, it is important to be selective about which tests to repeat and in which modes. It is recommended that only the latest version of a feature should be tested in LITE mode. Other versions should only be repeated in FULL mode. It may not even be necessary to repeat some tests at all, particularly in cases where multiple versions of a feature share a significant amount of common code. You should carefully assess which tests to repeat and in which mode to run them.
 
 For example, if a FAT was written with Java EE 7 features, and you want to re-run the FAT with Java EE 8 equivalent features, you can do the following:
 ```java
