@@ -299,7 +299,7 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
 
 Important note:
-> The RepeatTests annotation described below will repeat tests within the same bucket as the original. This means that a bucket that previously took 5 minutes to run in LITE mode may take 10 minutes or more if repeated in its entirety. This problem is even worse for a FULL mode run which may also run some long and complex tests.
+> The RepeatTests ClassRule described below will repeat tests within the same bucket as the original. This means that a bucket that previously took 5 minutes to run in LITE mode may take 10 minutes or more if repeated in its entirety. This problem is even worse for a FULL mode run which may also run some long and complex tests.
 
 > Therefore, it is important to be selective about which tests to repeat and in which modes. It is recommended that only the latest version of a feature should be tested in LITE mode. Other versions should only be repeated in FULL mode. It may not even be necessary to repeat some tests at all, particularly in cases where multiple versions of a feature share a significant amount of common code. You should carefully assess which tests to repeat and in which mode to run them.
 
