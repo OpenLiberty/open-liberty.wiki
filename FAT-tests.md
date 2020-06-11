@@ -16,12 +16,12 @@ Table of Contents
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
   * [Debugging a FAT](#debugging-a-fat)
   * [FAT test modes](#fat-test-modes)
+  * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+     * [Repeating FAT tests for Jakarta EE 9](#repeating-fat-tests-for-jakarta-ee-9)
   * [Running FAT tests with different java levels](#running-fat-tests-locally-with-different-java-levels)
   * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
   * [Error/Warning/FFDC scanning](#errorwarningffdc-scanning)
   * [Java 2 Security testing](#java-2-security-testing)
-  * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
-     * [Repeating FAT tests for Jakarta EE 9](#repeating-fat-tests-for-jakarta-ee-9)
   * [Using Docker containers with FATs via Testcontainers](#using-docker-containers-with-fats-via-testcontainers)
   * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
@@ -294,100 +294,6 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
 ```
 
-## Running FAT tests locally with different java levels
-
-Normally everything in OpenLiberty runs/builds with JDK 8. If you want to build and run a FAT on a different java level locally, do the following:
-```
-export JAVA_HOME=/path/to/desired/jdk_home
-export PATH=$JAVA_HOME/bin:$PATH
-./gradlew --stop
-./gradlew :com.ibm.ws.whatever_fat:buildandrun
-```
-NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
-
-Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
-```
-mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
-echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
-```
-
-## Skipping tests based on java level
-
-Currently OpenLiberty supports Java 7 and 8, with all new features requiring a minimum of Java 8 to run.  As a result, any FATs for new features must not run on Java 7.
-
-There are 3 ways to skip FAT tests based on Java level:
-
-- Setting `javac.source: 1.8` in the bnd.bnd file (i.e. compiling the FAT with Java 8) will indicate that the entire FAT should skip on Java 7.
-- Setting `runtime.minimum.java.level: 1.8` in the bnd.bnd file will indicate that the entire FAT should skip on Java 7.
-- Using the `@MinimumJavaLevel(javaLevel = 8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
-
-## Error/Warning/FFDC scanning
-
-Sometimes things can go wrong during a FAT test case that doesn't cause the JUnit test case to fail, such as an error or warning message in server logs.  To catch this, whenever a LibertyServer is stopped, the messages.log file will be scanned for errors and warnings.  If any errors or warnings are found, an exception is thrown which will trigger a class-level JUnit failure.
-
-If a test generates errors or warnings that are *expected* to occur, then a list of expected errors can be passed into LibertyServer#stopServer.  For example:
-```java
-  @AfterClass
-  public void tearDown() throws Exception {
-    // Some test generated the *expected* error:  CWWK1234E: The server blew up because blah blah blah
-    server.stopServer("CWWK1234E"); // Stop the server and indicate the 'CWWK1234E' error message was expected
-  }
-```
-
-If a test generates an FFDC that is *expected* to occur, use the `@ExpectedFFDC` annotation.  For example:
-```java
-  @Test
-  @ExpectedFFDC("java.lang.IllegalStateException")
-  public void someErrorPathTest() {
-    // Do something that causes a java.lang.IllegalStateException
-  } 
-```
-
-If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the `@AllowedFFDC` annotation.  Obviously, this annotation should be used sparingly, and `@ExpectedFFDC` should be used instead whenever possible.  An example usage would be:
-```java
-  @Test
-  @AllowedFFDC // allows any FFDCs to occur
-  public void someNastyErrorPathTest() {
-    // Do something that could cause a variety of error paths to occur
-  }
-  
-  @Test
-  @AllowedFFDC("java.lang.IllegalStateException")
-  public void someErrorPathTest() {
-    // Do something that *sometimes* causes a java.lang.IllegalStateException
-  } 
-```
-NOTE: `@AllowedFFDC()` can be added at the servlet level to apply to all tests in that class, or at the test runner class
-to apply to all tests it runs.
-
-
-
-## Java 2 Security testing
-
-OpenLiberty allows running with Java 2 Security (j2sec) enabled, and so the `buildandrun` task runs with j2sec enabled (`-Dglobal.debug.java2.sec=true`) by default to test this scenario.
-
-This can be disabled by using `-Dglobal.debug.java2.sec=false`, for example:
-  
-```
-./gradlew build.example_fat:buildandrun -Dglobal.debug.java2.sec=false
-```
-
-Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  It also can be a slow, iterative process to fix the issues one at a time.
-
-To speed up this process, the SecurityManager installed from `-Dglobal.debug.java2.sec=true` will NOT blow up on j2sec issues, and will instead log a message.  
-
-After the FAT is done running, a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log`, and even more detailed information about the full list of  AccessControlException(s) will be contained within each of these server's console logs.
-
-### j2sec bootstrap.properties 
-The -D properties above cause the test framework to generate properties within each server's  `${server.config.dir}/bootstrap.properties` file, and so the properties in this file can be edited directly by the experienced user (as in the example below).   Note because of the test framework writing to these properties, simply editing the `bootstrap.properties` in the test source will not necessarily help (since the framework will add its own values).  See this [Knowledge Center article](https://www.ibm.com/support/knowledgecenter/en/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/cwlp_java2security.html) for more info.
-
-
-**If a server should NOT run with java 2 security ever**<br>
-Add this to the `${server.config.dir}/bootstrap.properties` file for the server you want to permanently disable java 2 security for:
-```
-websphere.java.security.exempt=true
-```
-
 ## Repeating FAT tests for different feature/JEE levels
 
 When we have multiple versions of a feature (e.g. `cdi-1.2` and `cdi-2.0`), it is useful to re-run the same tests on the newer feature levels (e.g. re-run the CDI 1.2 tests for both `cdi-1.2` and `cdi-2.0`) in order to prove that functionality that worked in previous feature versions continues to work in newer feature versions.
@@ -498,6 +404,100 @@ To enable the Jakarta EE 9 repeat action in a specific test class or entire FAT 
       JakartaEE9Action.transform(someArchive);
     }
     ```
+
+## Running FAT tests locally with different java levels
+
+Normally everything in OpenLiberty runs/builds with JDK 8. If you want to build and run a FAT on a different java level locally, do the following:
+```
+export JAVA_HOME=/path/to/desired/jdk_home
+export PATH=$JAVA_HOME/bin:$PATH
+./gradlew --stop
+./gradlew :com.ibm.ws.whatever_fat:buildandrun
+```
+NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
+
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
+```
+mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
+echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
+```
+
+## Skipping tests based on java level
+
+Currently OpenLiberty supports Java 7 and 8, with all new features requiring a minimum of Java 8 to run.  As a result, any FATs for new features must not run on Java 7.
+
+There are 3 ways to skip FAT tests based on Java level:
+
+- Setting `javac.source: 1.8` in the bnd.bnd file (i.e. compiling the FAT with Java 8) will indicate that the entire FAT should skip on Java 7.
+- Setting `runtime.minimum.java.level: 1.8` in the bnd.bnd file will indicate that the entire FAT should skip on Java 7.
+- Using the `@MinimumJavaLevel(javaLevel = 8)` annotation on a test class or method will cause the annotated element to skip on Java 7.
+
+## Error/Warning/FFDC scanning
+
+Sometimes things can go wrong during a FAT test case that doesn't cause the JUnit test case to fail, such as an error or warning message in server logs.  To catch this, whenever a LibertyServer is stopped, the messages.log file will be scanned for errors and warnings.  If any errors or warnings are found, an exception is thrown which will trigger a class-level JUnit failure.
+
+If a test generates errors or warnings that are *expected* to occur, then a list of expected errors can be passed into LibertyServer#stopServer.  For example:
+```java
+  @AfterClass
+  public void tearDown() throws Exception {
+    // Some test generated the *expected* error:  CWWK1234E: The server blew up because blah blah blah
+    server.stopServer("CWWK1234E"); // Stop the server and indicate the 'CWWK1234E' error message was expected
+  }
+```
+
+If a test generates an FFDC that is *expected* to occur, use the `@ExpectedFFDC` annotation.  For example:
+```java
+  @Test
+  @ExpectedFFDC("java.lang.IllegalStateException")
+  public void someErrorPathTest() {
+    // Do something that causes a java.lang.IllegalStateException
+  } 
+```
+
+If a test generates an FFDC *sometimes* and we decide it's OK to allow, use the `@AllowedFFDC` annotation.  Obviously, this annotation should be used sparingly, and `@ExpectedFFDC` should be used instead whenever possible.  An example usage would be:
+```java
+  @Test
+  @AllowedFFDC // allows any FFDCs to occur
+  public void someNastyErrorPathTest() {
+    // Do something that could cause a variety of error paths to occur
+  }
+  
+  @Test
+  @AllowedFFDC("java.lang.IllegalStateException")
+  public void someErrorPathTest() {
+    // Do something that *sometimes* causes a java.lang.IllegalStateException
+  } 
+```
+NOTE: `@AllowedFFDC()` can be added at the servlet level to apply to all tests in that class, or at the test runner class
+to apply to all tests it runs.
+
+
+
+## Java 2 Security testing
+
+OpenLiberty allows running with Java 2 Security (j2sec) enabled, and so the `buildandrun` task runs with j2sec enabled (`-Dglobal.debug.java2.sec=true`) by default to test this scenario.
+
+This can be disabled by using `-Dglobal.debug.java2.sec=false`, for example:
+  
+```
+./gradlew build.example_fat:buildandrun -Dglobal.debug.java2.sec=false
+```
+
+Even if there are only a few distinct j2sec issues, the log files can quickly become overwhelming due to the volume of logs per issue multiplied by the potential frequency of issues.  It also can be a slow, iterative process to fix the issues one at a time.
+
+To speed up this process, the SecurityManager installed from `-Dglobal.debug.java2.sec=true` will NOT blow up on j2sec issues, and will instead log a message.  
+
+After the FAT is done running, a report will be generated for each server instance in `build/libs/autoFVT/ACEReport-<timestamp>.log`, and even more detailed information about the full list of  AccessControlException(s) will be contained within each of these server's console logs.
+
+### j2sec bootstrap.properties 
+The -D properties above cause the test framework to generate properties within each server's  `${server.config.dir}/bootstrap.properties` file, and so the properties in this file can be edited directly by the experienced user (as in the example below).   Note because of the test framework writing to these properties, simply editing the `bootstrap.properties` in the test source will not necessarily help (since the framework will add its own values).  See this [Knowledge Center article](https://www.ibm.com/support/knowledgecenter/en/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/cwlp_java2security.html) for more info.
+
+
+**If a server should NOT run with java 2 security ever**<br>
+Add this to the `${server.config.dir}/bootstrap.properties` file for the server you want to permanently disable java 2 security for:
+```
+websphere.java.security.exempt=true
+```
 
 ## Using Docker containers with FATs via Testcontainers
 
