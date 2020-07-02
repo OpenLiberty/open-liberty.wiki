@@ -307,7 +307,7 @@ Although liberty starts very quickly the time spent waiting for the server to be
 * Minimise the number of different server.xmls your tests use (particularly in LITE mode)
 * Use one test class per server
   * Have the test class deploy test applications and start the server in a `@BeforeClass` method and stop the server in an `@AfterClass` method
-  * This single test class can run tests from multiple test servlets
+  * Use `@TestServlet` multiple times from within this single test class to run the tests from all of your test servlets
   * See [FaultToleranceMainTest](https://github.com/OpenLiberty/open-liberty/blob/f9ad2b21007007633eb1f95eaa8d7659119b1e6c/dev/com.ibm.ws.microprofile.faulttolerance.cdi_fat/fat/src/com/ibm/websphere/microprofile/faulttolerance_fat/tests/FaultToleranceMainTest.java#L68-L78) for an example of a test class which runs almost all of the core Fault Tolerance tests on one server.
 
 ### Be careful about how much you `RepeatTests`
@@ -320,7 +320,7 @@ If you're not sure where your FAT bucket is spending its time, then looking thro
 
 `output.txt` is the log file produced by the FAT framework when it runs your tests. After running your FAT project, it can be found in `build/libs/autoFVT/results`.
 
-As long as you're using `FATServletClient` and the `@Server` annotation, you can use this command to pull out the timestamps for when your build started and stopped the server and when it started and stopped each test.
+As long as you're using `FATServletClient` and the `@Server` annotation, pull out the timestamps for when your build started and stopped the server and when it started and stopped each test with this command:
 ```
 grep -E '<<<|>>>' output.txt
 ```
