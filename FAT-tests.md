@@ -264,15 +264,12 @@ If you are using the Eclipse IDE, you can attach the debugger by selecting `Libe
 
 There are two primary FAT test modes: `LITE` and `FULL`, with `LITE` being the default mode.
 
-The `LITE` mode is intended to be for **"golden path"** flows and the 80% use cases (within reason). These are the tests that go through:
-  - The most common or ideal scenario, where everything is configured exactly as it needs to be.
-  - The configurations or scenarios that are most likely to appear in the field, including error path cases.
-
-Tests that are configured to run in `LITE` mode will run every time the bucket is run. That means that the `LITE` FAT tests are running multiple times a day across our various automated builds, which allows us to spot glaring regressions or errors in the product code more quickly.
-
-The `FULL` mode is intended for long-running tests, less common situations/configurations, edge cases, and generally anything that doesn't belong in the `LITE` mode.
-
-A FAT project should run in **5 minutes or less** in `LITE` mode, with each test case running in under 15 seconds.  However, sometimes it is necessary to write tests that are important to run, but also time intensive. A FAT project should run in **30 minutes or less** in `FULL` mode. Since our FAT buckets can be run in parallel, having multiple shorter buckets is better than one long one.
+| | `LITE` | `FULL` |
+| --- | --- | ---|
+| Target runtime | Under 5 minutes per FAT project | Under 30 minutes per FAT project |
+| Covers | <ul><li>The most common or ideal scenario, where everything is configured exactly as it needs to be</li><li>The configurations or scenarios that are most likely to appear in the field, including error path cases</li></ul> | <ul><li>long running tests</li><li>less common situtations / configurations</li><li>anything else not covered by `LITE` mode</li></ul> |
+| Run in scheduled builds | Many times per day | Several times per week |
+| Run in personal builds | Whenever a feature used by any of the servers defined in the test is modified | Whenever the test project itself is updated |
 
 The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
