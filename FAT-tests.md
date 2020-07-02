@@ -16,6 +16,7 @@ Table of Contents
      * [Declaring test methods on the server side using @TestServlet](#declaring-test-methods-on-the-server-side-using-testservlet)
   * [Debugging a FAT](#debugging-a-fat)
   * [FAT test modes](#fat-test-modes)
+  * [Tips for writing fast FAT tests](#tips-for-writing-fast-fat-tests)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
      * [Repeating FAT tests for Jakarta EE 9](#repeating-fat-tests-for-jakarta-ee-9)
   * [Running FAT tests with different java levels](#running-fat-tests-locally-with-different-java-levels)
@@ -290,6 +291,47 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
 ```
+
+## Tips for writing fast FAT tests
+
+Having FAT tests which run quickly makes our builds run faster and keeps your development round-trip times shorter. However, reaching the target runtimes for `FULL` and `LITE` FAT modes can be a challenge, so here are some tips for keeping your test times down.
+
+### Make sure you put tests in `LITE` and `FULL` mode appropriately
+
+Follow the guidance above to make sure that tests which cover less used scenarios are annotated with `@Mode(FULL)` so that they don't run in `LITE` mode.
+
+### Avoid restarting the server unnecessarily
+
+Although liberty starts very quickly the time spent waiting for the server to be ready can be one of the slowest parts of a FAT bucket if you do it a lot. To avoid restarting:
+
+* Minimise the number of different server.xmls your tests use (particularly in LITE mode)
+* Use one test class per server
+  * Have the test class deploy test applications and start the server in a `@BeforeClass` method and stop the server in an `@AfterClass` method
+  * This single test class can run tests from multiple test servlets
+  * See [FaultToleranceMainTest](https://github.com/OpenLiberty/open-liberty/blob/f9ad2b21007007633eb1f95eaa8d7659119b1e6c/dev/com.ibm.ws.microprofile.faulttolerance.cdi_fat/fat/src/com/ibm/websphere/microprofile/faulttolerance_fat/tests/FaultToleranceMainTest.java#L68-L78) for an example of a test class which runs almost all of the core Fault Tolerance tests on one server.
+
+### Be careful about how much you `RepeatTests`
+
+[Repeating Tests](#repeating-fat-tests-for-different-featurejee-levels) is a great way to ensure we have test coverage for every version of our feature, without having to maintain multiple versions of all of our tests. However, you may not need to repeat everything against every configuration, especially in `LITE` mode. Use `RepeatTestAction.fullModeOnly()` on any repeat configurations that only need to run in `FULL` mode.
+
+### Analyse `output.txt` to see where your time is really going
+
+If you're not sure where your FAT bucket is spending its time, then looking through `output.txt` can give you a better idea.
+
+`output.txt` is the log file produced by the FAT framework when it runs your tests. After running your FAT project, it can be found in `build/libs/autoFVT/results`.
+
+As long as you're using `FATServletClient` and the `@Server` annotation, you can use this command to pull out the timestamps for when your build started and stopped the server and when it started and stopped each test.
+```
+grep -E '<<<|>>>' output.txt
+```
+
+Look down the list of timestamps for large gaps which indicate something taking a long time. It can also be helpful to count the number of server starts that you're doing and how long they tend to take to see how much of your test time is really taken up by starting the server.
+
+### If all else fails, split up your buckets
+
+Some OpenLiberty features are large, contain a lot of functionality and require a lot of tests for adequate coverage. In this case, you may need to split up your tests into multiple FAT projects to meet the target time limits.
+
+Having many small FAT projects is still better than having a few large FAT projects because our builds run FAT projects in parallel, so we can run many small projects much more quickly.
 
 ## Repeating FAT tests for different feature/JEE levels
 
