@@ -21,7 +21,7 @@ You will need to identify the bundle jars which are related to your function.
 
 ### Identifying jars
 
-When updating a particular feature to jakarta, it will be helpful to first review the com.ibm.websphere.appserver.features feature file.  This will give a list of features, bundles, and jars that will be the starting point. Afterwards, you can run the python script (search below for "javax-manifest-search") to correctly identify which need to be transformed. 
+When updating a particular feature to jakarta, it will be helpful to first review the com.ibm.websphere.appserver.features feature file.  The particular feature file will give a list of features, bundles, and jars that are used for your particular feature.  Additionally, you can run the python script (search below for "javax-manifest-search") to cross check which bundles should be transformed. 
 
 ### Minify Steps
 
