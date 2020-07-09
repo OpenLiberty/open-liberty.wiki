@@ -10,7 +10,7 @@
    * 3rd Party would download Jakarta 9 implementation jars.
 * Create Jakarta versions of Open-liberty features.
 * Create API feature projects for Jakarta API JARs.
-* Create projects for com.ibm API jars - depending on javax signatures.
+* Create projects for `io.openliberty` API jars - depending on `jakarta` ee signatures.
 * Enable JakartaEE9 repeat of FAT tests.
 * Add completed feature to convenience features (jakartaee-9.0, jakartaeeClient-9.0, webProfile-9.0)
 * Notify CTS when the enablement is complete.
