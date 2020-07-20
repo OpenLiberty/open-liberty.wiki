@@ -33,6 +33,7 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 * SPI  = `io.openliberty.example.spi`
 * Internal = `io.openliberty.example.internal`
 ### Projects & Bundles
+Where possible, the OSGi bundle symbolic names should be the same as the project name on disk.
 * Open Liberty API = `io.openliberty.example.1.0`
   * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
 * Open Liberty SPI = `io.openliberty.example.1.0.spi`
