@@ -34,14 +34,14 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 * Internal Java package = `io.openliberty.example.internal`
 
 * Open Liberty API project/bundle name = `io.openliberty.example.1.0`
-* * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
+  * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
 * Open Liberty SPI project/bundle name = `io.openliberty.example.1.0.spi`
-* * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
+  * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
 * Internal project/bundle name = `io.openliberty.example.1.0.internal`
 * Internal project/bundle name = `io.openliberty.example.1.0.internal.subname`
 
 * Internal common component project/bundle name = `io.openliberty.mycontainer.common.internal`
-* * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
+  * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
 
 * External Specification bundle = `io.openliberty.jakarta.newspec.2.0`
 * Third party library bundle = `io.openliberty.org.acme.widget`
