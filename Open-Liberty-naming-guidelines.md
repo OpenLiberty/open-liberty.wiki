@@ -25,26 +25,25 @@ These guidelines are most important for user visible elements such as API/SPI Ja
 ## Examples
 
 A brand new Open Liberty feature called `example-1.0` would have the following;
-
-* Short Feature name = `example-1.0`
-* Long Feature name = `io.openliberty.example-1.0`
-
-* API Java package = `io.openliberty.example`
-* SPI Java package = `io.openliberty.example.spi`
-* Internal Java package = `io.openliberty.example.internal`
-
-* Open Liberty API project/bundle name = `io.openliberty.example.1.0`
+### Features
+* Short name = `example-1.0`
+* Long name = `io.openliberty.example-1.0`
+### Java Packages
+* API = `io.openliberty.example`
+* SPI  = `io.openliberty.example.spi`
+* Internal = `io.openliberty.example.internal`
+### Projects & Bundles
+* Open Liberty API = `io.openliberty.example.1.0`
   * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
-* Open Liberty SPI project/bundle name = `io.openliberty.example.1.0.spi`
+* Open Liberty SPI = `io.openliberty.example.1.0.spi`
   * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
-* Internal project/bundle name = `io.openliberty.example.1.0.internal`
-* Internal project/bundle name = `io.openliberty.example.1.0.internal.subname`
-
-* Internal common component project/bundle name = `io.openliberty.mycontainer.common.internal`
+* Internal = `io.openliberty.example.1.0.internal`
+* Internal = `io.openliberty.example.1.0.internal.subname`
+* Internal common component = `io.openliberty.mycontainer.common.internal`
   * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
-
-* External Specification bundle = `io.openliberty.jakarta.newspec.2.0`
-* Third party library bundle = `io.openliberty.org.acme.widget`
+### Third party projects & (re)bundles
+* External API = `io.openliberty.jakarta.newspec.2.0`
+* Third party library = `io.openliberty.org.acme.widget`
 
 Note that the third party library bundle does not have a version in the name. Doing so makes it harder to upgrade the version later on.
 
