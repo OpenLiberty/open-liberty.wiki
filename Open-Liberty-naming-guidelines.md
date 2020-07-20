@@ -33,17 +33,27 @@ A brand new Open Liberty feature called `example-1.0` would have the following;
 * SPI Java package = `io.openliberty.example.spi`
 * Internal Java package = `io.openliberty.example.internal`
 
-* API project/bundle name = `io.openliberty.example.1.0`
+* Open Liberty API project/bundle name = `io.openliberty.example.1.0`
 * * Maven Coordinates = `io.openliberty.api:io.openliberty.example:1.0.40` (40 is the release minor version)
-* SPI project/bundle name = `io.openliberty.example.1.0.spi`
+* Open Liberty SPI project/bundle name = `io.openliberty.example.1.0.spi`
 * * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
 * Internal project/bundle name = `io.openliberty.example.1.0.internal`
 * Internal project/bundle name = `io.openliberty.example.1.0.internal.subname`
 
-* External Specification bundle = `io.openliberty.org.eclipse.microprofile.newspec.2.0`
+* Internal common component project/bundle name = `io.openliberty.mycontainer.common.internal`
+* * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
+
+* External Specification bundle = `io.openliberty.jakarta.newspec.2.0`
 * Third party library bundle = `io.openliberty.org.acme.widget`
 
 Note that the third party library bundle does not have a version in the name. Doing so makes it harder to upgrade the version later on.
+
+## MicroProfile Example
+* Feature short name = `mpNewSpec-2.0`
+* Feature long name = `io.openliberty.mpNewSpec-2.0`
+* MicroProfile API project/bundle = `io.openliberty.org.eclipse.microprofile.newspec.2.0`
+* Internal implementation project/bundle = `io.openliberty.microprofile.newspec.2.0.internal`
+* Third party library project/bundle = `io.openliberty.org.acme.widget`
 
 ## An example project for an API bundle & jar might look like this;
 ```
