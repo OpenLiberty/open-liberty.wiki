@@ -16,7 +16,9 @@ Within reason, this applies to everything. e.g.
 - System properties
 - Maven artifact IDs
 
-`xxx` is the short name for the external feature, including its version. Project, bundle and jar names should include the that feature version but use a dot rather than a dash (`example-1.0` -> `example.1.0`). A Java package name would normally omit the version as package versioning is done by other means.
+`xxx` is a short component name. It may be composed of multiple elements (`xxx.yyy`).
+
+Ideally, `xxx` is the short name for the external feature, including its version. Project, bundle and jar names should include the that feature version but use a dot rather than a dash (`example-1.0` -> `example.1.0`). A Java package name would normally omit the version as package versioning is done by other means.
 
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is  flexibility when it comes to internals but it is important to maintain consistency. It is difficult to cover all the possible variations but here some examples.
 
