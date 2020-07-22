@@ -44,9 +44,11 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
   * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
 ### Third party projects & (re)bundles
 * External API = `io.openliberty.jakarta.newspec.2.0`
-* Third party library = `io.openliberty.org.acme.widget`
-
-Note that the third party library bundle does not have a version in the name. Doing so makes it harder to upgrade the version later on.
+* External OSS library = `io.openliberty.org.acme.widget`
+  * Does not have a version in the name. This makes it easier to upgrade the library later on.
+* Third Party API = `io.openliberty.example.1.0.thirdparty`
+  * This is a rebundling of a third party API as part of the `example-1.0` feature. Ends up in wlp/dev/api/third-party/.
+  * Does not contain the actual name or version of the third party API, only that of the feature. Again, this makes it easier to upgrade in the future.
 
 ## MicroProfile Example
 * Feature short name = `mpNewSpec-2.0`
