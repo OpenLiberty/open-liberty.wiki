@@ -47,7 +47,7 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
 * External OSS library = `io.openliberty.org.acme.widget`
   * Does not have a version in the name. This makes it easier to upgrade the library later on.
 * Third Party API = `io.openliberty.example.1.0.thirdparty`
-  * This is a rebundling of a third party API as part of the `example-1.0` feature. Ends up in wlp/dev/api/third-party/.
+  * This is a rebundling of a third party API as part of the `example-1.0` feature. Ends up in `wlp/dev/api/third-party`.
   * Does not contain the actual name or version of the third party API, only that of the feature. Again, this makes it easier to upgrade in the future.
 
 ## MicroProfile Example
