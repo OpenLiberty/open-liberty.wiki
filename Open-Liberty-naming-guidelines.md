@@ -55,7 +55,7 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
 * Feature long name = `io.openliberty.mpNewSpec-2.0`
 * MicroProfile API project/bundle = `io.openliberty.org.eclipse.microprofile.newspec.2.0`
 * Internal implementation project/bundle = `io.openliberty.microprofile.newspec.2.0.internal`
-* Third party library project/bundle = `io.openliberty.org.acme.widget`
+* External OSS library project/bundle = `io.openliberty.io.smallrye.acme`
 
 ## An example project for an API bundle & jar might look like this;
 ```
