@@ -11,3 +11,4 @@ Welcome to the open-liberty wiki!
 * [Open Liberty group.io](https://groups.io/g/openliberty)
 * [OpenLibertyIO on Twitter](https://twitter.com/OpenLibertyIO)
 * [open-liberty tag on stackoverflow](https://stackoverflow.com/questions/tagged/open-liberty)
+* [Open Liberty naming guidelinese](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-naming-guidelines)
