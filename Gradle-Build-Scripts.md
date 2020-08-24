@@ -1,7 +1,3 @@
-[Back to Gradle Build Documentation](Gradle-Build-Documentation)
-
-# DRAFT
-
 Scripts are run in the order they are described.
 
 # Initialization Lifecycle Phase
