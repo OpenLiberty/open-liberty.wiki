@@ -1,5 +1,0 @@
-### 1. [Concepts for New Users](Gradle-Concepts)
-### 2. [Open Liberty's Gradle Build Questions](Gradle-Build-Questions)
-### 3. [Open Liberty's Gradle Build Tasks](Gradle-Build-Tasks)
-### 4. [Open Liberty's Gradle Build Scripts](Gradle-Build-Scripts)
-### 5. [Gradle CLI Options](Gradle-CLI-Options)
