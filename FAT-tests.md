@@ -440,12 +440,12 @@ To enable the Jakarta EE 9 repeat action in a specific test class or entire FAT 
       servlet-5.0,\
       jsp-3.0
     ```
-4. *(Optional)* If certain tests don't apply to Jakarta EE 9, they may be skipped by adding the `@SkipForRepeat(EE9_FEATURES)` annotation to the `@Test` method or class element.
+4. *(Optional)* If certain tests don't apply to Jakarta EE 9, they may be skipped by adding the `@SkipForRepeat(JakartaEE9Action.ID)` annotation to the `@Test` method or class element.
 5. *(Optional)* If any extra files/archives need to be transformed that aren't server.xml's or archives created by `ShrinkHelper`, you can programmatically invoke the JakartaEE transformer like this:
     ```java
     if (JakartaEE9Action.isActive()) {
       Path someArchive = Paths.get(...);
-      JakartaEE9Action.transform(someArchive);
+      JakartaEE9Action.transformApp(someArchive);
     }
     ```
 
