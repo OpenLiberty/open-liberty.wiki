@@ -23,7 +23,11 @@ Ideally, `xxx` is the short name for the external feature, including its version
 These guidelines are most important for user visible elements such as API/SPI Java Packages and Jars. There is flexibility when it comes to internals but it is important to maintain consistency.
 
 #### Private API Features
-Many of the API jars shipped in Liberty are included in private Liberty features.  This allows other Liberty features to require the API as needed while still keeping the API packages as an internal implementation detail.  Only when a public or protected feature is enabled that specifies the package is API or SPI is the package available at runtime to applications and/or product extensions.  Private feature names are not as important as the public or protected feature names because they can be freely change without breaking Liberty externals but consistency should be used to make it less confusing. New private API features should use a name that follows the scheme `io.openliberty.<tech name>.api-<version>`.  For example the feature that includes the Jakarta EE Servlet version 5.0 packages would be `io.openliberty.servlet.api-5.0`.  The issue [#13703](https://github.com/OpenLiberty/open-liberty/issues/13703) is tracking the work to rename our existing private API features to use this naming scheme.
+Many of the API jars shipped in Liberty are included in private Liberty features.  This allows other Liberty features to require the API as needed while still keeping the API packages as an internal implementation detail.  Only when a public or protected feature is enabled that specifies the package is API or SPI is the package available at runtime to applications and/or product extensions.  Private feature names are not as important as the public or protected feature names because they can be freely change without breaking Liberty externals but consistency should be used to make it less confusing. New private API features should use a name that follows the scheme:
+
+`io.openliberty.<tech name>.api-<version>`
+
+For example the feature that includes the Jakarta EE Servlet version 5.0 packages would be `io.openliberty.servlet.api-5.0`.  The issue [#13703](https://github.com/OpenLiberty/open-liberty/issues/13703) is tracking the work to rename our existing private API features to use this naming scheme.
 
 ## Examples
 It is difficult to cover all the possible variations but here some examples.
