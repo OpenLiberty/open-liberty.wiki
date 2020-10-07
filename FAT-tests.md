@@ -414,7 +414,20 @@ And a custom action could be used as:
                                            .andWith(new RepeatTestsWithDB2(/* db2 database info */));
 ```
 
-If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)  
+If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)
+
+### Run a FAT test for a specific Repeat only
+
+You can run a FAT test or bucket for a single repeat with the following command line flag:
+```
+-Dfat.test.repeat.only=<ID>
+```
+where <ID> is the FeatureReplacementAction’s ID.
+
+example:
+```
+-Dfat.test.repeat.only=EE9_FEATURES
+```
 
 ### Repeating FAT tests for Jakarta EE 9
 
