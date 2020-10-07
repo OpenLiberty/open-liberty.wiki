@@ -18,6 +18,7 @@ Table of Contents
   * [FAT test modes](#fat-test-modes)
   * [Tips for writing fast FAT tests](#tips-for-writing-fast-fat-tests)
   * [Repeating FAT tests for different feature/JEE levels](#repeating-fat-tests-for-different-featurejee-levels)
+     * [Run a FAT test for a specific Repeat only](#run-a-fat-test-for-a-specific-repeat-only)
      * [Repeating FAT tests for Jakarta EE 9](#repeating-fat-tests-for-jakarta-ee-9)
   * [Running FAT tests with different java levels](#running-fat-tests-locally-with-different-java-levels)
   * [Skipping tests based on java level](#skipping-tests-based-on-java-level)
