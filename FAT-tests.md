@@ -724,3 +724,10 @@ autoFVT {
   dependsOn copyFeatureBundle
 }
 ```
+
+Note: The point #5 above doesn't seem to be needed.  To get the user feature definition to be installed during server startup, the key is to add the program logic to copy the feature bundle and the feature .mf to wlp/.../usr/extension/lib.  For example, in the FAT test java file, 
+```
+server.copyFileToLibertyInstallRoot("usr/extension/lib/", "bundles/{feature.package}.jar");
+server.copyFileToLibertyInstallRoot("usr/extension/lib/features/", "features/{feature}.mf");
+```
+Once the sub bundles are built correctly, the `LibertyFATTestFiles` folder is generated under autoFVT/lib with its sub-folders of "bundles" and "features" containing the respective bundle jar and feature mf.
