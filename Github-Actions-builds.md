@@ -14,7 +14,7 @@ If you want to create a PR, but are not ready to run a build for it yet, then op
 
 ## What runs in a GH Actions build
 
- - Basic build (i.e. `./gradlew assmelbe`)
+ - Basic build (i.e. `./gradlew assemble`)
  - Running unit tests (i.e. `./gradlew test`)
  - Validating copyright headers
  - Running all OpenLiberty FATs effected by your PR (e.g. `./gradlew :com.ibm.ws.whatever_fat:buildandrun`)
