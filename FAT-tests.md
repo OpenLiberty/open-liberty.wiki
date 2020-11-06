@@ -476,8 +476,8 @@ NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it w
 
 Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
 ```
-mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
-echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
+mkdir /path/to/open-liberty/dev/build.image/wlp/etc/ (OR mkdir /path/to/cd-open/dev/build.image/wlp/etc for CD-Open tests)
+echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env (OR echo to CD-Open path)
 ```
 
 ## Skipping tests based on java level
