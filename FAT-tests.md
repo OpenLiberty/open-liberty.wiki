@@ -474,10 +474,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 ```
 NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
 
-Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do: (change the path to CD-Open wlp if running tests from there)
 ```
-mkdir /path/to/open-liberty/dev/build.image/wlp/etc/ (OR mkdir /path/to/cd-open/dev/build.image/wlp/etc for CD-Open tests)
-echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env (OR echo to CD-Open path)
+mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
+echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
 ```
 
 ## Skipping tests based on java level
