@@ -34,7 +34,7 @@ Go through each of the following questions to see what new or updated informatio
 
     If so, [raise an issue on the docs backlog](https://github.com/OpenLiberty/docs/issues/new).
 
-    Consider whether the target user of your runtime update would need help to know how to use it, and whether the existing Open Liberty docs are sufficient or not. While blog posts can be a stop-gap if the docs can't be ready in sync with the release, anything that's important for most users to use your runtime change must be also included in the docs.
+    Consider whether the target user of your runtime update would need help to know how to use it, and whether the existing Open Liberty docs are sufficient or not. While blog posts can be a stop-gap if the docs can't be ready in sync with the release, anything that's important for most target users to use your runtime change must be also included in the docs.
 
     In the issue:
     * Provide the information that a user would need to use the runtime feature and why they would need it (give some example scenarios). The docs team will define the specific topics to be written and the structure of those topics in the navigation.
