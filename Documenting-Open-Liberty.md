@@ -60,5 +60,5 @@ If you need any help:
 
 * Guides: [YK Chang](https://github.com/yeekangc) and [Gilbert Kwan](https://github.com/gkwan-ibm)
 * Docs: [Charlotte Holt](https://github.com/Charlotte-Holt) and [David Mueller](https://github.com/dmuelle)
-* Release blog posts: [Jakub Pomykala](https://github.com/jakub-pomykala) and [Austin Bailey](https://github.com/austin0)
+* Release blog posts: [Jakub Pomykala](https://github.com/jakub-pomykala), [Austin Bailey](https://github.com/austin0), and [Michal Broz](https://github.com/mbroz2)
 * Standalone blog posts: [Grace Jansen](https://github.com/GraceJansen)
