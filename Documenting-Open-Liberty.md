@@ -1,4 +1,4 @@
-When you change something external in the Open Liberty runtime that affects the user's experience of Open Liberty, request new or updated information about the affected part of the runtime. All Open Liberty information is published on the Open Liberty project on the [Open Liberty website](https://openliberty.io/):
+When you change something external in the Open Liberty runtime that affects the user's experience of Open Liberty, request new or updated information about the affected part of the runtime. All Open Liberty information is published on the [Open Liberty website](https://openliberty.io/):
 
 * [Open Liberty guides](https://openliberty.io/guides), maintained in [repos on GitHub](https://github.com/openliberty/?q=guide&type=&language=)
 * [Open Liberty docs](https://openliberty.io/docs), maintained in [the docs repo on GitHub](https://github.com/OpenLiberty/docs)
