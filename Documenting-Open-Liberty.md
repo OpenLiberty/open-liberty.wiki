@@ -60,6 +60,7 @@ Go through each of the following questions to see what new or updated informatio
 
     This should only be config that's commonly needed by the majority of target users (not uncommon edge cases).
 
+And you're done.
 
 
 ## Contacts
