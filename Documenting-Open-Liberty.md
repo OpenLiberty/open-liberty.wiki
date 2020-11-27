@@ -19,7 +19,7 @@ Go through each of the following questions to see what new or updated informatio
 
 2. **Is there more you'd like to say about your runtime update than will fit in the release blog post?**
 
-    Optionally, write a standalone blog post about your new runtime update. This should not try to replace having information in the Open Liberty docs; instead it should take the user through a simple scenario from start to finish so that they can see a common way to be productive with the update.
+    Optionally, write a standalone blog post about your new runtime update (eg [Pre-populating database connections for better response times in the cloud](https://openliberty.io/blog/2020/09/09/pre-populating-db-connections.html), [JAX-RS and Open Liberty: BYO Jackson](https://openliberty.io/blog/2020/11/11/byo-jackson.html)). This should not try to replace having information in the Open Liberty docs; instead it should take the user through a simple scenario from start to finish so that they can see a common way to be productive with the update.
 
     To write a standalone blog post, [follow the instructions in the blogs repo](https://github.com/OpenLiberty/blogs/blob/prod/README.md#Authors-creating-a-new-blog-post).
 
