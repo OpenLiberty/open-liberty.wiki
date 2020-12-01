@@ -33,7 +33,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Eric Zhou ([@ezhou365](https://github.com/ezhou365))
 
 * Wendigo East (expertise: Federated Repositories, LDAP, SCIM)
-    * Arun Giridharan ([@agiridharan](https://github.com/agiridharan))
     * Jesse Van Hill ([@jvanhill](https://github.com/jvanhill))
     * Kristi Peterson ([@kristip17](https://github.com/kristip17))
     * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
