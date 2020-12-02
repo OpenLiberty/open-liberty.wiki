@@ -292,6 +292,16 @@ To run a FAT in `FULL` mode, specify `-Dfat.test.mode=FULL` in the launch comman
 ```
 ./gradlew build.example_fat:buildandrun -Dfat.test.mode=FULL
 ```
+12/2020 update: Alternatively, it's found this annotation `@Mode(TestMode.FULL)` at the test class level (instead of above test method level) seems to work well, for example:
+```
+@Mode(TestMode.FULL)
+@RunWith(FATRunner.class)
+public class SampleTests {
+. . .
+```
+And some other tips learned: 
+- Since OL (open-liberty) FAT no longer uses `FATSuiteLite.java` to specify LITE FAT bucket (as used in CL/WS-CD-Open), we need to ensure the test classes defined for the OL FAT project are clearly specified for which will run as FULL mode and which as LITE mode.  If using the annotation `@Mode(TestMode.FULL)` for FULL mode, then the test classes without this notation will be run as LITE mode.
+- OL Personal Build contains the property `fat.test.mode` with `lite` default value, when there is one point we have the entire FAT suite classes annotated with FULL mode (due to wrong assumption and user error), and the build.log results an error `"NO TESTS REPORTED IN THE JUNIT REPORT"`, which took us some time to figure out the root cause.
 
 ## Tips for writing fast FAT tests
 
