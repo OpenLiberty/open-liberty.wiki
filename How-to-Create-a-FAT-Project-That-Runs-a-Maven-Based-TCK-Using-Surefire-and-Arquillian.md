@@ -194,6 +194,26 @@ If you specify individual classes, then you can include and exclude individual m
                                         <include name="testBulkheadRetryClassSynchronous55" />
 
 ```
+## Operating System Specific Test Exclusion
+One can also look at the OS:
+```
+		<method-selectors>
+			<method-selector>
+				<script language="beanshell">
+					<![CDATA[
+					String os = System.getProperty("os.name");
+					if (os.contains("Windows")){
+					    return !method.getName().startsWith("testEnvironmentConfigSource");
+					}else{
+					    return true;
+					}
+					]]>
+				</script>
+			</method-selector>
+		</method-selectors>
+
+```
+
 But listing all classes is a lot of work and brittle.
 
 There is very useful support for beanshell in the testng.xml files which is very
