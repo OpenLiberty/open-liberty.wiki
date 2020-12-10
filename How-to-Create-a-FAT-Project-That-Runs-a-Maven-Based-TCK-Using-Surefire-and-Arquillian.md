@@ -194,25 +194,7 @@ If you specify individual classes, then you can include and exclude individual m
                                         <include name="testBulkheadRetryClassSynchronous55" />
 
 ```
-## Operating System Specific Test Exclusion
-One can also look at the OS:
-```
-		<method-selectors>
-			<method-selector>
-				<script language="beanshell">
-					<![CDATA[
-					String os = System.getProperty("os.name");
-					if (os.contains("Windows")){
-					    return !method.getName().startsWith("testEnvironmentConfigSource");
-					}else{
-					    return true;
-					}
-					]]>
-				</script>
-			</method-selector>
-		</method-selectors>
 
-```
 
 But listing all classes is a lot of work and brittle.
 
@@ -252,6 +234,25 @@ No TestRunnerAdaptor found, @BeforeSuite has not been called java.lang.IllegalSt
 the trick here is to add in:
                          || method.getName().contains("arquillian")
  so that the Arquillian utility methods, e.g. beforeTest and afterTest can be run.
+
+```
+## Operating System Specific Test Exclusion
+One can also look at the OS:
+```
+		<method-selectors>
+			<method-selector>
+				<script language="beanshell">
+					<![CDATA[
+					String os = System.getProperty("os.name");
+					if (os.contains("Windows")){
+					    return !method.getName().startsWith("testEnvironmentConfigSource");
+					}else{
+					    return true;
+					}
+					]]>
+				</script>
+			</method-selector>
+		</method-selectors>
 
 ```
 # TCK Has Failures (or might have in future) or Takes too Long
