@@ -6,6 +6,7 @@ When you change something external in the Open Liberty runtime that affects the 
 * [Open Liberty guides](https://openliberty.io/guides), maintained in [repos on GitHub](https://github.com/openliberty/?q=guide&type=&language=)
 * [Open Liberty docs](https://openliberty.io/docs), maintained in [the docs repo on GitHub](https://github.com/OpenLiberty/docs)
 
+For more info, see the [release process wiki page](https://github.ibm.com/websphere/WS-CD-Open/wiki/Creating-Stories-and-Features#moving-a-feature-into-a-beta).
 
 ## Where should my runtime change be documented?
 
