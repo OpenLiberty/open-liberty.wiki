@@ -6,8 +6,6 @@ When you change something external in the Open Liberty runtime that affects the 
 * [Open Liberty guides](https://openliberty.io/guides), maintained in [repos on GitHub](https://github.com/openliberty/?q=guide&type=&language=)
 * [Open Liberty docs](https://openliberty.io/docs), maintained in [the docs repo on GitHub](https://github.com/OpenLiberty/docs)
 
-For more info, see the [release process wiki page](https://github.ibm.com/websphere/WS-CD-Open/wiki/Creating-Stories-and-Features#moving-a-feature-into-a-beta).
-
 ## Where should my runtime change be documented?
 
 All runtime updates that users experience must be announced in the release blog posts. Beyond that, the requirements for documentation vary according to what your runtime update is and how that area of the runtime has been documented so far.
@@ -19,6 +17,8 @@ Go through each of the following questions to see what new or updated informatio
     For the beta release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_beta.md&title=BETA+BLOG+-+title_of_your_update).
 
     For the GA release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_ga_release.md&title=GA+BLOG+-+title_of_your_update).
+
+    For more info, see the [release process wiki page](https://github.ibm.com/websphere/WS-CD-Open/wiki/Creating-Stories-and-Features#moving-a-feature-into-a-beta).
 
 2. **Standalone blog posts:** Is there more you'd like to say about your runtime update than will fit in the release blog post?
 
