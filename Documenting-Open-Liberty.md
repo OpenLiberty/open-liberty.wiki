@@ -31,7 +31,7 @@ Go through each of the following questions to see what new or updated informatio
 
     If so, [raise an issue on the guides backlog](https://github.com/OpenLiberty/guides-common/issues/new).
 
-4. **Guides new:** Do the Guides team need to consider developing a new guide?
+4. **Guides new:** Should you contribute a new guide? Do the Guides team need to consider developing a new guide?
 
     If so, [raise an issue on the guides backlog](https://github.com/OpenLiberty/guides-common/issues/new).
 
