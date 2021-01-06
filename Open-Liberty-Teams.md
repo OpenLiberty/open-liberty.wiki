@@ -37,7 +37,7 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Kristi Peterson ([@kristip17](https://github.com/kristip17))
     * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
 
-* Wendigo West (expertise: JAX-RS)
+* Wendigo West (expertise: JAX-RS, MicroProfile Rest Client, MicroProfile GraphQL, Liberty App ClassLoading)
     * Adam Anderson ([@WhiteCat22](https://github.com/WhiteCat22))
     * Andy McCright ([@andymc12](https://github.com/andymc12))
     * Jim Krueger ([@jim-krueger](https://github.com/jim-krueger))
