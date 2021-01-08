@@ -16,8 +16,8 @@ Relevant sources:
 
 https://github.com/OpenLiberty/open-liberty/tree/integration/dev/wlp-gradle/utility/build.gradle
 ```
-./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -DworkspaceDir=${OL_HOME}/dev/build.image/wlp
-./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -DworkspaceDir=${OL_HOME}/dev/build.image/wlp-integration
+./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -DworkspaceDir=${OL_HOME}/dev/build.image/wlp/lib
+./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -DworkspaceDir=${OL_HOME}/dev/build.image/wlp-integration/lib
 ```
 
 5. Make corrections in *.bnd files or *.gradle scripts to get the build outputs to match.
