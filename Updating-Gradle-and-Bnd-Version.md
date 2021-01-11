@@ -17,7 +17,7 @@ Relevant sources:
 https://github.com/OpenLiberty/open-liberty/tree/integration/dev/wlp-gradle/utility/build.gradle
 ```
 cp -r build.image/wlp build.image/wlp.backup
-cp -r build.image/wlp build.image/wlp-integration.backup
+cp -r build.image/wlp-integration build.image/wlp-integration.backup
 ./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -PworkspaceDir=${OL_HOME}/dev/build.image/wlp/lib
 ./gradlew -b wlp-gradle/utility/build.gradle sortWlpBundleManifests -PworkspaceDir=${OL_HOME}/dev/build.image/wlp-integration/lib
 ```
