@@ -578,23 +578,18 @@ These issues are alleviated by putting external resources in Docker containers. 
 
 ### To use Testcontainers in a FAT
 
-1. Add the following dependencies to your FAT's build.gradle file:
+1. Add the following runtime dependencies to your FAT's build.gradle file:
 
-        requiredLibs 'org.testcontainers:testcontainers:1.12.0',
-               'org.apache.commons:commons-compress:1.19',
-               'org.rnorth.duct-tape:duct-tape:1.0.7',
-               'org.rnorth.visible-assertions:visible-assertions:2.1.2',
-               'org.rnorth:tcp-unix-socket-proxy:1.0.2',
-               'net.java.dev.jna:jna:5.2.0',
-               'org.slf4j:slf4j-api:1.7.7',
-               'org.slf4j:slf4j-jdk14:1.7.7'
+        addRequiredLibraries.dependsOn addTestcontainers
 
-1. Add the following dependencies to your FAT's bnd.bnd file `-buildpath`:
 
+1. Add the following buildtime dependencies to your FAT's bnd.bnd file `-buildpath`:
+
+        #Check cnf/oss_dependencies.maven for appropriate versions
         -buildpath: \
-          org.rnorth.duct-tape:duct-tape;version=1.0.7,\
-          org.testcontainers:testcontainers;version=1.12.0,\
-          org.slf4j:slf4j-api;version=1.7.7
+          org.rnorth.duct-tape:duct-tape;version=[version],\
+          org.testcontainers:testcontainers;version=[version],\
+          org.slf4j:slf4j-api;version=[version]
 
 1. Next, define the containers you want to start using the Testcontainers API, for example:
 
@@ -602,6 +597,7 @@ These issues are alleviated by putting external resources in Docker containers. 
     import org.testcontainers.containers.GenericContainer;
     import org.testcontainers.containers.output.OutputFrame;
     import com.ibm.websphere.simplicity.log.Log;
+    import componenttest.containers.SimpleLogConsumer;
 
     // Can be added to the FATSuite to make the resource lifecycle bound to the entire
     // FAT bucket. Or, you can add this to any JUnit test class and the container will
@@ -609,17 +605,8 @@ These issues are alleviated by putting external resources in Docker containers. 
     @ClassRule
     public static GenericContainer<?> myContainer = new GenericContainer<>("foo:1.0")
                                                .withEnv("SOME_ENV_VAR", "some value")
-                                               .withLogConsumer(MyTestClass::log);
+                                               .withLogConsumer(new SimpleLogConsumer(TestClass.class, "foo"));
 
-    // This helper method is passed into `withLogConsumer()` of the container
-    // It will consume all of the logs (System.out) of the container, which we will
-    // use to pipe container output to our standard FAT output logs (output.txt)
-    private static void log(OutputFrame frame) {
-        String msg = frame.getUtf8String();
-        if (msg.endsWith("\n"))
-            msg = msg.substring(0, msg.length() - 1);
-        Log.info(c, "somecontainer", msg);
-    }
     ```
 
 
