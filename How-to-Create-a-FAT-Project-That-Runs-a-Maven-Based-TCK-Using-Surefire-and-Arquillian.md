@@ -305,6 +305,10 @@ The command line can take the following parameters:
 -Dtck.version=        // This can be used to override the tckRunner's pom.xml tck dependancy version
 -DsuiteXmlFile=       // This can be used for custom test suite files like a standard TCK runner.
  ```
+### Jakarta
+
+For JakartaEE9 doc see https://github.com/OpenLiberty/liberty-arquillian/blob/master/liberty-managed/JakartaEE9_README.md
+
 ### Limitations
 Currently due to a limitations in the FeatureDependencyProcessor that checks server.xml files we don't dynamically change the feature in server.xml.
 
