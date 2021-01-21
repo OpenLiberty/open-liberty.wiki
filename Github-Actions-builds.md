@@ -74,8 +74,8 @@ exist in one of the text files under [`.github/test-categories/$CATEGORY`](https
 For example if you rename a FAT and forget to update it in test-categories you will get an error like:
 ```
 Run .github/workflow-scripts/validate-tests.sh
-Error: The following fat(s) need to be added to a category under .github/test-categories: > com.ibm.ws.wsat.recovery_fat.lps
-Error: The following fat(s) need to be removed from a category under .github/test-categories: < com.ibm.ws.wsat.recovery_fat.1
+Error: The following fat(s) need to be added to a category under .github/test-categories: > com.ibm.ws.sample_fat.1
+Error: The following fat(s) need to be removed from a category under .github/test-categories: < com.ibm.ws.sample_fat.2
 Error: Process completed with exit code 1.
 ```
 
