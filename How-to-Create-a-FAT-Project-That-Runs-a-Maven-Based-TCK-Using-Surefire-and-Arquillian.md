@@ -6,6 +6,7 @@
 [Excluding Tests](#how-to-exclude-classes-where-the-testngxml-dtd-does-not-have-exclude-using-beanshell)  
 [Debugging](#debugging)  
 [Useful Environment Variables](#useful-environment-variable-accessible-in-poms-surefire-arquillianxml)  
+[Jakarta](#jakarta)
 
 # Quickstart (If you already run the TCK manually)
 
