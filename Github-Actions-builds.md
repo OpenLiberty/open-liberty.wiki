@@ -14,9 +14,11 @@ If you want to create a PR, but are not ready to run a build for it yet, then op
 
 ## What runs in a GH Actions build
 
+ - Validation
+   - Check copyright headers
+   - Check fats have been updated in categories
  - Basic build (i.e. `./gradlew assemble`)
  - Running unit tests (i.e. `./gradlew test`)
- - Validating copyright headers
  - Running all OpenLiberty FATs effected by your PR (e.g. `./gradlew :com.ibm.ws.whatever_fat:buildandrun`)
 
 ## FAT categories
@@ -64,6 +66,23 @@ Run these categories first:
 MP_METRICS_1
 MP_METRICS_2
 ```
+
+### Editing FATs
+When you add, remove, or rename a FAT the build will validate that the all the projects with "_fat" in their name 
+exist in one of the text files under [`.github/test-categories/$CATEGORY`](https://github.com/OpenLiberty/open-liberty/tree/integration/.github/test-categories).
+
+For example if you rename a FAT and forget to update it in test-categories you will get an error like:
+```
+Run .github/workflow-scripts/validate-tests.sh
+Error: The following fat(s) need to be added to a category under .github/test-categories: > com.ibm.ws.wsat.recovery_fat.lps
+Error: The following fat(s) need to be removed from a category under .github/test-categories: < com.ibm.ws.wsat.recovery_fat.1
+Error: Process completed with exit code 1.
+```
+
+This check runs before Open Liberty is built or any tests are run so it will fail quickly and let you know you need to add/remove
+fat from categories.
+
+To fix simply make the change locally and push a new or amended commit to github and a new build will start. 
 
 ## How do I view and interact with my build?
 
