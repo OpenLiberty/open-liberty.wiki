@@ -58,12 +58,15 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
   * Maven Coordinates = `io.openliberty.spi:io.openliberty.example.spi:1.0.40` (40 is the release minor version)
 * Internal = `io.openliberty.example.1.0.internal`
 * Internal = `io.openliberty.example.1.0.internal.subname`
-* Internal common component = `io.openliberty.mycontainer.common.internal`
-  * The name of the common component is `mycontainer.common`. It is used internally by multiple features.
+* Internal common component = `io.openliberty.mycomponent.internal`
+  * The name of the common component is `mycomponent`.
+  * It is used internally by multiple features.
 ### Third party projects & (re)bundles
 * Spec API = `io.openliberty.jakarta.newspec.2.0`
 * Rebundling of an open source library = `io.openliberty.org.acme.widget`
   * Does not have a version in the name. This makes it easier to upgrade the library later on.
+  * It should not contain additional integration code.
+  * It should be re-useable by multiple components.
 * Third Party API = `io.openliberty.example.1.0.thirdparty`
   * This is a rebundling of a third party API as part of the `example-1.0` feature. Ends up in `wlp/dev/api/third-party`.
   * It should only contain the API classes we wish to expose. It should not contain implementation classes. May be a sub-set of the classes provided by the original open source library.
