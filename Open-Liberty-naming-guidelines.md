@@ -34,14 +34,12 @@ It is difficult to cover all the possible variations but here some examples.
 
 A brand new Open Liberty feature called `example-1.0` would have the following;
 ### Features
-* Public
+* Public & Protected
   * Short name = `example-1.0`
   * Long name = `io.openliberty.example-1.0`
-* Protected & Private
-  * Generic internal feature = `io.openliberty.exampleInternal-1.0`
-  * JEE8 API feature = `io.openliberty.javax.example-1.0`
-  * JEE9 API feature = `io.openliberty.jakarta.example-1.0`
-  * MicroProfile API feature = `io.openliberty.org.eclipse.microprofile.example-1.0`
+* Private
+  * API feature = `io.openliberty.example.api-1.0`
+  * Internal feature = `io.openliberty.example.internal-1.0`
 * Auto Features
   * Version specific = `io.openliberty.exampleOne1.0-exampleTwo5.0`
   * Multi-version = `io.openliberty.exampleOne-exampleTwo`
