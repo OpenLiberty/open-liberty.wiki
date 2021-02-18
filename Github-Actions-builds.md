@@ -109,5 +109,12 @@ Select the top-level `OpenLiberty CI` section in the left-hand side of the build
 
 ![image](https://user-images.githubusercontent.com/5427967/97917776-9fa9e980-1d1a-11eb-94b4-9229cc43e683.png)
 
+## run-libby-bot
+
+You can cause some of these actions (e.g. I had a stuck copyright header check preventing merge) to (re)run by adding a 
+```
+#run-libby-bot
+```
+comment to your PR.
 
 
