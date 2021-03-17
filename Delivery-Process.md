@@ -10,7 +10,7 @@ To do delivery work, you need to complete the following:
 
 * Complete all of the [Open Liberty Development](Open-Liberty-Development) setup instructions.
 * Ensure that you have read the [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
-* Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/master/cla/open-liberty-cla-individual.pdf)
+* Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/release/cla/open-liberty-cla-individual.pdf)
 
 ## Delivery Process
 Follow these steps to deliver to the open-liberty repository:
@@ -32,7 +32,7 @@ Follow these steps to deliver to the open-liberty repository:
   
      ```cd <your dev path>/libertyGit/open-liberty```
 
-     ```git checkout master```
+     ```git checkout release```
 
      ```git pull```
 
@@ -68,13 +68,13 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
 
     ```<Enter your commit message>```  **By default this opens up the vi editor.  Hit 'i' to go into insert mode and type up your issue description. When completed with your changes, hit the Esc button and then':wq' to write and quit.**
 
-7. At this point, you will want to ensure your branch has "caught up to master" to ensure you will merge cleanly. The first step is to fetch all the new stuff that's been delivered to `origin`.
+7. At this point, you will want to ensure your branch has "caught up to release" to ensure you will merge cleanly. The first step is to fetch all the new stuff that's been delivered to `origin`.
 
       ```git fetch origin```
 
-8. Now you have the choice of doing a rebase or merging `master` into your branch. (Let's do a rebase.)
+8. Now you have the choice of doing a rebase or merging `release` into your branch. (Let's do a rebase.)
 
-      ```git rebase origin/master```
+      ```git rebase origin/release```
 
   This could result in conflicts which you must resolve in order to continue the rebase. If you don't encounter any merge  conflicts, then jump to **Task 12** below else continue on to **Task 9** if you have conflicts.
 
@@ -118,7 +118,7 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
 -----------------------------------------
 ### Step 4: Clean-up your workspace
 
-After your pull request has been merged **to master** you should perform the following steps. **If your code changes have only made it into the integration branch, DO NOT perform these steps yet!:**
+After your pull request has been merged **to release** you should perform the following steps. **If your code changes have only made it into the integration branch, DO NOT perform these steps yet!:**
 
 1. Close out the Git Issue.
 

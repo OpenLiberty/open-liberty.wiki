@@ -79,8 +79,8 @@ You should see output similar to the following:
 
 > origin  git@github.com:OpenLiberty/open-liberty.git (push)
 
-You will need to setup your 'master' branch since integration is the default:
-> $ git checkout -b master origin/master
+You will need to setup your 'release' branch since integration is the default:
+> $ git checkout -b release origin/release
 
 > $ git pull
 

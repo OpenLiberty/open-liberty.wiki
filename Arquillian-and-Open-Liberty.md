@@ -1,9 +1,9 @@
 The Config and FaultTolerance TCKs are currently running with
 Liberty Arquillian Containers built from the most recent
-'master' source at https://github.com/OpenLiberty/liberty-arquillian
+'release' source at https://github.com/OpenLiberty/liberty-arquillian
 
 The current CDI 2.0 CTS is also being run against the external
-'master' branch with any problems being handled with issues
+'release' branch with any problems being handled with issues
 and pull requests here: 
 
 https://github.com/OpenLiberty/liberty-arquillian/issues

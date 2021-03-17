@@ -294,7 +294,7 @@ It can be run with
 ./gradlew -Dfat.test.mode=experimental -Dbranch=emily_ft com.ibm.ws.microprofile.faulttolerance_git_fat_tck:buildandrun
 
 ```
-Note that you need to set the test mode to experimental. This is to protect from an external party from adding a test that does not pass to the master branch and then that test causing Liberty builds to fail.
+Note that you need to set the test mode to experimental. This is to protect from an external party from adding a test that does not pass to the release branch and then that test causing Liberty builds to fail.
 
 The command line can take the following parameters:
 ```

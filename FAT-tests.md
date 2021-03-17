@@ -150,7 +150,7 @@ public class SimpleTest { /* ... */ }
 
 ### Controlling server lifecycle with LibertyServer
 
-The [`LibertyServer`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/topology/impl/LibertyServer.java) class gives the test client a POJO representation of an OpenLiberty server.  The easiest way to obtain an object instance is with the `@Server("<server_name>")` annotation.  With this object, you can do things like start and stop a server.
+The [`LibertyServer`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/componenttest/topology/impl/LibertyServer.java) class gives the test client a POJO representation of an OpenLiberty server.  The easiest way to obtain an object instance is with the `@Server("<server_name>")` annotation.  With this object, you can do things like start and stop a server.
 
 An example usage typically looks like:
 ```java
@@ -179,7 +179,7 @@ Typically FATs build application artifacts at FAT runtime using an open source l
 
 The official ShrinkWrap javadoc can be found here: [ShrinkWrap API 1.2.3 API](https://repository.jboss.org/nexus/content/repositories/unzip/org/jboss/shrinkwrap/shrinkwrap-api/1.2.3/shrinkwrap-api-1.2.3-javadoc.jar-unzip/index.html)
 
-The ShrinkWrap API can get a little verbose, so we have a [`ShrinkHelper`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/com/ibm/websphere/simplicity/ShrinkHelper.java) class to make conventional operations more concise.  A few useful ones are:
+The ShrinkWrap API can get a little verbose, so we have a [`ShrinkHelper`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/com/ibm/websphere/simplicity/ShrinkHelper.java) class to make conventional operations more concise.  A few useful ones are:
 
 - `ShrinkHelper.defaultApp(LibertyServer s, String appName, String... packages)`<br> Builds an artifact named `<appName>.war` which includes resources from `test-applications/<appName>/resources/` and the specified java packages.  Also exports the .war to the indicated LibertyServer's `${server.config.dir}/apps/` directory.
 - `ShrinkHelper.defaultDropinApp(LibertyServer s, String appName, String... packages)`<br>  The same thing as `ShrinkHelper#defaultApp` except it exports the .war to the `${server.config.dir}/dropins/`, which means no server.xml configuration is needed for the application.
@@ -194,9 +194,9 @@ There is a test-only feature in Liberty called `componentTest-1.0` which will pr
 
 - If the `componentTest-1.0` feature is enabled in server.xml, then JUnit will be made available to test applications.  This is useful for being able to do server-side assertions.
 
-- If the `componentTest-1.0` feature is enabled in server.xml, the [`FATServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.componenttest/src/componenttest/app/FATServlet.java) class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
+- If the `componentTest-1.0` feature is enabled in server.xml, the [`FATServlet`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/com.ibm.ws.componenttest/src/componenttest/app/FATServlet.java) class is made available to test applications.  This class contains boiler-plate HttpServelt code for invoking test methods.
 
-### Declaring test methods on the server side using [`@TestServlet`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/annotation/TestServlet.java)
+### Declaring test methods on the server side using [`@TestServlet`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/componenttest/annotation/TestServlet.java)
 
 **Without @TestServlet**<br>
 With standard JUnit a "test stub" would be needed on the client side for each server-side test.  For example:
@@ -273,7 +273,7 @@ There are two primary FAT test modes: `LITE` and `FULL`, with `LITE` being the d
 | Run in scheduled builds | Many times per day | Several times per week |
 | Run in personal builds | Whenever a feature used by any of the servers defined in the test is modified | Whenever the test project itself is updated |
 
-The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
+The simplicity test framework has an [`@Mode`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/componenttest/custom/junit/runner/Mode.java) annotation for this purpose.  If a test method does not define a `@Mode` annotation, it will be considered a `LITE` mode test.  For example:
 ```java
 public class MyTest {
   @Test
@@ -365,7 +365,7 @@ public class FATSuite {
                     .andWith(FeatureReplacementAction.EE8_FEATURES());
 }
 ```
-Note that when using the `FeatureReplacementAction.EE8_FEATURES` [action](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/EE8FeatureReplacementAction.java), the additional test iteration will be skipped automatically if the java level is less than Java 8.
+Note that when using the `FeatureReplacementAction.EE8_FEATURES` [action](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/componenttest/rules/repeater/EE8FeatureReplacementAction.java), the additional test iteration will be skipped automatically if the java level is less than Java 8.
 
 For a more fine-grained approach, the `RepeatTests` class rule can also be applied to individual test classes, for example:
 ```java
@@ -425,7 +425,7 @@ And a custom action could be used as:
                                            .andWith(new RepeatTestsWithDB2(/* db2 database info */));
 ```
 
-If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/master/dev/fattest.simplicity/src/componenttest/rules/repeater/)
+If helpful here is the *componenttest.rules.repeater* package [source](https://github.com/OpenLiberty/open-liberty/blob/release/dev/fattest.simplicity/src/componenttest/rules/repeater/)
 
 ### Run a FAT test for a specific Repeat only
 
@@ -612,7 +612,7 @@ These issues are alleviated by putting external resources in Docker containers. 
 
 By default, the FAT will run the containers on your local machine if you have Docker installed. If you do not have Docker installed, or if the FAT is running on a remote build engine, then an external pool of Docker host machines (IBM internal only) will be used. To force an external Docker host to be used, you can run the FAT with the `-Dfat.test.use.remote.docker=true` option.
 
-For a simple example of using Testcontainers in a FAT, check out the [ValidateCloudantTest](https://github.com/OpenLiberty/open-liberty/blob/master/dev/com.ibm.ws.rest.handler.validator.cloudant_fat/fat/src/com/ibm/ws/rest/handler/validator/cloudant/fat/ValidateCloudantTest.java#L64) from the com.ibm.ws.rest.handler.validator.cloudant_fat bucket. A more complex example can be found in the com.ibm.ws.jdbc_fat_postgresql or com.ibm.ws.cloudant_fat buckets.
+For a simple example of using Testcontainers in a FAT, check out the [ValidateCloudantTest](https://github.com/OpenLiberty/open-liberty/blob/release/dev/com.ibm.ws.rest.handler.validator.cloudant_fat/fat/src/com/ibm/ws/rest/handler/validator/cloudant/fat/ValidateCloudantTest.java#L64) from the com.ibm.ws.rest.handler.validator.cloudant_fat bucket. A more complex example can be found in the com.ibm.ws.jdbc_fat_postgresql or com.ibm.ws.cloudant_fat buckets.
 
 For more details on using Testcontainers in general, check out [testcontainers.org](https://www.testcontainers.org/)
 

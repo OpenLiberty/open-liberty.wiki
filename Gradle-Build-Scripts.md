@@ -2,7 +2,7 @@
 
 <details open><summary>Collapse</summary><p>
 
-1. [`settings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/settings.gradle):
+1. [`settings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/settings.gradle):
 
 * Declares the configuration required to instantiate and configure the hierarchy of `Project` instances which are to participate in a build.
 
@@ -48,7 +48,7 @@ openLibertyBuild.disable = true
 dont.build.open.liberty  = true
 ```
 
-* Properties are loaded onto a `Properties` instance called [`gradle.ext.userProps`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/settings.gradle#L87). It is also referred to as `gradle.userProps` in build scripts that use it.
+* Properties are loaded onto a `Properties` instance called [`gradle.ext.userProps`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/settings.gradle#L87). It is also referred to as `gradle.userProps` in build scripts that use it.
 * If the build is not using Artifactory, it will download Gradle plugins from https://plugins.gradle.org/m2/ and the default values for repository properties are set to:
 ```
 is.using.artifactory      = false
@@ -69,7 +69,7 @@ push.ibm.repository       = aQute.bnd.repository.maven.provider.MavenBndReposito
 
 ***
 
-1.1. [`wlp-gradle/propertiesSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/wlp-gradle/propertiesSettings.gradle):
+1.1. [`wlp-gradle/propertiesSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/wlp-gradle/propertiesSettings.gradle):
 
 * Additional properties are set to `gradle.ext.userProps`. The properties from `generated.properties` are set if the file exists.
 * If these properties were not already set, then they are set (with these default values):
@@ -99,7 +99,7 @@ javac.bootclasspath.1.8 = ${internaljavac.bootclasspath.1.8}
 
 ***
 
-1.2. [`wlp-gradle/bndSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/wlp-gradle/bndSettings.gradle):
+1.2. [`wlp-gradle/bndSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/wlp-gradle/bndSettings.gradle):
 
 * This file is responsible for including all the `Project` instances to the Gradle build. See [`include`](https://docs.gradle.org/current/dsl/org.gradle.api.initialization.Settings.html#org.gradle.api.initialization.Settings:include(java.lang.String[])) for more information on how `Project` instances are added to the Gradle build.
 * First, it configures bnd plugin dependencies to the `bndSettings.gradle` build script and `rootProject` build script instances. That enables `bndSettings.gradle` to initialize using bnd classes and `rootProject` to apply the `biz.aQute.bnd` plugin to other projects.
@@ -110,13 +110,13 @@ javac.bootclasspath.1.8 = ${internaljavac.bootclasspath.1.8}
 
 ***
 
-1.2.1 [cnf/build.bnd](https://github.com/OpenLiberty/open-liberty/blob/master/dev/cnf/build.bnd)
+1.2.1 [cnf/build.bnd](https://github.com/OpenLiberty/open-liberty/blob/release/dev/cnf/build.bnd)
 
 * More to come.
 
 ***
 
-1.3. [`wlp-gradle/buildCacheSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/wlp-gradle/buildCacheSettings.gradle):
+1.3. [`wlp-gradle/buildCacheSettings.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/wlp-gradle/buildCacheSettings.gradle):
 
 * The build cache stores `Task` outputs. The remote build cache (https://na.artifactory.swg-devops.com/artifactory/wasliberty-generic-local) is always enabled. If the build is not automated, the local build cache (`~/.gradle/caches/build-cache-1`) is enabled. If it is a continuous integration build, new `Task` outputs are pushed to the remote build cache.
 
@@ -126,14 +126,14 @@ javac.bootclasspath.1.8 = ${internaljavac.bootclasspath.1.8}
 
 <details open><summary>Collapse</summary><p>
 
-2. [`build.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/build.gradle):
+2. [`build.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/build.gradle):
 
 * There is a one-to-one relationship between a `Project` and a `build.gradle` file. The `rootProject` is configured by this `build.gradle` file with the name "dev". Any project in the hierarchy can refer to it by the `rootProject` property. Because of this, we set some commonly used extra properties onto the `rootProject`. `cnf` is a reference to the `Project` named "cnf". `buildImage` is a reference to the `Project` named "build.image". `storeProps` is a named function to write some of the properties determined at build time to a file named `generated.properties` for future builds.
 * Throughout the remainder of the configuration lifecycle phase, keep in mind that tasks may have `doFirst` or `doLast` code configured. `doFirst` and `doLast` code will be configured, but not executed during this phase.
 
 ***
 
-2.1. [`wlp-gradle/java.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/wlp-gradle/java.gradle):
+2.1. [`wlp-gradle/java.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/wlp-gradle/java.gradle):
 
 * Each sub project of the `rootProject` has the `java` plugin applied to it, adding many of the common [development tasks](Gradle-Build-Tasks#java-plugin) to these projects.
 * This build script makes various configuration tweaks on tasks applied by the `java` plugin, such as test tasks are configured to ignore failures. `JavaCompile` type tasks set source and target compatibility to "1.7" if they would have been build with "1.6" and the JVM is compatible with Java 12, and if the JVM is compatible with Java 9 or higher, they add a `--release` argument to the compiler. Lastly, `Javadoc` type tasks add a `Xdoclint:none` and `-quiet` option if the JVM is compatible with Java 9.
@@ -141,38 +141,38 @@ javac.bootclasspath.1.8 = ${internaljavac.bootclasspath.1.8}
 
 ***
 
-2.2. [`wlp-gradle/biz.aQute.bnd.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/master/dev/wlp-gradle/biz.aQute.bnd.gradle):
+2.2. [`wlp-gradle/biz.aQute.bnd.gradle`](https://github.ibm.com/was-liberty/WS-CD-Open/tree/release/dev/wlp-gradle/biz.aQute.bnd.gradle):
 
 * This build script is responsible for applying plugins to bnd Projects (or projects that have a `.bnd` file). That is determined by selecting projects for which `bndWorkspace.getProject(name)` does not return null.
 * First, the `biz.aQute.bnd` plugin is applied. Doing that adds `release`, `releaseNeeded` and several other [development tasks](Gradle-Build-Tasks#bizaqutebnd-plugin) commonly used in the build.
 * Next, the build scripts in `wlp-gradle/subprojects` are applied as described below.
 * Lastly, if a bnd Project does not have the bnd properties `fat.project` and `test.project` set to true, and does not set `-nobundles`, then it is considered a runtime project and the `net.ossindex.audit` plugin is applied, causing the the `audit` task to be added.
 
-2.2.1. [`wlp-gradle/subprojects/repos.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/repos.gradle)
+2.2.1. [`wlp-gradle/subprojects/repos.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/repos.gradle)
 
 * This build script configures a Maven repository for Artifactory if `is.using.artifactory` is set to true. Otherwise, [Maven Central](http://repo.maven.apache.org/maven2/) and http://public.dhe.ibm.com/ibmdl/export/pub/software/olrepo/ are used to download project dependencies. The script does not fall back to Maven Central and IBM DHE when there are Artifactory outages.
 
-2.2.2. [`wlp-gradle/subprojects/publish.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/publish.gradle)
+2.2.2. [`wlp-gradle/subprojects/publish.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/publish.gradle)
 
 * Applies the `maven-publish` plugin, which allows the use of `publishing` blocks and the `publish` [development task](Gradle-Build-Tasks#maven-publish-plugin), so projects' build scripts can declare additional artifacts to upload into the local `cnf/release` Maven repository.
 
-2.2.3. [`wlp-gradle/subprojects/anttaskdefs.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/anttaskdefs.gradle)
+2.2.3. [`wlp-gradle/subprojects/anttaskdefs.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/anttaskdefs.gradle)
 
 * This build script runs `ant.taskdef` for several Ant tasks built in the workspace so that they can be used by Gradle tasks.
 
-2.2.4. [`wlp-gradle/subprojects/tasks.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/tasks.gradle)
+2.2.4. [`wlp-gradle/subprojects/tasks.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/tasks.gradle)
 
 * Configure 'globalize', 'copyPiiFiles', 'verifyBundleNLS', 'compileJava', 'test', 'apiSpiJavadoc', and 'zipJavadoc' tasks.
 
-2.2.5. [`wlp-gradle/subprojects/jacoco.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/jacoco.gradle)
+2.2.5. [`wlp-gradle/subprojects/jacoco.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/jacoco.gradle)
 
 * This build script applies the `Jacoco` plugin, which adds the `jacocoTestReport` task, and that is configured to depend on `test` tasks and generate an HTML report.
 
-2.2.6. [`wlp-gradle/subprojects/assemble.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/assemble.gradle)
+2.2.6. [`wlp-gradle/subprojects/assemble.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/assemble.gradle)
 
 * Create 'publishWLPJars', 'publishJavadoc', 'publishToolScripts', 'publishToolJars', 'publishSchemaResources', 'publishPlatformManifests', 'publishPlatformFiles', 'publishTemplates', 'publishBinScripts', 'publishClientScripts', and 'publishLibNative' tasks. Configure 'assemble' to depend on above tasks.
 
-2.2.7. [`wlp-gradle/subprojects/fat.gradle`](https://github.com/OpenLiberty/open-liberty/blob/master/dev/wlp-gradle/subprojects/fat.gradle)
+2.2.7. [`wlp-gradle/subprojects/fat.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/fat.gradle)
 
 * Configure 'buildfat', 'runfat', 'buildandrun', and 'cleanFat' tasks on FAT projects.
 
