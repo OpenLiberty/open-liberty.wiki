@@ -1,4 +1,4 @@
-April 10 we moved our `master` branch to `release`.  open-liberty's default branch remains `integration`, so in-progress PR's will not be affected by this change.  
+April 10,2021 we moved our `master` branch to `release`.  open-liberty's default branch remains `integration`, so in-progress PR's will not be affected by this change.  
 
 ###Instructions to run locally from open-liberty repo directories:
 
