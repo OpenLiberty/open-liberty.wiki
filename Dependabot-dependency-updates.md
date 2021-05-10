@@ -1,9 +1,17 @@
 # Dependabot
-Github's built in Dependabot tool scans through pom.xml files to find dependencies. When it identifies that a new version of a dependency is available, it automatically generates a PR (labeled `dependencies`). Although Open Liberty does not use pom.xml files to manage our dependencies, we do generate one for just this purpose: [dev/cnf/dependabot/check_this_in_if_it_changes/pom.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/dependabot/check_this_in_if_it_changes/pom.xml).
+[Github's built in Dependabot tool](https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically) scans through pom.xml files to find dependencies. When it identifies that a new version of a dependency is available, it automatically generates a PR (labeled `dependencies`). Although Open Liberty does not use pom.xml files to manage our dependencies, we do generate one for just this purpose: [dev/cnf/dependabot/check_this_in_if_it_changes/pom.xml](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/dependabot/check_this_in_if_it_changes/pom.xml).
 
 Here is the list of resulting PRs: [Open PRs labeled "dependencies"](https://github.com/OpenLiberty/open-liberty/pulls?q=is%3Apr+is%3Aopen+label%3Adependencies)
 
-Because the pom.xml file was generated, we can not simply merge Dependabot's PRs ... instead we need to look at each PR that has been opened and make an informed decision about what updates to make. Each update needs to be considered and implemented individually.
+Because the pom.xml file was generated, we can not simply merge Dependabot's PRs ... instead we need to look at each PR that has been opened and make an informed decision about what updates to make. Each update needs to be considered and implemented individually.'
+
+There are two types of dependency updates that Dependabot creates:
+1. "Version update" - created for outdated dependencies 
+2. "Security update" - created for dependencies with known vulnerabilities.
+   * For these, you MUST update the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
+   * Only an admin of a repo (or org) will be able to see the Dependabot Alert which provides the CVE/sec vul details, which means you're unlikely to see these in the open-liberty repo.  Dependabot will still open a PR, but it won't have any CVE/sec vul information in it, and instead it will look just like a regular "Version update" Dependabot PR.  However, since you're the admin of your fork of open-liberty, you will be able to see them there if you have Dependabot security updates enabled.
+   * In general, there is no need to report any Dependabot security alerts that you see in your fork, as the [admins of open-liberty](https://github.com/orgs/OpenLiberty/teams/admin/members) would have already been aware of them.  The only exception is if the alert is for code that you (or your teammate) have delivered to your fork and you intend to push it to `integration` branch, in which case you must resolve the issue before delivering the PR to `integration`.
+
 
 # Guidelines
 
