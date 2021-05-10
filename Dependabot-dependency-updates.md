@@ -28,8 +28,9 @@ in your gradle files:
 * project(':com.ibm.ws.org.apache.commons.io'),
 
 # Dependabot commands to close the PRs
+#### Note: All the commands below, and more, are available in every PR description that Dependabot opens under the 'Dependabot commands and options' twisty. 
 * `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
 * `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
 * `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
 * `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself) 
-
+* Note: you don't have to remember these commands, and more, are available in each PR that dependabot opens under the 'Dependabot commands and options' twisty. 
