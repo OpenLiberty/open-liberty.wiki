@@ -5,15 +5,27 @@ Here is the list of resulting PRs: [Open PRs labeled "dependencies"](https://git
 
 Because the pom.xml file was generated, we can not simply merge Dependabot's PRs ... instead we need to look at each PR that has been opened and make an informed decision about what updates to make. Each update needs to be considered and implemented individually.'
 
+# Guidelines for Working with Dependabot PRs
 There are two types of dependency updates that Dependabot creates:
-1. "Version update" - created for outdated dependencies 
-2. "Security update" - created for dependencies with known vulnerabilities.
-   * For these, you MUST update the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
-   * Only an admin of a repo (or org) will be able to see the Dependabot Alert which provides the CVE/sec vul details, which means you're unlikely to see these in the open-liberty repo.  Dependabot will still open a PR, but it won't have any CVE/sec vul information in it, and instead it will look just like a regular "Version update" Dependabot PR.  However, since you're the admin of your fork of open-liberty, you will be able to see them there if you have Dependabot security updates enabled.
-   * In general, there is no need to report any Dependabot security alerts that you see in your fork, as the [admins of open-liberty](https://github.com/orgs/OpenLiberty/teams/admin/members) would have already been aware of them.  The only exception is if the alert is for code that you (or your teammate) have delivered to your fork and you intend to push it to `integration` branch, in which case you must resolve the issue before delivering the PR to `integration`.
+1. ### "Version update" - created for outdated dependencies 
+   * Whenever possible, you should update to the latest version of a dependency.
+      * Shipped/runtime dependencies are more important than test or build ones
+      * Major version upgrades are more likely to contain functional/breaking changes … but they are also more likely to contain fixes to significant bugs
+    * Where we use multiple versions of the same dependency, please consider trying to cut that down to just one or two.
+      * It may be that creating a common bundle for the dependency is the right thing to do
+      * This is an opportunity to move _runtime_ dependencies to the “Build From Source” repo if not already there.
+https://github.ibm.com/websphere/WS-CD-Open/wiki/Build-From-Source---Process-for-Managing-OSS-dependencies
+    * If you are working on fixing one of the PRs, please assign it to yourself so that we don’t duplicate effort (they’re all currently assigned to @cbridgha and myself).
+
+   * If you're unable to update to the latest version, or must remain on a particular version then document why [here](link) and dismiss/close the PR.
+2. ### "Security update" - created for dependencies with known vulnerabilities.
+   * For these, you **MUST UPDATE** the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
+   * Only an admin of a repo (or org) will be able to see the Dependabot Alert which provides the CVE/sec vul details, which means you're unlikely to see these directly in the open-liberty repo.  Dependabot will still open a PR, but it won't have any CVE/sec vul information in it, and instead it will look just like a regular "Version update" Dependabot PR. Therefore, in most cases it's likely that an org/repo admin will reach out to you regarding security updates.
+   * Note: Since you're the admin of your fork of open-liberty, you will be able to see them there if you have Dependabot security updates enabled.
+      * In general, there is no need to report any Dependabot security alerts that you see in your fork, as the [admins of open-liberty](https://github.com/orgs/OpenLiberty/teams/admin/members) would have already been aware of them.  However, if the alert is for code that you (or your teammate) have delivered to your fork and you intend to push it to `integration` branch, in which case you must resolve the issue before delivering the PR to `integration`.
 
 
-# Guidelines
+# Guidelines (delete)
 
 * Whenever possible, you should update to the latest version of a dependency. 
 * If there is a security vulnerability that we're vulnerable to, then you MUST update and follow the SEC/INT process[link].
@@ -31,7 +43,8 @@ https://github.ibm.com/websphere/WS-CD-Open/wiki/Build-From-Source---Process-for
 
 # Examples of using the common bundle projects
 in your dependencies in your bnd files:
-* io.openliberty.org.apache.commons.logging;version=latest, \
+* io.openliberty.org.apache.commons.logging;version=latest, \  
+
 in your gradle files:
 * project(':com.ibm.ws.org.apache.commons.io'),
 
@@ -41,4 +54,3 @@ in your gradle files:
 * `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
 * `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
 * `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself) 
-* Note: you don't have to remember these commands, and more, are available in each PR that dependabot opens under the 'Dependabot commands and options' twisty. 
