@@ -16,12 +16,11 @@ There are two types of dependency updates that Dependabot creates:
       * This is an opportunity to move _runtime_ dependencies to the “Build From Source” repo if not already there.
 https://github.ibm.com/websphere/WS-CD-Open/wiki/Build-From-Source---Process-for-Managing-OSS-dependencies
     * If you are working on fixing one of the PRs, please assign it to yourself so that we don’t duplicate effort (they’re all currently assigned to @cbridgha and myself).
-
    * If you're unable to update to the latest version, or must remain on a particular version then document why [here](link) and dismiss/close the PR.
 2. ### "Security update" - created for dependencies with known vulnerabilities.
    * For these, you **MUST UPDATE** the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
    * Only an admin of a repo (or org) will be able to see the Dependabot Alert which provides the CVE/sec vul details, which means you're unlikely to see these directly in the open-liberty repo.  Dependabot will still open a PR, but it won't have any CVE/sec vul information in it, and instead it will look just like a regular "Version update" Dependabot PR. Therefore, in most cases it's likely that an org/repo admin will reach out to you regarding security updates.
-   * Note: Since you're the admin of your fork of open-liberty, you will be able to see them there if you have Dependabot security updates enabled.
+   * Note: Since you're the admin of your fork of open-liberty, you will be able to see the security alerts in your fork if you have Dependabot security updates enabled.
       * In general, there is no need to report any Dependabot security alerts that you see in your fork, as the [admins of open-liberty](https://github.com/orgs/OpenLiberty/teams/admin/members) would have already been aware of them.  However, if the alert is for code that you (or your teammate) have delivered to your fork and you intend to push it to `integration` branch, in which case you must resolve the issue before delivering the PR to `integration`.
 
 
