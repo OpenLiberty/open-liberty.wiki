@@ -18,7 +18,7 @@ There are two types of dependency updates that Dependabot creates:
       * This is an opportunity to move _runtime_ dependencies to the “Build From Source” repo if not already there.
 https://github.ibm.com/websphere/WS-CD-Open/wiki/Build-From-Source---Process-for-Managing-OSS-dependencies
     * If you are working on fixing one of the PRs, please assign it to yourself so that we don’t duplicate effort (by default, they're assigned to @cbridgha and @tevans78).
-   * If you're unable to update to the latest version, or must remain on a particular version then document why [here](link) and dismiss/close the PR.
+   * If you're unable to update to the latest version, or must remain on a particular version then document why [here](https://github.ibm.com/websphere/WS-CD-Open/wiki/Dependencies-Remaining-on-Older-Versions) and dismiss/close the PR.
 2. ### "Security update" - created for dependencies with known vulnerabilities.
    * For these, you **MUST UPDATE** the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
    * Only an admin of a repo (or org) will be able to see the Dependabot Alert which provides the CVE/sec vul details, which means you're unlikely to see these directly in the open-liberty repo.  Dependabot will still open a PR, but it won't have any CVE/sec vul information in it, and instead it will look just like a regular "Version update" Dependabot PR. Therefore, in most cases it's likely that an org/repo admin will reach out to you regarding security updates.
