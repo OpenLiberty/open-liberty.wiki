@@ -3,6 +3,8 @@
 
 Here is the list of resulting PRs: [Open PRs labeled "dependencies"](https://github.com/OpenLiberty/open-liberty/pulls?q=is%3Apr+is%3Aopen+label%3Adependencies)
 
+There are some instances where Dependabot cannot create a PR for an update, and it must be done so manually (for example, conflicting dependencies prevent Dependabot from moving up to a non-vulnerable version of a dependency).
+
 Because the pom.xml file was generated, we can not simply merge Dependabot's PRs ... instead we need to look at each PR that has been opened and make an informed decision about what updates to make. Each update needs to be considered and implemented individually.'
 
 # Guidelines for Working with Dependabot PRs
