@@ -15,7 +15,7 @@ There are two types of dependency updates that Dependabot creates:
       * It may be that creating a common bundle for the dependency is the right thing to do
       * This is an opportunity to move _runtime_ dependencies to the “Build From Source” repo if not already there.
 https://github.ibm.com/websphere/WS-CD-Open/wiki/Build-From-Source---Process-for-Managing-OSS-dependencies
-    * If you are working on fixing one of the PRs, please assign it to yourself so that we don’t duplicate effort (they’re all currently assigned to @cbridgha and @tevans78).
+    * If you are working on fixing one of the PRs, please assign it to yourself so that we don’t duplicate effort (by default, they're assigned to @cbridgha and @tevans78).
    * If you're unable to update to the latest version, or must remain on a particular version then document why [here](link) and dismiss/close the PR.
 2. ### "Security update" - created for dependencies with known vulnerabilities.
    * For these, you **MUST UPDATE** the dependency and you must do so by following the [SEC/INT process](https://github.ibm.com/websphere/WS-CD-Open/wiki/SEC-INT-issues-in-Open-Liberty).
