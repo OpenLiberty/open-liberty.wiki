@@ -6,6 +6,19 @@ _"I know what you're thinking, 'cause right now I'm thinking the same thing. Act
 
 - Act as a starting point for developers new to working on Open Liberty
 
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Repository structure](#repository-structure)
+    - [Upstream/Origin](#upstream-origin)
+    - [Fork](#fork)
+    - [Clone/Local](#clone-local)
+- [Development flow](#development-flow)
+- [Writing code](#writing-code)
+    - [Product code](#product-code)
+    - [Unit tests](#unit-tests)
+    - [FAT tests](#fat-tests)
+
 ## Prerequisites
 
 - [Open Liberty Development](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-Development)
