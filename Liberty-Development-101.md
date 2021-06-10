@@ -59,6 +59,19 @@ A repository that exists only on your machine. You create this by cloning the of
 
 ## Development flow
 
+The high level steps for doing pretty much anything are:
+
+1. Create a new branch in your local repo
+1. Edit code
+1. Commit your code changes
+1. Push your branch to your fork
+1. Open a pull request to merge your code
+1. Submit a personal build
+1. Merge your code
+
+There are nuances to each step that depend on what exactly you're trying to do, but the overall flow is pretty much always the same.
+
+The [Delivery Process](https://github.com/OpenLiberty/open-liberty/wiki/Delivery-Process) wiki goes into more detail about these steps.
 
 ## Writing code
 
