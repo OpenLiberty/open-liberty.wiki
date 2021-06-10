@@ -10,7 +10,7 @@ _"I know what you're thinking, 'cause right now I'm thinking the same thing. Act
 
 - [Prerequisites](#prerequisites)
 - [Repository structure](#repository-structure)
-    - [Upstream/Origin](#upstream-origin)
+    - [Upstream/Origin](#upstreamorigin)
     - [Fork](#fork)
     - [Clone/Local](#clone-local)
 - [Development flow](#development-flow)
