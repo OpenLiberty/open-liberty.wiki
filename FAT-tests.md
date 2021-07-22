@@ -569,6 +569,9 @@ websphere.java.security.exempt=true
 
 ## Using Docker containers with FATs via Testcontainers
 
+> Did you know? There is a sample testcontainers project that you can copy from when creating a new testcontainer dependent FAT test?
+> [build.example.testcontainers_fat](https://github.com/OpenLiberty/open-liberty/tree/release/dev/build.example.testcontainers_fat)
+
 Sometimes a FAT test requires an external resource, such as a database. In the past, external resources have been manually maintained on external machines, but this can result in a number of issues:
  - The people who set up/maintained the external resource have moved on, and now nobody knows how to set up the resource
  - The external resource crashes, and needs to be manually restarted
@@ -580,16 +583,12 @@ These issues are alleviated by putting external resources in Docker containers. 
 
 1. Add the following runtime dependencies to your FAT's build.gradle file:
 
-        addRequiredLibraries.dependsOn addTestcontainers
+        addRequiredLibraries.dependsOn copyTestContainers
 
 
 1. Add the following buildtime dependencies to your FAT's bnd.bnd file `-buildpath`:
 
-        #Check cnf/oss_dependencies.maven for appropriate versions
-        -buildpath: \
-          org.rnorth.duct-tape:duct-tape;version=[version],\
-          org.testcontainers:testcontainers;version=[version],\
-          org.slf4j:slf4j-api;version=[version]
+        -buildpath: io.openliberty.org.testcontainers;version=latest
 
 1. Next, define the containers you want to start using the Testcontainers API, for example:
 
