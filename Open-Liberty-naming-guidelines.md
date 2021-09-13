@@ -10,6 +10,7 @@ Within reason, this applies to everything. e.g.
 - Java packages
 - Project names
 - OSGi Bundle names
+- FATs
 - API/SPI jar names
 - Feature names (long)
 - Liberty Configuration PIDs
@@ -69,7 +70,11 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
   * This is a rebundling of a third party API as part of the `example-1.0` feature. Ends up in `wlp/dev/api/third-party`.
   * It should only contain the API classes we wish to expose. It should not contain implementation classes. May be a sub-set of the classes provided by the original open source library.
   * Does not contain the actual name or version of the third party API, only that of the feature. Again, this makes it easier to upgrade in the future.
-
+### FATs
+In general, FAT names should follow the bundle name with a suffix of `_fat` added.  So if the bundle name is `io.openliberty.example.1.0.internal`, then the preferred FAT name would be `io.openliberty.example.1.0.internal_fat`.
+* Exceptions can be made if there are already others that follow the old convention.
+  * e.g. if you already have `com.ibm.ws.xyz.part1_fat` then it might make sense to stick to `com.ibm.ws.xyz.part2_fat` rather than switching to `io.openliberty.xyz.internal.part2_fat`.
+  * Please ask for clarification if you are uncertain which naming convention to use.
 ## MicroProfile Example
 * Feature short name = `mpNewSpec-2.0`
 * Feature long name = `io.openliberty.mpNewSpec-2.0`
