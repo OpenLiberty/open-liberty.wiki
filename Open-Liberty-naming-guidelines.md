@@ -4,6 +4,8 @@
 ### SPI - `io.openliberty.xxx.spi`
 ### Internal - `io.openliberty.xxx.internal`
 
+[Exceptions and Clarifications](Exceptions_and_Clarifications)
+
 ***
 
 Within reason, this applies to everything. e.g.
