@@ -4,7 +4,7 @@
 ### SPI - `io.openliberty.xxx.spi`
 ### Internal - `io.openliberty.xxx.internal`
 
-[Exceptions and Clarifications](Exceptions_and_Clarifications)
+[Exceptions and Clarifications](#Exceptions_and_Clarifications)
 
 ***
 
@@ -74,9 +74,9 @@ Where possible, the OSGi bundle symbolic names should be the same as the project
   * Does not contain the actual name or version of the third party API, only that of the feature. Again, this makes it easier to upgrade in the future.
 ### FATs
 In general, FAT names should follow the bundle name with a suffix of `_fat` added.  So if the bundle name is `io.openliberty.example.1.0.internal`, then the preferred FAT name would be `io.openliberty.example.1.0.internal_fat`.
-* [Exceptions](Exceptions_and_Clarifications) can be made if there are already others that follow the old convention.
+* [Exceptions](#Exceptions_and_Clarifications) can be made if there are already others that follow the old convention.
   * e.g. if you already have `com.ibm.ws.xyz.part1_fat` then it might make sense to stick to `com.ibm.ws.xyz.part2_fat` rather than switching to `io.openliberty.xyz.internal.part2_fat`.
-  * Please ask for [clarification](Exceptions_and_Clarifications) if you are uncertain which naming convention to use.
+  * Please ask for [clarification](#Exceptions_and_Clarifications) if you are uncertain which naming convention to use.
 
 ## Exceptions and Clarifications
 If something is not clear or you believe that an exception should be made, please contact either the Release Architect (Michal Broz) or one of the Development Leads (Chuck Bridgham and Tom Evans).
