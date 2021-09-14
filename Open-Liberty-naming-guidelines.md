@@ -79,7 +79,7 @@ In general, FAT names should follow the bundle name with a suffix of `_fat` adde
   * Please ask for [clarification](#Exceptions-and-Clarifications) if you are uncertain which naming convention to use.
 
 ## Exceptions and Clarifications
-If something is not clear or you believe that an exception should be made, please contact either the Release Architect (Michal Broz) or one of the Development Leads (Chuck Bridgham and Tom Evans).
+If something is not clear or you believe that an exception should be made, please ask before delivery. Contact either the Release Architect (Michal Broz) or one of the Development Leads (Chuck Bridgham and Tom Evans).
   * [Michal Broz](https://github.com/mbroz2)
   * [Chuck Bridgham](https://github.com/cbridgha)
   * [Tom Evans](https://github.com/tevans78)
