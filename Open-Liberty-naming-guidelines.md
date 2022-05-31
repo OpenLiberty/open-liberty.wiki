@@ -79,6 +79,7 @@ In general, FAT names should follow the bundle name with a suffix of `_fat` adde
   * Please ask for [clarification](#Exceptions-and-Clarifications) if you are uncertain which naming convention to use.
 
 ## Exceptions and Clarifications
+To be clear, these guidelines are for "new" versions of bundles and features where appropriate.  If adding a new config property to an existing bundle where "com.ibm.ws" was used - for consistency, the old naming convention would be used.
 If something is not clear or you believe that an exception should be made, please ask before delivery. Contact either the Release Architect (Michal Broz) or one of the Development Leads (Chuck Bridgham and Tom Evans).
   * [Michal Broz](https://github.com/mbroz2)
   * [Chuck Bridgham](https://github.com/cbridgha)
