@@ -76,7 +76,9 @@ For more detailed instructions on setting up your clone, [see here](Workspace-Se
 
     8. After a few seconds you'll see a list of all the projects. **Uncheck the 'Search for nested projects' option**, then click the **Finish** button to import all the projects.  **NOTE: The import can take a ~5-10 minutes to complete depending on your system hardware.**
 
-5. At this point, you should have all the projects into your Eclipse work space similar to what you have with the old RTC work space creation.
+5. At this point, you should have all the projects into your Eclipse work space.
+
+6. (Optional)  **Turn on build automatically** in Eclipse (click Project and ensure that Build Automatically is checked).
 
 ----------------------------------------
 #### Step 3: Run a Gradle build
