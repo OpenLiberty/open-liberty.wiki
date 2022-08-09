@@ -18,8 +18,6 @@ Go through each of the following questions to see what new or updated informatio
 
     For the GA release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_ga_release.md&title=GA+BLOG+-+title_of_your_update). For this post to be included in the GA issue please make sure that this is completed by the end of Friday following the GM (Tuesday).
 
-    For more info, see the [release process wiki page](https://github.ibm.com/websphere/WS-CD-Open/wiki/Creating-Stories-and-Features#moving-a-feature-into-a-beta).
-
 2. **Standalone blog posts:** Is there more you'd like to say about your runtime update than will fit in the release blog post?
 
     Optionally, write a standalone blog post about your new runtime update (eg [Pre-populating database connections for better response times in the cloud](https://openliberty.io/blog/2020/09/09/pre-populating-db-connections.html), [JAX-RS and Open Liberty: BYO Jackson](https://openliberty.io/blog/2020/11/11/byo-jackson.html)). This should not try to replace having information in the Open Liberty docs; instead it should take the user through a simple scenario from start to finish so that they can see a common way to be productive with the update. The dev advocacy team can then promote your post on social media etc. You will also need to contribute documentation to the Open Liberty docs (see Steps 5 & 6) so it's up to you if you want to promote your update through a blog post as well.
