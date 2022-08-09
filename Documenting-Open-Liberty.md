@@ -14,9 +14,9 @@ Go through each of the following questions to see what new or updated informatio
 
 1. **Release blog posts:** What does the target user need to know about your runtime update when it's announced for the beta and GA releases?
 
-    For the beta release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_beta.md&title=BETA+BLOG+-+title_of_your_update). For this post to be included in the beta issue please make sure that this is completed by the end of Friday following the GM (Wednesday).
+    For the beta release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_beta.md&title=BETA+BLOG+-+title_of_your_update). For this post to be included in the beta issue please make sure that this is completed by the end of Friday following the GM (Tuesday).
 
-    For the GA release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_ga_release.md&title=GA+BLOG+-+title_of_your_update). For this post to be included in the GA issue please make sure that this is completed by the end of Friday following the GM (Wednesday).
+    For the GA release blog post, [raise an issue on the open-liberty backlog](https://github.com/OpenLiberty/open-liberty/issues/new?assignees=austin0%2C+jakub-pomykala&labels=&template=blog_post_ga_release.md&title=GA+BLOG+-+title_of_your_update). For this post to be included in the GA issue please make sure that this is completed by the end of Friday following the GM (Tuesday).
 
     For more info, see the [release process wiki page](https://github.ibm.com/websphere/WS-CD-Open/wiki/Creating-Stories-and-Features#moving-a-feature-into-a-beta).
 
