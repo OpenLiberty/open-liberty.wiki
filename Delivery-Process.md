@@ -27,7 +27,7 @@ Follow these steps to deliver to the open-liberty repository:
 -----------------------------------------
 ### Step 1 : Development
 
-> [Git usage guidelines](../Git-usage-guidelines)
+> [Git usage guidelines](Git-usage-guidelines)
 
 1. Open a [new GitHub issue in open-liberty](https://github.com/OpenLiberty/open-liberty/issues/new) that represents the change you need to make to the source code.
 2. Sync to get the latest changes for open-liberty.
