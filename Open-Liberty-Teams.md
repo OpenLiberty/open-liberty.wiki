@@ -97,4 +97,10 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Denise Morganti ([@dmorgant](https://github.com/dmorgant))
     * Amy Reitmeyer ([@amyreit](https://github.com/amyreit))
     * Ellen Wyllie ([@ellenwyllie](https://github.com/ellenwyllie))
-    
+
+* Shores (expertise: Kernel, Config, Bootstrap, App Services)
+    * Harry Hoots 
+    * Jim Blye 
+    * Thomas Bitonti 
+    * Chuck Bridgham   
+    * Brent H Daniel
