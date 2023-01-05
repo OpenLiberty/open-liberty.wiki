@@ -1,6 +1,6 @@
 # Welcome to the Open Liberty Development Start page!
 
-This page was created to get a new user setup for developing Open Liberty. Open Liberty is licensed under EPL v-1.0.
+This page was created to get a new user setup for developing Open Liberty. Open Liberty is licensed under EPL 2.0
 
 **If you have questions or need help** as you go through this process you can seek help at
 1. [Open Liberty group.io](https://groups.io/g/openliberty)
