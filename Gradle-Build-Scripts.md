@@ -53,7 +53,7 @@ dont.build.open.liberty  = true
 ```
 is.using.artifactory      = false
 fetch.oss.repository      = aQute.bnd.repository.maven.provider.MavenBndRepository;name = RemotePublic;releaseUrl=https://repo.maven.apache.org/maven2/;index=${build}/oss_dependencies.maven
-fetch.oss.ibm.repository  = aQute.bnd.repository.maven.provider.MavenBndRepository;name = RemoteIBM;local=~/.ibmdhe/repository;releaseUrl=http://public.dhe.ibm.com/ibmdl/export/pub/software/olrepo/;index=${build}/oss_ibm.maven
+fetch.oss.ibm.repository  = aQute.bnd.repository.maven.provider.MavenBndRepository;name = RemoteIBM;local=~/.ibmdhe/repository;releaseUrl=https://public.dhe.ibm.com/ibmdl/export/pub/software/olrepo/;index=${build}/oss_ibm.maven
 fetch.ibm.java.repository = aQute.bnd.repository.maven.provider.MavenBndRepository;name = DummyRepo
 push.ibm.repository       = aQute.bnd.repository.maven.provider.MavenBndRepository;name = RemotePublish
 ```
@@ -150,7 +150,7 @@ javac.bootclasspath.1.8 = ${internaljavac.bootclasspath.1.8}
 
 2.2.1. [`wlp-gradle/subprojects/repos.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/repos.gradle)
 
-* This build script configures a Maven repository for Artifactory if `is.using.artifactory` is set to true. Otherwise, [Maven Central](http://repo.maven.apache.org/maven2/) and http://public.dhe.ibm.com/ibmdl/export/pub/software/olrepo/ are used to download project dependencies. The script does not fall back to Maven Central and IBM DHE when there are Artifactory outages.
+* This build script configures a Maven repository for Artifactory if `is.using.artifactory` is set to true. Otherwise, [Maven Central](http://repo.maven.apache.org/maven2/) and https://public.dhe.ibm.com/ibmdl/export/pub/software/olrepo/ are used to download project dependencies. The script does not fall back to Maven Central and IBM DHE when there are Artifactory outages.
 
 2.2.2. [`wlp-gradle/subprojects/publish.gradle`](https://github.com/OpenLiberty/open-liberty/blob/release/dev/wlp-gradle/subprojects/publish.gradle)
 
