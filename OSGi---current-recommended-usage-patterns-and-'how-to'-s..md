@@ -9,6 +9,7 @@ public NettyFrameworkImpl(@Reference ExecutorService executorService) {
     this.executorService = executorService;
 }
 ```
+[Slack](https://ibm-cloud.slack.com/archives/C31BU3STD/p1637257095052200?thread_ts=1637254447.043600&cid=C31BU3STD)
 
 ## Service Components
 
@@ -25,3 +26,13 @@ to have the service.vendor field
 If your component is configurable then the target filter for the reference can be configured with configuration admin.  For example if you gave your reference a name @Reference(name="example1") and your component PID is mypid then in the server.xml it could be configured like:
 ```<mypid example1.target="(some.property=select.this.one)" />``` 
 [Slack](https://ibm-cloud.slack.com/archives/C6K9D2D6J/p1646837821492749?thread_ts=1646836825.538019&cid=C6K9D2D6J)
+
+
+## Lazy Service Instantiation
+[Slack](https://ibm-cloud.slack.com/archives/C31DW78RG/p1643735924380799?thread_ts=1643731974.021859&cid=C31DW78RG)
+The most simple is always to get directly injected with the service object implementation with a simple @Reference.  Only after you prove that such a simple reference contributes to a performance issue should you consider using AtomicServiceReference to try to have lazy service instantiation.
+
+## Inheritance and References
+
+Keep Java types for references as simple as possible:
+[Slack](https://ibm-cloud.slack.com/archives/C31DW78RG/p1592915490055600?thread_ts=1592913966.053400&cid=C31DW78RG)
