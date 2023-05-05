@@ -36,3 +36,8 @@ The most simple is always to get directly injected with the service object imple
 
 Keep Java types for references as simple as possible:
 [Slack](https://ibm-cloud.slack.com/archives/C31DW78RG/p1592915490055600?thread_ts=1592913966.053400&cid=C31DW78RG)
+
+##  Use service events to count the available services to be event based instead of polling.
+
+[Slack](https://ibm-cloud.slack.com/archives/C31GEJTQD/p1662994191572449)
+[Code](https://github.com/KeenanMcCarthy/open-liberty/commit/0fb8368ca827334b3404ef9a939c85f0350f48f9)
