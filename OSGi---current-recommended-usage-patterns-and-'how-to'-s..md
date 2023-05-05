@@ -45,3 +45,18 @@ Keep Java types for references as simple as possible:
 ## Extra packages
 [Slack](https://ibm-cloud.slack.com/archives/C30NGTBFS/p1658845815739269?thread_ts=1658844052.171179&cid=C30NGTBFS)
 Liberty does not let Equinox calculate the system packages.  Instead it has all these system-packages properties files that list the packages. See dev/com.ibm.ws.kernel.boot/resources/OSGI-OPT/websphere/system-packages_1.6.0.properties  If you are having issues related to this you could always set org.osgi.framework.system.packages.extra to the java.* packages in your environment in the bootstrap.properties file.
+
+## Clean Start
+[Slack](https://ibm-cloud.slack.com/archives/C31DW78RG/p1651003545736559)[Issue](https://github.com/OpenLiberty/open-liberty/issues/20931)
+Setting the osgi spec'ed property org.osgi.framework.storage.clean=onFirstInit in the bootstrap.properties.  
+
+## Debug Metatype Issues
+[Slack](https://ibm-cloud.slack.com/archives/C31HKDGP4/p1584979210009900?thread_ts=1584978716.008600&cid=C31HKDGP4)
+```
+OSGI debug options to resolve weird case where the bundle metatype is not found
+org.eclipse.osgi/debug=true
+org.eclipse.osgi/debug/bundleFile=true
+org.eclipse.osgi/debug/cachedmanifest=true
+
+bootstrap.properties is used to have these by setting osgi.debug=<the above>
+```
