@@ -41,3 +41,7 @@ Keep Java types for references as simple as possible:
 
 [Slack](https://ibm-cloud.slack.com/archives/C31GEJTQD/p1662994191572449)
 [Code](https://github.com/KeenanMcCarthy/open-liberty/commit/0fb8368ca827334b3404ef9a939c85f0350f48f9)
+
+## Extra packages
+[Slack](https://ibm-cloud.slack.com/archives/C30NGTBFS/p1658845815739269?thread_ts=1658844052.171179&cid=C30NGTBFS)
+Liberty does not let Equinox calculate the system packages.  Instead it has all these system-packages properties files that list the packages. See dev/com.ibm.ws.kernel.boot/resources/OSGI-OPT/websphere/system-packages_1.6.0.properties  If you are having issues related to this you could always set org.osgi.framework.system.packages.extra to the java.* packages in your environment in the bootstrap.properties file.
