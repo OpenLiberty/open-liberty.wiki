@@ -1,20 +1,14 @@
 The OpenLiberty organization is comprised of many individuals, most of which have organized themselves into small teams. The team membership is as follows:
 
-* Blizzard (expertise: EJB, JPA, MDB, @Resource Injection, Metering)
+* Zombie Apocalypse (expertise: Concurrency, Data, EJB, IBMi, Java, JCA, JDBC, JSON-B, JSON-P, MDB, Resource Injection)
     * Brian Decker([@brideck](https://github.com/brideck))
-    * Jody Grassel([@jgrassel](https://github.com/jgrassel))
-    * Olen Cook([@olendvcook](https://github.com/olendvcook))
-    * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
-    * William Dazey([@dazey3](https://github.com/dazey3))
-
-* Zombie Apocalypse (expertise: Bean Validation, Concurrency, JCA, JDBC, JSON-B, JSON-P)
     * Fred Rowe ([@frowe](https://github.com/frowe))
     * Greg Watts ([@gjwatts](https://github.com/gjwatts))
     * Jim Stephens ([@jmstephensgit](https://github.com/jmstephensgit))
     * Kyle Aure ([@KyleAure](https://github.com/KyleAure))
     * Mark Swatosh ([@mswatosh](https://github.com/mswatosh))
     * Nathan Rauh ([@njr-11](https://github.com/njr-11))
-    * Nathan Mittlestat ([@nmittles](https://github.com/nmittles))
+    * Tracy Burroughs([@tkburroughs](https://github.com/tkburroughs))
 
 * OSGi Infrastructure (expertise: Classloading, Kernel, OSGi)
     * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
