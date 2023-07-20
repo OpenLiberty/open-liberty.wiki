@@ -43,13 +43,13 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
    <details>
      <summary>Instructions</summary>
 
-   For an existing key do the following:
-   * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
-   * Add your existing SSH key to your GitHub account via [these instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+   * For an existing key do the following:
+     * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
+     * Add your existing SSH key to your GitHub account via [these instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
 
-   For a new SSH key do the following:
-   * Complete the steps under [Generate a new SSH key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#generating-a-new-ssh-key) to generate your key.
-   * Complete the steps under [Adding your SSH key to the ssh-agent](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent) to add your key.
+   * For a new SSH key do the following:
+     * Complete the steps under [Generate a new SSH key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#generating-a-new-ssh-key) to generate your key.
+     * Complete the steps under [Adding your SSH key to the ssh-agent](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent) to add your key.
 
    **NOTE**: All **git** commands which touch the network (fetch, push, pull) use SSH authentication. Ensure that you've started your SSH agent:
 
