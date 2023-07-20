@@ -5,7 +5,9 @@
 This page details a step by step, developer focused view of the code delivery process for Open Liberty.
 
 -----------------------------------------
+
 ## Prerequisite
+
 To do delivery work, you need to complete the following:
 
 * Complete all of the [Open Liberty Development](Open-Liberty-Development) setup instructions.
@@ -13,6 +15,7 @@ To do delivery work, you need to complete the following:
 * Sign and submit the [Contributor License Agreement](https://github.com/OpenLiberty/open-liberty/blob/release/cla/open-liberty-cla-individual.pdf)
 
 ## Delivery Process
+
 Follow these steps to deliver to the open-liberty repository:
 
 * Step 1 : [Development](#step-1--development)
@@ -25,9 +28,8 @@ Follow these steps to deliver to the open-liberty repository:
 ```eval "$(ssh-agent -s)"```
 
 -----------------------------------------
-### Step 1 : Development
 
-> [Git usage guidelines](Git-usage-guidelines)
+### Step 1 : Development
 
 1. Open a [new GitHub issue in open-liberty](https://github.com/OpenLiberty/open-liberty/issues/new) that represents the change you need to make to the source code.
 2. Sync to get the latest changes for open-liberty.
@@ -69,6 +71,8 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
     ```git commit```
 
     ```<Enter your commit message>```  **By default this opens up the vi editor.  Hit 'i' to go into insert mode and type up your issue description. When completed with your changes, hit the Esc button and then':wq' to write and quit.**
+
+    See [Git usage guidelines](Git-usage-guidelines) for some guidance on what your commit message should look like
 
 7. At this point, you will want to ensure your branch has "caught up to release" to ensure you will merge cleanly. The first step is to fetch all the new stuff that's been delivered to `origin`.
 
