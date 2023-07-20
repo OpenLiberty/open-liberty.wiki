@@ -10,7 +10,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
 ### Prerequisite software
 
-1. If you don't already have it, install git (> 2.0)
+1. If you don't already have it, install **git (> 2.0)**
 
    * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
 
@@ -32,7 +32,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
      `git config --global core.editor 'c:/utility/emacs-24.3/bin/emacs.exe'`
 
-2. (Optionally) set up SSH Keys
+2. (Optionally) set up **SSH Keys**
 
    If you plan to contribute code to Open Liberty, you should make sure you have SSH keys set up and linked to your Github account now.
 
@@ -48,7 +48,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
    ```eval "$(ssh-agent -s)"```
 
-3. If you don't already have it, install a Java 17 SDK.
+3. If you don't already have it, install a **Java 17 SDK**
 
    * Java 17 is the recommended version to build Open Liberty. Popular choices are:
 
@@ -61,7 +61,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
      javac --version
      ```
 
-4. If you don't already have it, install Apache Ant
+4. If you don't already have it, install **Apache Ant**
 
    * This is not needed to build Open Liberty but it is needed to run FAT tests.
    * Download from the [Apache Ant website](https://ant.apache.org/bindownload.cgi) and extract. The older 1.8.4 version is recommended.
@@ -70,6 +70,8 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
      ```shell
      ant -version
      ```
+
+----------------------------------------
 
 ### Get the Open Liberty code
 
