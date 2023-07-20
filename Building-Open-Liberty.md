@@ -12,6 +12,9 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
 
 1. If you don't already have it, install **git (> 2.0)**
 
+   <details>
+     <summary>Instructions</summary>
+
    * [Download](https://git-scm.com/downloads) and install Git.  Execute the file you downloaded, and accept the defaults.
 
    * (Windows) Configure Git to use long filepaths
@@ -31,10 +34,14 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
    * If you don't want to use "vi" editor when writing up the description for your commits, point git to your favorite text editor:
 
      `git config --global core.editor 'c:/utility/emacs-24.3/bin/emacs.exe'`
+   </details>
 
 2. (Optionally) set up **SSH Keys**
 
    If you plan to contribute code to Open Liberty, you should make sure you have SSH keys set up and linked to your Github account now.
+
+   <details>
+     <summary>Instructions</summary>
 
    For an existing key do the following:
    * Check for [Existing SSH keys](https://help.github.com/articles/checking-for-existing-ssh-keys/).
@@ -47,6 +54,7 @@ If you wish to build Open Liberty with Eclipse then follow these instructions: [
    **NOTE**: All **git** commands which touch the network (fetch, push, pull) use SSH authentication. Ensure that you've started your SSH agent:
 
    ```eval "$(ssh-agent -s)"```
+   </details>
 
 3. If you don't already have it, install a **Java 17 SDK**
 
