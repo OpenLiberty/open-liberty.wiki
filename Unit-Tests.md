@@ -19,6 +19,12 @@ Unit tests are housed within the `test` subfolder of a project.
       ../build.sharedResources/lib/junit/old/junit.jar;version=file
     ````
 
+## Logging for Unit Tests
+
+If you want to capture the trace.log and messages*.log in the collected regression cloud tests runs have a look at this
+https://github.com/OpenLiberty/open-liberty/pull/25810/files#diff-b95e89cebd843b07c2f84aea4a6b5ce02ee4b732a9ed889d89caf7c865a4f59eR86
+
+
 ## Running Unit Tests
 
 Different ways to run unit tests:
