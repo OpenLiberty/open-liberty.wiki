@@ -21,7 +21,7 @@ Unit tests are housed within the `test` subfolder of a project.
 
 ## Logging for Unit Tests
 
-If you want to capture the trace.log and messages*.log in the collected regression cloud tests then you can do this in Java with:
+If you want to capture the trace.log and messages*.log in the collected regression cloud tests then you can do this in the Java Junit tearDown method with:
 ```
         outputMgr.copyTraceStream();
         outputMgr.copyMessageStream();
