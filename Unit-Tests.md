@@ -29,6 +29,15 @@ If you want to capture the trace.log and messages*.log in the collected regressi
 e.g. have a look at this
 https://github.com/OpenLiberty/open-liberty/pull/25810/files#diff-b95e89cebd843b07c2f84aea4a6b5ce02ee4b732a9ed889d89caf7c865a4f59eR86
 
+You can also send output to the gradle log file with: add to the build.gradle file (or create one) and add:
+```
+test {
+    testLogging {
+        outputs.upToDateWhen {false}
+        showStandardStreams = true
+    }
+}
+```
 
 ## Running Unit Tests
 
