@@ -98,3 +98,10 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Thomas Bitonti 
     * Chuck Bridgham   
     * Brent H Daniel
+
+* Bobcats ( XML Web Services (JAX-WS/SAAJ/JWS), JAXB, Activation(JAF), (Java)Mail)
+    * Syed Wadood ([@sawadood](https://github.com/sawadood))
+    * Berksan Ates ([@BerksanAtes](https://github.com/BerksanAtes)
+    * Thomas Johnson ([@neuwerk](https://github.com/neuwerk))
+
+
