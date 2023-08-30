@@ -33,7 +33,7 @@ This may ask you to accept untrusted or unsigned code. Do so.
 
 ### Step 1: Check Eclipse's memory allocation
 
-The Open Liberty codebase is fairly large and Eclipse struggles with it a bit, but it works better if we allow it to use more RAM.
+The Open Liberty codebase is fairly large and Eclipse struggles with it a bit, but it works better if we allow it to use more RAM. Java 8+ by default will set `-Xmx` to 1/4 of physical memory, so for a system with 16GB or more memory this step is unnecessary.
 
 * Go to your eclipse install directory and open `eclipse.ini` in a text editor
 * Look for the line that starts `-Xmx`, (it'll be something like `-Xmx2048m`)
