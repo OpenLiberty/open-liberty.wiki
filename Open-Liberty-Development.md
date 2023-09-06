@@ -39,3 +39,6 @@ To contribute changes to Open Liberty, you first need to push your changes to a 
 ## Step D: [The Development Delivery Process](Delivery-Process)
 
 You should now be ready to do development work. This last step will guide you through the process of contributing your change, including creating a branch, changing the code, pushing it to your fork and creating a pull request.
+
+# Extra Tools and Tricks (a not needed but helpful list)
+https://github.com/OpenLiberty/open-liberty/wiki/Additional-Tools-and-Tricks-For-Open-Liberty-Developers
