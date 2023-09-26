@@ -4,7 +4,8 @@ transformation of projects/bundles.
 
 # Jakarta
 See [JakartaEE Transformation Rules](https://github.com/OpenLiberty/open-liberty/wiki/JakartaEE-Transformation-Rules)
-Also See [cnf build.bnd](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/build.bnd#L101)
+
+To allow transformed jars to be on the bnd buildpath when building EE9+ projects, see [cnf/build.bnd](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/build.bnd#L101)
 
 # Beta and Non-Beta
 
