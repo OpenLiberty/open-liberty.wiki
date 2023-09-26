@@ -1,15 +1,10 @@
-This page is not for the trace instrumentation adding Java transformer.
-
-For the transformed bundles that changed from com.ibm to io.openliberty, add the project name to the bundle name
-in the buildpath automatically so that when someone specifies io.openliberty, bnd is able to find
-the location of the project that goes with that bundle.  For all transformed bundle names need to add source=none for
-things to work in eclipse.  *.jakarta;source=none needs to be the last one.
-Please keep the list in alphabetical order.
-
-See [cnf build.bnd](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/build.bnd#L101)
+There are a few 'transformers' in the OpenLiberty project, this page is portal for the use
+of the Eclipse transformer project's tooling used, for example, to do JavaEE to Jakarta
+transformation of projects/bundles.
 
 # Jakarta
 See [JakartaEE Transformation Rules](https://github.com/OpenLiberty/open-liberty/wiki/JakartaEE-Transformation-Rules)
+Also See [cnf build.bnd](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/build.bnd#L101)
 
 # Beta and Non-Beta
 
