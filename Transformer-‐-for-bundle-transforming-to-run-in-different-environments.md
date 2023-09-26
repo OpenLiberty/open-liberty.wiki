@@ -8,6 +8,9 @@ Please keep the list in alphabetical order.
 
 See [cnf build.bnd](https://github.com/OpenLiberty/open-liberty/blob/integration/dev/cnf/build.bnd#L101)
 
+# Jakarta
+See [here](#JakartaEE Transformation Rules)
+
 # Beta and Non-Beta
 
 
