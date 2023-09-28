@@ -105,7 +105,7 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
 ### Step 2 : Pull Request
 
 1. Create a pull request against open-liberty/integration branch.
-2. Add a comment to your pull request like the following, but instead of 123, use the GIT issue number that this pull request is fixing:
+2. Add the following to the your pull request's top level comment, but instead of 123, use the GIT issue number that this pull request is fixing:
 
     ```fixes #123```
 
