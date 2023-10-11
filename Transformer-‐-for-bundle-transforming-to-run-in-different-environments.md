@@ -27,10 +27,9 @@ https://github.com/OpenLiberty/open-liberty/blob/580c0073eb209938841144866526249
 https://github.com/eclipse/transformer/wiki
 
 # FAQ
-Q:
-If my tests are now using javax instead of jakarta  packages, should I expect the tests repeated by ```.andWith(FeatureReplacementAction.BETA_OPTION().fullFATOnly()); ```
+* Q: If my tests are now using javax instead of jakarta  packages, should I expect the tests repeated by ```.andWith(FeatureReplacementAction.BETA_OPTION().fullFATOnly()); ```
 to fail? I am getting errors like these:
-Caused by: java.lang.NoClassDefFoundError: javax.enterprise.inject.spi.CDI
+```Caused by: java.lang.NoClassDefFoundError: javax.enterprise.inject.spi.CDI```
 If so, what do I need to do to get the BETA_OPTION()  action to convert the javax packages to jakarta ones?
 A:
-You would need to do that with a EE 9 or 10 repeat like: .andWith(FeatureReplacementAction.EE10_FEATURES().withBeta().fullFATOnly())
+You would need to do that with a EE 9 or 10 repeat like: ```.andWith(FeatureReplacementAction.EE10_FEATURES().withBeta().fullFATOnly())```
