@@ -31,5 +31,5 @@ https://github.com/eclipse/transformer/wiki
 to fail? I am getting errors like these:
 ```Caused by: java.lang.NoClassDefFoundError: javax.enterprise.inject.spi.CDI```
 If so, what do I need to do to get the BETA_OPTION()  action to convert the javax packages to jakarta ones?
-A:
+* A:
 You would need to do that with a EE 9 or 10 repeat like: ```.andWith(FeatureReplacementAction.EE10_FEATURES().withBeta().fullFATOnly())```
