@@ -493,8 +493,6 @@ export PATH=$JAVA_HOME/bin:$PATH
 ./gradlew --stop
 ./gradlew :com.ibm.ws.whatever_fat:buildandrun
 ```
-***
-```
 NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
 
 Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do: (change the path to CD-Open wlp if running tests from there)
