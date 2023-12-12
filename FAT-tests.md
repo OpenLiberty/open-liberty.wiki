@@ -475,27 +475,16 @@ To enable the Jakarta EE 9 repeat action in a specific test class or entire FAT 
 
 ## Running FAT tests locally with different java levels
 
-Normally everything in OpenLiberty runs/builds with JDK 8. If you want to build and run a FAT on a different java level locally, do the following:
+Normally everything in OpenLiberty runs/builds with the Java level that the product compiles with when using gradle (currently Java 17). If you want to build and run a FAT on a different java level locally, do the following:
 ```
-run a different version of Java for a FAT.
-Set up the java sdk on the PATH and JAVA_HOME then
 ./gradlew test.project:buildfat and then 
 update bootstrapping.properties in **_test.project_**/build/lib/autoFVT directory 
 (to point to the right Java)
-reset your JAVA_HOME to be the right Java you want to test and 
+Set up the java sdk  you want to test on the PATH and JAVA_HOME then
 run ant -f test.project/build/libs/autoFVT/TestBuild.xml
 ```
 
-These instructions used to be:
-```
-export JAVA_HOME=/path/to/desired/jdk_home
-export PATH=$JAVA_HOME/bin:$PATH
-./gradlew --stop
-./gradlew :com.ibm.ws.whatever_fat:buildandrun
-```
-NOTE: Stopping the gradle daemon (`./gradlew --stop`) is important, because it will force a new gradle daemon to be created next time you run a gradle command which will contain the `PATH` update.
-
-Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do: (change the path to CD-Open wlp if running tests from there)
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
 ```
 mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
 echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
