@@ -480,11 +480,11 @@ Normally everything in OpenLiberty runs/builds with the Java level that the prod
 ./gradlew test.project:buildfat and then 
 update bootstrapping.properties in **_test.project_**/build/lib/autoFVT directory 
 (to point to the right Java)
-Set up the java sdk  you want to test on the PATH and JAVA_HOME then
+Set up the java sdk you want to test on the PATH and JAVA_HOME then
 run ant -f test.project/build/libs/autoFVT/TestBuild.xml
 ```
 
-Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 8), then instead do:
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 17 currently), then instead do:
 ```
 mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
 echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
