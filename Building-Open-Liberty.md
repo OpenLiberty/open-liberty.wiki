@@ -99,9 +99,11 @@ This will download the whole repository (currently around 900 MB)
 
 ```cd open-liberty/dev```
 
+```./gradlew cnf:initialize```
+
 ```./gradlew assemble```
 
-This step should take 20-40 minutes the first time it's run.
+Initially, this process is expected to take between 20 to 40 minutes. Note that `./gradlew cnf:initialize` is a one-time action, required only after you first clone the repository.
 
 You should now have a built server in `dev/build.image/wlp`
 
