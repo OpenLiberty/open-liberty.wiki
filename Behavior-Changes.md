@@ -11,3 +11,5 @@ A behavior change is a change in a piece of function where the new behavior is e
    ... But not message text.
 
 3. Changes in the type of exceptions returned in any API or SPI.
+
+If you have some concern that a change may be a breaking behavior change, open an issue to start a discussion and tag `@OpenLiberty/admin`
