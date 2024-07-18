@@ -40,6 +40,6 @@ In practice, this is worked from the code delivery backwards by:
 
 ## Steps the Developer needs to take
 
-1. Associate issue number in the PR by #`<issueNumber>`
+1. Associate issue number in the PR by `Fixes #<issueNumber>` (or fixed, closes, closed)
 2. Make sure the issue has `release bug` tag
 3. State of the issue must be closed in order to be picked up by the Fixlist Tool. 
