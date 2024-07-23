@@ -1,4 +1,4 @@
-- [What is a behavior change?](#)
+- [What is a behavior change?](#what-is-a-behavior-change)
 - [What do I do if I think something is a behavior change?](#what-do-i-do-if-i-think-something-is-a-behavior-change)
 - [FAQs](#faqs)
 
