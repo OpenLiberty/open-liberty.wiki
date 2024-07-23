@@ -1,5 +1,5 @@
 - [What is a behavior change?](#)
-- [What do I do if I think something is a behavior change?](#)
+- [What do I do if I think something is a behavior change?](#what-do-i-do-if-i-think-something-is-a-behavior-change)
 - [FAQs](#faqs)
 
 WebSphere policy is that we do not introduce behavior changes into the WebSphere Application Server traditional (tWAS) service stream or to existing Liberty features unless approved. In other words, you can only make behavior changes in a new tWAS major version, or in a new Liberty feature version.
