@@ -1,3 +1,7 @@
+- [What is a behavior change?](#)
+- [What do I do if I think something is a behavior change?](#)
+- [FAQs](#faqs)
+
 WebSphere policy is that we do not introduce behavior changes into the WebSphere Application Server traditional (tWAS) service stream or to existing Liberty features unless approved. In other words, you can only make behavior changes in a new tWAS major version, or in a new Liberty feature version.
 
 Closely related to the [zero-migration architecture of Open Liberty](https://openliberty.io/docs/latest/zero-migration-architecture.html), behavior changes in existing features are not permitted outside of security fixes.
