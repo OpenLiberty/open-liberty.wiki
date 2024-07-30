@@ -3,8 +3,9 @@ The webpage to launch a compliance pipeline can be found here: https://libh-prox
 # Gotchas to be aware of
 Parts of the FAT come from `product_image_artifact_execution_id` (see below) and parts come from `bucket_image_artifact_execution_id`. If these are too different you will get exceptions. 
 
-The other thing to note is we only store product images urls for 10 days after we are first told about it. So if you request mpcompliance more than 10 days after the GM release build is run the pipeline will hang waiting until it timesout waittng for a product image to appear that never will 
-Configure Your Pipeline
+The other thing to note is we only store product images urls for 10 days after we are first told about it. So if you request mpcompliance more than 10 days after the GM release build is run the pipeline will hang waiting until it timesout waittng for a product image to appear that never will
+
+# Configure Your Pipeline
 You will have to set the following properties. 
 - `product_image_artifact_execution_id` this is the build that produced the image of liberty you are verifying for compliance. It must be the exact image, not any image with the right liberty version. Confirm with the release team which image they wish to verify, they should be able to provide you with a link to a zip file containing that image.
 You may need to then speak to the cognitive team to identify which pipeline produced the image.
