@@ -492,7 +492,7 @@ echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.ima
 
 ## Skipping tests based on java level
 
-Currently OpenLiberty supports Java 7 and 8, with all new features requiring a minimum of Java 8 to run.  As a result, any FATs for new features must not run on Java 7.
+Currently OpenLiberty minimally supports Java 8, with all new features requiring a minimum of Java 8 or higher to run.  As a result, any FATs for new features must not run on Java 7.
 
 There are 3 ways to skip FAT tests based on Java level:
 
