@@ -71,6 +71,7 @@ To launch the pipeline manually the following properties must be set:
 * `outputPath` - this is the path on LibertyFS to which the extra output will be uploaded. When verifying the compliance of a GM or Release build this should be set to that build's directory on LibertyFS (plus a sensible suffix such as "mp_compliance" as this will ensure the extra output (and thus the evidence) is stored alongside it; as GM drivers are never deleted this means the evidence is retained permanently. 
 
 **Example outputPath**
+
 When running against a GM/Release build, it is suggested that the `outputPath` is set to a value similar to:
 `/liberty/dev/Xo/release/cl241020240902-1102-_M_AqQGkSEe-cMOmDIehu1Q/mp_compliance/`
 
