@@ -1,3 +1,50 @@
+# The MicroProfile Compliance Pipeline
+
+The purpose of this pipeline is to simplify pulling together the necessary evidence for claiming MicroProfile compliance. It takes advantage of new function added to our [test framework](#test-framework-additions) to gather the `.adoc` evidence files into a simple location and eliminates the need to manually extract them from the FAT output zips.
+
+The pipeline itself runs all of the TCKs* against both the OL and OL-Beta, each on Ubuntu 24 with IBM Semeru 8, 11, 17, and 21; giving a total of 8 platforms.
+
+_* NB: This means there are non-MicroProfile TCKs running in addition to all of the Microprofile TCKs._
+
+# Test Framework Additions
+
+The creation of this pipeline included changes to the CI Orchestrator and the [TCKResultsWriter](https://github.com/OpenLiberty/open-liberty/blob/01a8e7cb669aaecd7def5292d5ef39aeaf5ff7b3/dev/fattest.simplicity/src/componenttest/topology/utils/tck/TCKResultsWriter.java#L142).
+
+## FAT/TCK Additions
+
+FATs/TCKs can now write any additional files they wish to collate to an `extras` directory alongside the standard FAT output directories of `results` and `servers`. This `extras` directory will be included in the FAT output zip but its contents can also be uploaded to a different location on LibertyFS if the pipeline is configured to do so.
+
+The TCKResultsWriter has been updated to automatically write the `.adoc` files to an `extras` directory and any FAT can be updated to create the `extras` directory and write files to it.
+
+## CI Orchestrator Additions
+
+Setting the `upload.all.fat.logs` property to `true` on **any** pipeline will result in additional uploads to LibertyFS:-
+* The contents of the `extras` directory.
+* The FAT's JUnit.XML
+* The FAT's output zip. 
+
+The upload location of the extra output differs by trigger/pipeline:
+* Non-MicroProfile Compliance pipeline: written to that pipeline's standard LibertyFS location.
+* MicroProfile Compliance manual trigger: manually configured by requestor.
+* MicroProfile Compliance scheduled trigger: written to `/liberty/dev/Xo/platforms/ciorchestrator/`.
+
+An example of how the extra uploaded files are laid out on LibertyFS for a MicroProfile Compliance scheduled trigger is shown below:
+```
+/liberty/dev/Xo/platforms/ciorchestrator/
+                                         [PIPELINE_ID]/
+                                                      fat_1.xml
+                                                      fat_1.zip
+                                                      fat_2.xml
+                                                      fat_2.zip
+                                                      extras/
+                                                             fat_1.adoc
+                                                             fat_2.adoc
+```
+As the pipeline runs 4 platforms for both the OL and OL-Beta images there would be 8 directories, one for each pipeline. Hence, 8 `extras` directories under each to collate for the full set of extra files (eventually work will be done to do this collation automatically). 
+
+**NB: The CI Orchestrator performs this extra uploading, the functionality is not available in RTC builds.**
+
+
 The webpage to launch a compliance pipeline can be found here: https://libh-proxy1.fyre.ibm.com/cognitive/pipelineRequest.html?pipelineId=295618e8-32e9-4b6a-af37-e296be17f45e
 
 # Gotchas to be aware of
