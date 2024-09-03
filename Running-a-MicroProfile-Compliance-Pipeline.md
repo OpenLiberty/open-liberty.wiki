@@ -44,8 +44,13 @@ As the pipeline runs 4 platforms for both the OL and OL-Beta images there would 
 
 **NB: The CI Orchestrator performs this extra uploading, the functionality is not available in RTC builds.**
 
+# Launching the pipeline
 
-The webpage to launch a compliance pipeline can be found here: https://libh-proxy1.fyre.ibm.com/cognitive/pipelineRequest.html?pipelineId=295618e8-32e9-4b6a-af37-e296be17f45e
+There are two ways this pipeline can be requested.
+
+## Scheduled trigger
+
+The pipeline is invoked weekly via a scheduled trigger which runs it against the latest good Release pipeline. This means using the OL/OL-Beta images and the FATs it compiled as the artifacts being tested. It is a `Liberty Monitored` trigger so it is shown on the [Liberty Monitored Pipelines](https://libh-proxy1.fyre.ibm.com/cognitive/pipelineList.html?weeks=1&group=LibertyMonitored) page and Pipeline Monitors will ensure it is running cleanly and raise defects as necessary. 
 
 # Gotchas to be aware of
 Parts of the FAT come from `product_image_artifact_execution_id` (see below) and parts come from `bucket_image_artifact_execution_id`. If these are too different you will get exceptions. 
