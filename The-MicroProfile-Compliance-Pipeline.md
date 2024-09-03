@@ -1,6 +1,6 @@
-# The MicroProfile Compliance Pipeline
+# Introduction
 
-The purpose of this pipeline is to simplify pulling together the necessary evidence for claiming MicroProfile compliance. It takes advantage of new function added to our [test framework](#test-framework-additions) to gather the `.adoc` evidence files into a simple location and eliminates the need to manually extract them from the FAT output zips.
+The purpose of the MicroProfile Compliance pipeline is to simplify pulling together the necessary evidence for claiming MicroProfile compliance. It takes advantage of new function added to our [test framework](#test-framework-additions) to gather the `.adoc` evidence files into a simple location and eliminates the need to manually extract each one from its corresponding FAT output zip.
 
 The pipeline itself runs all of the TCKs* against both the OL and OL-Beta, each on Ubuntu 24 with IBM Semeru 8, 11, 17, and 21; giving a total of 8 platforms.
 
@@ -93,15 +93,14 @@ This will result in the following file layout, avoiding the 8 directories named 
 
 Two examples of the file layout on LibertyFS are provided above. To collect all of the evidence needed for MicroProfile compliance simply retrieve the `.adoc` files from within the `extras` directory of the 8 pipeline directories. 
 
+# Gotchas To Be Aware Of
 
-
-# Gotchas to be aware of
 Parts of the FAT come from `product_image_artifact_execution_id` (see below) and parts come from `bucket_image_artifact_execution_id`. If these are too different you will get exceptions. 
 
-The other thing to note is we only store product images urls for 10 days after we are first told about it. So if you request mpcompliance more than 10 days after the GM release build is run the pipeline will hang waiting until it timesout waittng for a product image to appear that never will
-
+The other thing to note is we only store product image URLs for 10 days after we are first told about them. So if you request the pipeline more than 10 days after the build in question (such as the GM release build) the pipeline will hang waiting until it timesout.
 
 # Process Your Results
+
 Once you have downloaded your results you must do the following things:
 First you must replace every instance of the open liberty version string with the exact version of the image you are verifying. E.G. I had to replace `24.0.0.9-beta` with `24.0.0.9-beta-cl240820240709-0302`. 
 - Always get the version number from the release team.
@@ -111,7 +110,7 @@ Next look for the heading `Product Name, Version and download URL (if applicable
 Upload Your Results
 Your processed adoc files must be uploaded to https://github.com/OpenLiberty/certifications. See https://github.com/OpenLiberty/certifications/blob/prod/README.md for the multi-step process to do so.
 
-# Creating A Personal Build to Get The Right Tck
+# Creating A Personal Build to Get The Right TCK
 If OpenLiberty does not yet run the right versions of the TCK you will need to complete these steps.
 Create an open liberty branch.
 Open io.openliberty.microprofile.something.x.x_fat_tck/public/tckRunner/tck/pom.xml
