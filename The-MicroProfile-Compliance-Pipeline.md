@@ -40,7 +40,7 @@ An example of how the extra uploaded files are laid out on LibertyFS for a Micro
                                                              fat_1.adoc
                                                              fat_2.adoc
 ```
-As the pipeline runs 4 platforms for both the OL and OL-Beta images there would be 8 directories, one for each pipeline. Hence, 8 `extras` directories under each to collate for the full set of extra files (eventually work will be done to do this collation automatically). 
+As the pipeline runs 4 platforms for both the OL and OL-Beta images there would be 8 directories, one for each pipeline. Hence, 8 `extras` directories from which to collate for the full set of extra files (eventually work will be done to do this automatically). 
 
 **NB: The CI Orchestrator performs this extra uploading, the functionality is not available in RTC builds.**
 
