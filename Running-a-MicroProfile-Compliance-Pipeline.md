@@ -44,38 +44,62 @@ As the pipeline runs 4 platforms for both the OL and OL-Beta images there would 
 
 **NB: The CI Orchestrator performs this extra uploading, the functionality is not available in RTC builds.**
 
-# Launching the pipeline
+# Requesting the MicroProfile Compliance Pipeline
 
-There are two ways this pipeline can be requested.
+There are two ways the MicroProfile Compliance Pipeline is requested.
 
-## Scheduled trigger
+## Scheduled Trigger
 
-The pipeline is invoked weekly via a scheduled trigger which runs it against the latest good Release pipeline. This means using the OL/OL-Beta images and the FATs it compiled as the artifacts being tested. It is a `Liberty Monitored` trigger so it is shown on the [Liberty Monitored Pipelines](https://libh-proxy1.fyre.ibm.com/cognitive/pipelineList.html?weeks=1&group=LibertyMonitored) page and Pipeline Monitors will ensure it is running cleanly and raise defects as necessary. 
+This trigger is classed as `Liberty Monitored` and so can be found on the [Liberty Monitored Pipelines](https://libh-proxy1.fyre.ibm.com/cognitive/pipelineList.html?weeks=1&group=LibertyMonitored) page; meaning the Pipeline Monitors will triage it.
+
+The pipeline is invoked weekly and runs against the latest good Release pipeline; meaning the OL/OL-Beta images and the FATs it compiled as the artifacts being tested. The extra output will be uploaded to the Release pipeline's directory on LibertyFS.
+
+## Manual Trigger
+
+The manual trigger is classed as `Liberty Dev` and so can be found on the [Liberty Developer Pipelines](https://libh-proxy1.fyre.ibm.com/cognitive/pipelineList.html?weeks=4&group=LibertyDev) page.
+
+Using this trigger allows the pipeline to be run against a specific existing pipeline as configured by the requestor. 
+
+**The primary use case is for the MicroProfile team to run the pipeline against a specific Release pipeline, such as a GM driver, to collect the evidence for demonstrating OL's MicroProfile Compliance.**
+
+### Configuring the Manual Trigger
+
+To launch the pipeline manually the following properties must be set:
+* `product_image_artifact_execution_id` - this is the UUID of the build which compiled the OL/OL-Beta images which will be tested for compliance. For a Release pipeline it can be found on its Pipeline Analysis page in the Steps tab for the step "RTC-Parent" (there's an ID column which contains a button to copy the UUID to the clipboard). 
+* `bucket_image_artifact_execution_id` - this is the UUID of the build that compiled the `fat_tck`s you wish to use to verify Liberty. This can be any build where the `fat_tck` downloads the correct TCK from Maven.
+* `changes_summary_artifact_execution_id` - this is the UUID of the build which determined what new changes were delivered into it. Generally, set it to the same value as the `product_image_artifact_execution_id`. 
+* `outputPath` - this is the path on LibertyFS to which the extra output will be uploaded. When verifying the compliance of a GM or Release build this should be set to that build's directory on LibertyFS (plus a sensible suffix such as "mp_compliance" as this will ensure the extra output (and thus the evidence) is stored alongside it; as GM drivers are never deleted this means the evidence is retained permanently. 
+
+**Example outputPath**
+When running against a GM/Release build, it is suggested that the `outputPath` is set to a value similar to:
+`/liberty/dev/Xo/release/cl241020240902-1102-_M_AqQGkSEe-cMOmDIehu1Q/mp_compliance/`
+
+This will result in the following file layout, avoiding the 8 directories named with pipelineIds (only one exemplified below) being lost amongst the rest of the build's output:
+```
+/liberty/dev/Xo/release/cl241020240902-1102-_M_AqQGkSEe-cMOmDIehu1Q/
+                                                                     [MANY BUILD FILES/DIRS]
+                                                                     mp_compliance/
+                                                                                   [PIPELINE_ID]/
+                                                                                                fat_1.xml
+                                                                                                fat_1.zip
+                                                                                                fat_2.xml
+                                                                                                fat_2.zip
+                                                                                                extras/
+                                                                                                       fat_1.adoc
+                                                                                                       fat_2.adoc
+```
+
+# Retrieving Evidence
+
+Two examples of the file layout on LibertyFS are provided above. To collect all of the evidence needed for MicroProfile compliance simply retrieve the `.adoc` files from within the `extras` directory of the 8 pipeline directories. 
+
+
 
 # Gotchas to be aware of
 Parts of the FAT come from `product_image_artifact_execution_id` (see below) and parts come from `bucket_image_artifact_execution_id`. If these are too different you will get exceptions. 
 
 The other thing to note is we only store product images urls for 10 days after we are first told about it. So if you request mpcompliance more than 10 days after the GM release build is run the pipeline will hang waiting until it timesout waittng for a product image to appear that never will
 
-# Configure Your Pipeline
-You will have to set the following properties. 
-- `product_image_artifact_execution_id` this is the build that produced the image of liberty you are verifying for compliance. It must be the exact image, not any image with the right liberty version. Confirm with the release team which image they wish to verify, they should be able to provide you with a link to a zip file containing that image.
-You may need to then speak to the cognitive team to identify which pipeline produced the image.
-- `bucket_image_artifact_execution_id` this is the build that compiled the fat_tck you wish to use to verify liberty. This can be any build where the fat_tck downloads the correct tck form maven. See the section Creating A Personal Build to Get The Right Tck if OpenLiberty’s integration branch does not have what you need.
-- `changes_summary_artifact_execution_id`: Give this the same value as  product_image_artifact_execution_id
-- `outputPath`: Unless you need to download and debug test failures (which you can do from the cognative UI anyway) you can ignore this.
-- `extraFatOutputPath`: Set this to a location on LibertyFS where you will be able to download the results. I recommend `/liberty/dev/Xo/platforms/ciorchestrator/<yourname>_mpcompliance`
-Retreve Your Results
-Assuming you set `extraFatOutputPath` to  `/liberty/dev/Xo/platforms/ciorchestrator/<yourname>_mpcompliance` you can navigate to `https://libertyfs.hursley.ibm.com/liberty/dev/Xo/platforms/ciorchestrator/<yourname>_mpcompliance/`
-
-Inside you will find the following directory structure 
-```
-extras
-    └ <pipeline-uid>
-        ├ <a file ending adoc> this file is here because of a bug. Pet the bug. Then ignore it
-        └ extras/
-               └ <more files ending adoc> these are the ones you need.
-```
 
 # Process Your Results
 Once you have downloaded your results you must do the following things:
