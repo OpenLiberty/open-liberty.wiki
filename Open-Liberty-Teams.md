@@ -12,36 +12,28 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
 
 * OSGi Infrastructure (expertise: Classloading, Kernel, OSGi)
     * Thomas Watson ([@tjwatson](https://github.com/tjwatson))
-    * Samuel Bratton ([@sebratton](https://github.com/sebratton))
     * Anjum Fatima ([@anjumfatima90](https://github.com/anjumfatima90))
     * Dave Zavala ([@dazavala](https://github.com/dazavala))
-    * Jarid Kvale ([@jaridk](https://github.com/jaridk))
 
 * Security SSO (expertise: JWT, MP-JWT)
     * Adam Yoho ([@ayoho](https://github.com/ayoho))
     * Aruna Vemulapalli ([@arunavemulapalli](https://github.com/arunavemulapalli))
     * Barbara Jensen
-    * Bruce Tiffany ([@brutif](https://github.com/brutif))
     * Chris Crane ([@c00crane](https://github.com/c00crane))
     * Chunlong Liang ([@chunlongliang-ibm](https://github.com/chunlongliang-ibm))
     * Eric Zhou ([@ezhou365](https://github.com/ezhou365))
 
 * Wendigo East (expertise: Federated Repositories, LDAP, SCIM)
-    * Jesse Van Hill ([@jvanhill](https://github.com/jvanhill))
-    * Kristi Peterson ([@kristip17](https://github.com/kristip17))
-    * Ryan Esch ([@ryanesch](https://github.com/ryanesch))
+
 
 * Wendigo West (expertise: JAX-RS, MicroProfile Rest Client, MicroProfile GraphQL, Liberty App ClassLoading)
     * Adam Anderson ([@WhiteCat22](https://github.com/WhiteCat22))
-    * Andy McCright ([@andymc12](https://github.com/andymc12))
     * Jim Krueger ([@jim-krueger](https://github.com/jim-krueger))
-    * John Koehler ([@jkoehler22](https://github.com/jkoehler22))
 
 * CSI (expertise: Cognitive Test, Elastic Build Cloud, Infrastructure, Quality)
     * Kevin Smith ([@sabolo](https://github.com/sabolo))
     * Martin Holder ([@mhldr](https://github.com/mhldr))
     * Chris Webster ([@websterc87](https://github.com/websterc87))
-    * Sylvain Garcon ([@SYLVAING](https://github.com/SYLVAING))
     * Qasim Tauseef
     * Dave Waddling ([@dave-waddling](https://github.com/dave-waddling))
 
@@ -81,7 +73,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Manasi Gandhi ([@ManasiGandhi](https://github.com/ManasiGandhi))
 
 * Admin UI (openliberty.io and interactive guides)
-    * Katie Vance ([@k8vance88](https://github.com/k8vance88))
     * Kin Ueng ([@kinueng](https://github.com/kinueng))
     * Michal Broz ([@mbroz2](https://github.com/mbroz2))
     * Erica Banda ([@erica-banda-03](https://github.com/erica-banda-03))
@@ -97,7 +88,6 @@ The OpenLiberty organization is comprised of many individuals, most of which hav
     * Jim Blye 
     * Thomas Bitonti 
     * Chuck Bridgham   
-    * Brent H Daniel
 
 * Bobcats (JAX-WS, SAAJ, JWS, JAXB, Activation (JAF), (Java)Mail)
     * Syed Wadood ([@sawadood](https://github.com/sawadood))
