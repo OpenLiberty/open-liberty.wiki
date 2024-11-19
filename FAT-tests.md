@@ -302,6 +302,7 @@ public class SampleTests {
 And some other tips learned: 
 -  We need to ensure the test classes defined for a FAT project have the mode clearly specified as either FULL or LITE. If using the annotation `@Mode(TestMode.FULL)` for FULL mode, then the test classes without this notation will be run as LITE mode.
 - OL Personal Build contains the property `fat.test.mode` with `lite` default value, when there is one point we have the entire FAT suite classes annotated with FULL mode (due to wrong assumption and user error), and the build.log results an error `"NO TESTS REPORTED IN THE JUNIT REPORT"`, which took us some time to figure out the root cause.
+- The Cognitive's Bucket Analysis page's Bucket Duration tab provides a graph of FAT duration (see [this example](https://libh-proxy1.fyre.ibm.com/cognitive-new/bucketAnalysis.html?bucket=com.ibm.ws.wsat.recovery_fat.multi.8.ee10&tab=Bucket%2BDuration)). The duration of each occurrence can be sub-divided by LITE mode, FULL mode, and the SOE (further broken down by OS). This is assists in ensuring a FAT is meeting the duration targets above.
 
 ## Tips for writing fast FAT tests
 
