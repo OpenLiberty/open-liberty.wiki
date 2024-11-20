@@ -68,3 +68,7 @@ Add the following to `bnd.bnd` under build-path: `com.ibm.ws.kernel.boot.core;ve
 Create a jvm.options file in your server directory and add the following argument: `-Dcom.ibm.ws.beta.edition=true`. When the FAT test runs, the server will start with beta methods enabled.
 
 Note that adding this property to `bootstrap.properties` _will not work_ since the server will set this property if it's unset before it reads `bootstrap.properties`.
+
+### Troubleshooting
+If you see `java.lang.NoClassDefFoundError: com.ibm.ws.kernel.productinfo.ProductInfo` or `java.lang.ClassNotFoundException: com.ibm.ws.kernel.productinfo.ProductInfo`.  
+Then you need to - Add the following to `bnd.bnd` under build-path: `com.ibm.ws.kernel.boot.core;version=latest`
