@@ -108,7 +108,9 @@ First you must replace every instance of the open liberty version string with th
 - Do not forget to update the file name as well as the file contents.
 
 Next look for the heading `Product Name, Version and download URL (if applicable)`, beneath that update the link to wherever the release team have put a long lasting copy of the version you are certifying.
-Upload Your Results
+
+# Upload Your Results
+
 Your processed adoc files must be uploaded to https://github.com/OpenLiberty/certifications. See https://github.com/OpenLiberty/certifications/blob/prod/README.md for the multi-step process to do so.
 
 # Creating A Personal Build to Get The Right TCK
