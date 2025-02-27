@@ -104,7 +104,7 @@ To ensure all the Bnd Bundle paths resolve for bndtools inside of Eclipse for yo
 
 This step can take 30-60 minutes for a new workspace. You should see Eclipse reporting progress in the bottom right corner, or in the Progress view.,
 
-**IMPORTANT** The this step of building the code within Eclipse is just for development time purposes to get errors out of your workspace. **You must run builds from the command line tools for things to get generated properly!** In particular, the command line build will create the full liberty install which is used to run FAT tests. You must have run a full `./gradlew assemble` on the workspace before running FATs.
+**IMPORTANT** This step of building the code within Eclipse is just for development time purposes to get errors out of your workspace. **You must run builds from the command line tools for things to get generated properly!** In particular, the command line build will create the full liberty install which is used to run FAT tests. You must have run a full `./gradlew assemble` on the workspace before running FATs.
 
 In theory, your workspace should now have no errors in it. In practise you may find that some persist. If they're not in projects you need to work on, you can safely ignore them.
 
