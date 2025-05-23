@@ -264,7 +264,7 @@ If you are using the Eclipse IDE, you can attach the debugger by selecting `Libe
 
 To debug a FAT test that starts more than one Liberty server, you can avoid a port conflict on port 7777 by specifying a unique debug port for each server, via `-Ddebug.server.<serverName>=<debug port>`. For example:
 ```
-./gradlew build.example_fat:buildandrun -Ddebug.server -Ddebug.server.http2ClientRuntime=7777  -Ddebug.server.com.ibm.ws.transport.http2.fat=7778
+./gradlew build.example_fat:buildandrun -Ddebug.server.http2ClientRuntime=7777  -Ddebug.server.com.ibm.ws.transport.http2.fat=7778
 ```
 
 ## FAT test modes
