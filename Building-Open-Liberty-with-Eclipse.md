@@ -33,12 +33,19 @@ This may ask you to accept untrusted or unsigned code. Do so.
 
 ### Step 1: Check Eclipse's memory allocation
 
-The Open Liberty codebase is fairly large and Eclipse struggles with it a bit, but it works better if we allow it to use more RAM. Java 8+ by default will set `-Xmx` to 1/4 of physical memory, so for a system with 16GB or more memory this step is unnecessary.
+No longer needed on new Eclipse versions as the defaults are sufficient.
+
+<details>
+  <summary>Instructions for older Eclipse versions (pre-2025)</summary>
+
+
+The Open Liberty codebase is fairly large and Eclipse struggles with it a bit, but it works better if we allow it to use more RAM.
 
 * Go to your eclipse install directory and open `eclipse.ini` in a text editor
 * Look for the line that starts `-Xmx`, (it'll be something like `-Xmx2048m`)
 * Make sure it's at least `2048m`, if you have plenty of RAM, set it to `-Xmx4096m`
 * If you changed the file, restart Eclipse
+</details>
 
 ### Step 2 : Import cloned projects to Eclipse
 
