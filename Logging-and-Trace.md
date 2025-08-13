@@ -120,6 +120,10 @@ Notes:
 - Any additional parameters after the trace message will be printed out on subsequent lines in the trace.log
 - Be extremely careful about doing any work within the `if` block. If you do anything that has any side-effects, you can end up making your code behave differently when trace is enabled which will make tracking down issues very difficult.
 
+### Eclipse templates
+
+You can import Eclipse templates to make it quicker to add trace statements here: [Open Liberty Logging templates](https://gist.github.com/Azquelt/dc82b264368c082fe6bf51dcfc352f0a)
+
 ## Logging in FAT tests
 
 In FAT tests, we can't use the same logging framework and we have to do logging differently depending on whether we're logging in code that runs on the client side or on the server side of the FAT test.
