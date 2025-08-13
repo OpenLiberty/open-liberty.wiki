@@ -2,9 +2,7 @@ Logging within Open Liberty uses our own logging framework.
 
 The log levels used by our logging framework are [listed in the docs][docs-log-levels].
 
-## Logging and Trace in Open Liberty
-
-### Setting up your project for logging
+## Setting up your project for logging
 
 1. In your `bnd.bnd` file, add a dependency on the logging project
    ```bnd
@@ -19,7 +17,7 @@ The log levels used by our logging framework are [listed in the docs][docs-log-l
 
 3. Either create an `nlsprops` file, or import a package containing your `nlsprops` file
 
-### Adding logging to your classes
+## Adding logging to your classes
 
 Log messages are those at `INFO` level or above. They're intended for users to read and they're output to the `messages.log` file. Messages at `AUDIT` level and above are additionally output to the console log.
 
@@ -68,7 +66,7 @@ All log messages at `INFO` level or above must be translated by including the ac
    MYFEAT0002W.missing.property.useraction=Set the property by ... to ...
    ```
 
-### Adding trace to your classes
+## Adding trace to your classes
 
 Trace messages are log messages logged at the `EVENT` or `FINE` level and below. These are not intended for end users, are mostly used by support, are only logged if trace is enabled for the relevant component and are only output in the trace.log file.
 
@@ -122,11 +120,11 @@ Notes:
 - Any additional parameters after the trace message will be printed out on subsequent lines in the trace.log
 - Be extremely careful about doing any work within the `if` block. If you do anything that has any side-effects, you can end up making your code behave differently when trace is enabled which will make tracking down issues very difficult.
 
-### Logging in FAT tests
+## Logging in FAT tests
 
 In FAT tests, we can't use the same logging framework and we have to do logging differently depending on whether we're logging in code that runs on the client side or on the server side of the FAT test.
 
-#### Logging on the client side
+### Logging on the client side
 
 Use `com.ibm.websphere.simplicity.log.Log` to log messages:
 
@@ -138,7 +136,7 @@ Log messages logged this way will appear in `output.txt`.
 
 IMPORTANT: Messages printed to `System.out` will not appear in `output.txt`, so be sure to use `Log` instead.
 
-#### Logging on the server side
+### Logging on the server side
 
 Use `java.util.logging` to log messages:
 
