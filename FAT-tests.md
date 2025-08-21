@@ -267,6 +267,12 @@ To debug a FAT test that starts more than one Liberty server, you can avoid a po
 ./gradlew build.example_fat:buildandrun -Ddebug.server.http2ClientRuntime=7777  -Ddebug.server.com.ibm.ws.transport.http2.fat=7778
 ```
 
+### The debugger doesn't stop at my breakpoints!
+
+Liberty's trace injection sometimes seems to interfere with debugging and causes the JVM not to stop on breakpoints.
+
+If trace is enabled for the classes you're trying to break on, try turning the trace off in your server.xml and bootstrap.properties.
+
 ## FAT test modes
 
 There are two primary FAT test modes: `LITE` and `FULL`, with `LITE` being the default mode.
