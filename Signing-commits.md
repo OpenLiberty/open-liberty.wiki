@@ -24,13 +24,23 @@ Assuming you already have an ssh key setup for Github authentication (Here is th
 
 
 If not run this command:
+
     `ssh-keygen -t ed25519 -C "your_email@example.com"`  
     Then add the key under "signing key" in account settings (Above)
 
-### Run these commands:  
-    `git config --global gpg.format ssh`  
-    `git config --global user.signingkey ~/.ssh/id_ed25519.pub # You can use your existing key used for ssh authentication.`  
-    `git config --global commit.gpgsign true # Sign all commits by default.`  
+### Run these commands:
+
+- Set the format to SSH
+
+    `git config --global gpg.format ssh`
+
+- Identify which key to use (You can use your existing key used for ssh authentication)
+
+    `git config --global user.signingkey ~/.ssh/id_ed25519.pub`
+
+- Sign all commits by default
+
+    `git config --global commit.gpgsign true`
 
 What if I want to sign previous commits?
 (After doing the setup you can use the "-S" flag that will "gpg-sign" the commit.)
