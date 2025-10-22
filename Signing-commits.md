@@ -10,7 +10,7 @@ Very soon we'll be enforcing signed commits - many have set this up already.
 2) Run the `git config --list` command and look for these properties - especially
 
    `user.name=Chuck Bridgham`  
-   `user.email=cbridgha@us.ibm.com` # If possible use your IBM email  
+   `user.email=cbridgha@us.ibm.com` # Use your IBM email  
    `user.signingkey=/Users/chuckbridgham/.ssh/id_ed25519.pub`  
    `gpg.format=ssh`  
    `commit.gpgsign=true` # Will always sign all commits automatically  
@@ -23,10 +23,11 @@ Assuming you already have an ssh key setup for Github authentication (Here is th
 <img alt="Existing SSH Keys" src="https://github.com/user-attachments/assets/c6544d49-69e0-4d7e-b347-9abab647fc99" />
 
 
-If not run this command:
+If not run this command, specifying you IBM email:
 
-    `ssh-keygen -t ed25519 -C "your_email@example.com"`  
-    Then add the key under "signing key" in account settings (Above)
+    `ssh-keygen -t ed25519 -C "your_email@ibm.com"`  
+
+Then add the key under "signing key" in account settings (Above)
 
 ### Run these commands:
 
