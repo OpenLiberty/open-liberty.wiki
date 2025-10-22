@@ -19,7 +19,7 @@ Very soon we'll be enforcing signed commits - many have set this up already.
 Using an SSH key is the simplest setup for commit signing.  You can also use [GPG keys](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key), but setup is much more involved.
 
 Assuming you already have an ssh key setup for Github authentication (Here are the keys used in GH UI account settings)
-There should be a key listed under "Signing key". If this key in place was created using a non-ibm email - you should create a new key and upload again.
+There should be a key listed under "Signing key". **If this key in place was created using a non-ibm email - you should create a new key and upload again.**
 
 <img alt="Existing SSH Keys" src="https://github.com/user-attachments/assets/c6544d49-69e0-4d7e-b347-9abab647fc99" />
 
