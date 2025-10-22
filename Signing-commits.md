@@ -1,4 +1,4 @@
-Very soon we'll be enforcing signed commits - many have set this up already.
+Very soon we'll be enforcing signed commits (For both GitHub and GitHub Enterprise) - many have set this up already.
 
 ### How do I know if I'm already setup?
 
