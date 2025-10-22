@@ -12,7 +12,7 @@ Very soon we'll be enforcing signed commits (For both GitHub and GitHub Enterpri
    - `user.name=Chuck Bridgham`  # Full Name
    - `user.email=cbridgha@us.ibm.com`  # Use your IBM email  
    - `user.signingkey=/Users/chuckbridgham/.ssh/id_ed25519.pub`  # Key being used
-   - `gpg.format=ssh`  # The format of the key
+   - `gpg.format=ssh`  # The format of the key - if already using gpg style key, skip adding this
    - `commit.gpgsign=true`  # Will always sign all commits automatically  
 
 ### ssh key signing 
