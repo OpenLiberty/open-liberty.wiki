@@ -5,7 +5,7 @@ Very soon we'll be enforcing signed commits - many have set this up already.
 1) Look for a commit done by you pushed from your local machine in GH UI - It will show "Verified"
 
 
-<img width="2000" height="111" alt="Screenshot 2025-10-22 at 7 19 42 AM" src="https://github.com/user-attachments/assets/c58202f7-d03f-4ced-9c3a-004056315cef" />
+<img width="1000" height="111" alt="Screenshot 2025-10-22 at 7 19 42 AM" src="https://github.com/user-attachments/assets/c58202f7-d03f-4ced-9c3a-004056315cef" />
 
 2) Run the `git config --list` command and look for these properties - especially
 
