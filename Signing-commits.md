@@ -44,7 +44,7 @@ Then add the key under "signing key" in account settings (Above)
 
     `git config --global commit.gpgsign true`
 
-What if I want to sign previous commits?
+**Optional**: What if I want to sign previous commits?
 (After doing the setup you can use the "-S" flag that will "gpg-sign" the commit.)
 * `git commit -S --amend # to amend previous commit`  
 * `git rebase -S HEAD~2 # sign last two commits`  
