@@ -16,9 +16,8 @@ Very soon we'll be enforcing signed commits - many have set this up already.
    `commit.gpgsign=true` # Will always sign all commits automatically  
 
 ### ssh key signing 
-This is the simplest setup for commit signing.  You can also use GPG keys, but setup is much more involved: https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key
+Using an SSH key is the simplest setup for commit signing.  You can also use [GPG keys](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key), but setup is much more involved.
 
-Choose the ssh key:
 Assuming you already have an ssh key setup for Github authentication (Here is the key used in GH UI account settings)
 
 <img width="1975" height="828" alt="Screenshot 2025-10-22 at 9 24 30 AM" src="https://github.com/user-attachments/assets/c6544d49-69e0-4d7e-b347-9abab647fc99" />
