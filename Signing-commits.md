@@ -5,7 +5,7 @@ Very soon we'll be enforcing signed commits - many have set this up already.
 1) Look for a commit done by you pushed from your local machine in GH UI - It will show "Verified"
 
 
-<img height="111" alt="Screenshot 2025-10-22 at 7 19 42 AM" src="https://github.com/user-attachments/assets/c58202f7-d03f-4ced-9c3a-004056315cef" />
+<img alt="A verified signed commit in github" src="https://github.com/user-attachments/assets/c58202f7-d03f-4ced-9c3a-004056315cef" />
 
 2) Run the `git config --list` command and look for these properties - especially
 
@@ -20,7 +20,7 @@ Using an SSH key is the simplest setup for commit signing.  You can also use [GP
 
 Assuming you already have an ssh key setup for Github authentication (Here is the key used in GH UI account settings)
 
-<img width="1975" height="828" alt="Screenshot 2025-10-22 at 9 24 30 AM" src="https://github.com/user-attachments/assets/c6544d49-69e0-4d7e-b347-9abab647fc99" />
+<img alt="Existing SSH Keys" src="https://github.com/user-attachments/assets/c6544d49-69e0-4d7e-b347-9abab647fc99" />
 
 
 If not run this command:
