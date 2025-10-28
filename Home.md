@@ -12,3 +12,4 @@ Welcome to the open-liberty wiki!
 * [OpenLibertyIO on Twitter](https://twitter.com/OpenLibertyIO)
 * [open-liberty tag on stackoverflow](https://stackoverflow.com/questions/tagged/open-liberty)
 * [Open Liberty naming guidelines](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-naming-guidelines)
+* [Signing your commits](https://github.com/OpenLiberty/open-liberty/wiki/Signing-commits)
