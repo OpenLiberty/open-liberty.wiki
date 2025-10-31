@@ -496,7 +496,7 @@ Set up the java sdk you want to test on the PATH and JAVA_HOME then
 run ant -f test.project/build/libs/autoFVT/TestBuild.xml
 ```
 
-Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 17 currently), then instead do: (this is also work for WS-CD-Open. change to /path/to/WS-CD-Open/dev/build.image/wlp/etc)
+Alternatively, if you only want the Liberty server to run with the controlled JDK (i.e. keep the build and the client side junit process on JDK 17 currently), then instead do: (this also works for WS-CD-Open. change to /path/to/WS-CD-Open/dev/build.image/wlp/etc)
 ```
 mkdir /path/to/open-liberty/dev/build.image/wlp/etc/
 echo "JAVA_HOME=/path/to/desired/jdk_home" > /path/to/open-liberty/dev/build.image/wlp/etc/server.env
