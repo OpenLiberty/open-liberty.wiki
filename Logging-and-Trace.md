@@ -68,9 +68,9 @@ All log messages at `INFO` level or above must be translated by including the ac
 
 ## Adding trace to your classes
 
-Trace messages are log messages logged at the `EVENT` or `FINE` level and below. These are not intended for end users, are mostly used by support, are only logged if trace is enabled for the relevant component and are only output in the trace.log file.
+Trace messages are messages logged at the `EVENT` or `FINE` level and below. These are not intended for end users, are mostly used by support, are only logged if trace is enabled for the relevant component and are only output in the `trace.log` file.
 
-Entry and exit trace is automatically added to every method in your code, unless suppressed using `@Trivial`.
+Entry and exit trace is _automatically_ added to every method in your code, unless suppressed using `@Trivial`.
 
 You might still want to manually add trace:
 - If you've disabled the automatic trace for a method but still want to trace a subset of the data
