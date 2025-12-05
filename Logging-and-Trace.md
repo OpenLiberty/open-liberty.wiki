@@ -102,7 +102,7 @@ You might still want to manually add trace:
 
    ```java
    if (TraceComponent.isAnyTracingEnabled() && tc.isEventEnabled()) {
-       Tr.debug(this, tc, "Created the widget for request id " + requestId);
+       Tr.event(this, tc, "Created the widget for request id " + requestId);
    }
    ```
    ```java
