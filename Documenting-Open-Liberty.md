@@ -68,7 +68,7 @@ And you're done.
 
 If you need any help:
 
-* Release blog posts: [Jakub Pomykala](https://github.com/jakub-pomykala), [Austin Bailey](https://github.com/austin0), and [Michal Broz](https://github.com/mbroz2)
-* Standalone blog posts: [Grace Jansen](https://github.com/GraceJansen)
-* Guides: [Gilbert Kwan](https://github.com/gkwan-ibm) and [YK Chang](https://github.com/yeekangc)
-* Docs: [David Mueller](https://github.com/dmuelle)
+* Release blog posts: [Blogs team](https://github.com/orgs/OpenLiberty/teams/blog-members) or the [Release Architect](https://github.com/orgs/OpenLiberty/teams/release-architect)
+* Standalone blog posts: [Blogs team](https://github.com/orgs/OpenLiberty/teams/blog-members)
+* Guides: [Guides Assessment team](https://github.com/orgs/OpenLiberty/teams/guide-assessment)
+* Docs: [Docs Maintainers](https://github.com/orgs/OpenLiberty/teams/docs-maintainers)
