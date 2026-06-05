@@ -28,6 +28,7 @@ Table of Contents
   * [Adding libraries to the FAT classpath](#adding-libraries-to-the-fat-classpath)
   * [Adding libraries to a specific location](#adding-libraries-to-a-specific-location)
   * [Test Features](#test-features)
+  * [Unit Tests](#unit-tests)
 
 ## Overview
 
@@ -740,3 +741,46 @@ server.copyFileToLibertyInstallRoot("usr/extension/lib/", "bundles/{feature.pack
 server.copyFileToLibertyInstallRoot("usr/extension/lib/features/", "features/{feature}.mf");
 ```
 Once the sub bundles are built correctly, the `LibertyFATTestFiles` folder is generated under autoFVT/lib with its sub-folders of "bundles" and "features" containing the respective bundle jar and feature mf.
+
+## Unit Tests
+
+Unit tests can be run for the entire OL repo
+
+`./gradlew test for unit tests`
+
+Or for each individual project (if they exist, they can be found under the `/<project>/test` folder)
+
+`./gradlew com.ibm.ws.kernel.service:test`
+
+In addition you can select each test class to run:
+
+`./gradlew com.ibm.ws.kernel.service:test --tests 'com.ibm.wsspi.kernel.service.utils.PathUtilsTest'`
+
+### Unit Test Logging / Output
+Most unit tests redirect System out to an output manager that also accepts a trace string, but also suppresses the system out unless the test fails.  The following changes are required to run the tests locally, but also ensure the system out is included in the trace logs:
+
+1) in the project build.gradle - ensure the test task has these attributes set:
+
+```text
+    test {
+         testLogging {
+          outputs.upToDateWhen {false}
+          showStandardStreams = true
+         }
+      }
+```
+
+2) In the test class find the outputMgr definition:
+
+`public static SharedOutputManager outputMgr = SharedOutputManager.getInstance().trace("*=all");`
+
+3) Then, when tearing down....  add the two commands to the outputMgr (This dumps the standard out to the trace files)
+
+```text
+   @AfterClass
+    public static void tearDownAfterClass() throws Exception {
+        outputMgr.copyTraceStream();
+        outputMgr.copyMessageStream(); 
+```
+
+4) Find the various trace logs under `../dev/com.ibm.ws.kernel.service/build/libs/trace-logs/trace_XXXXXX.log`
