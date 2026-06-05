@@ -746,9 +746,9 @@ Once the sub bundles are built correctly, the `LibertyFATTestFiles` folder is ge
 
 Unit tests can be run for the entire OL repo
 
-`./gradlew test for unit tests`
+`./gradlew test`
 
-Or for each individual project (if they exist, they can be found under the `/<project>/test` folder)
+Or for each individual project (if unit tests exist, they should be found under the `/<project>/test` folder)
 
 `./gradlew com.ibm.ws.kernel.service:test`
 
@@ -756,7 +756,12 @@ In addition you can select each test class to run:
 
 `./gradlew com.ibm.ws.kernel.service:test --tests 'com.ibm.wsspi.kernel.service.utils.PathUtilsTest'`
 
-### Unit Test Logging / Output
+### Unit Test Logging / Output / Reports
+
+After running full releaseNeeded task...   look for zip report here:  `/open-liberty/dev/cnf/generated/testReports/gradle.test.report.zip`
+
+Individual project unit test html reports are found: `/open-liberty/dev/<project>/build/libs/reports/tests/test/index.html`
+
 Most unit tests redirect System out to an output manager that also accepts a trace string, but also suppresses the system out unless the test fails.  The following changes are required to run the tests locally, but also ensure the system out is included in the trace logs:
 
 1) in the project build.gradle - ensure the test task has these attributes set:
