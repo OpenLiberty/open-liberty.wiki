@@ -5,7 +5,7 @@ Welcome to the open-liberty wiki!
 * [Contributor Guidelines](https://github.com/OpenLiberty/open-liberty/blob/integration/CONTRIBUTING.md)
 * [Developing Open Liberty](Open-Liberty-Development)
 * [Teams](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-Teams)
-* [FAT & unit testing](open-liberty-tests)
+* [FAT & unit testing](https://github.com/OpenLiberty/open-liberty/wiki/open%E2%80%90liberty-tests)
 * [Jakarta EE 9 Enablement](https://github.com/OpenLiberty/open-liberty/wiki/Open-Liberty-JakartaEE-Enablement)
 * [Downloads](https://www.openliberty.io/downloads/)
 * [Open Liberty group.io](https://groups.io/g/openliberty)
