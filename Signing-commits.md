@@ -48,8 +48,9 @@ Then add the key under "Signing key" in account settings (Above picture)
 
 **Optional**: What if I want to sign previous commits?
 (After doing the setup you can use the "-S" flag that will "gpg-sign" the commit.)
-* `git commit -S --amend # to amend previous commit`  
-* `git rebase -S HEAD~2 # sign last two commits`  
+* To amend only the most previous commit:
+  `git commit -S --amend`  
+* To sign the last two commits: `git rebase -S HEAD~2`  
 
 **Optional**: To verify your signed commits in git log (`git log --show-signature`) you need to create a "allowed_signers" file that lists the email / pub key.  
 Example "allowed_signers" contents:  
