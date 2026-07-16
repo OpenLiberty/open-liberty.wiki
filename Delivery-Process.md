@@ -116,11 +116,6 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
 3. Kick off a new build by adding a `#build` comment.
   - You can specify additional test properties like `#spawn.fullfat.buckets=...`
 
-#### Manually Running Delivery Requirements Verification
-
-- Request a new pipeline here: https://libh-proxy1.fyre.ibm.com/cognitive/pipelineDef.html?name=Liberty%20Delivery%20Requirements%20Verification&tab=Results
-  - Useful if you have a green build but have to add some non-code updates (like copyright date header updates) and don't want to run an entire new build just for verification.
-
 -----------------------------------------
 ### Step 3 : Code Review
 
