@@ -113,8 +113,6 @@ Also see here for more information on running [FAT Test buckets](FAT-Tests).
   - In some cases this may be undesirable (either you want to close the issue yourself, or there are multiple PRs that need to be merged before the issue is resolved), in which case at least add a comment explaining that this PR is related to the issue, similar to:
 
     ```for #123```
-3. Kick off a new build by adding a `#build` comment.
-  - You can specify additional test properties like `#spawn.fullfat.buckets=...`
 
 -----------------------------------------
 ### Step 3 : Code Review
